@@ -31,7 +31,6 @@ export default function App() {
   const [activeChapterId, setActiveChapterId] = useState('exec-summary');
   const [isDark, setIsDark] = useState(true);
   const [currencyMode, setCurrencyMode] = useState('DUAL'); // 'DUAL' | 'USD' | 'XCD'
-  const [includeFix27, setIncludeFix27] = useState(true);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [glossaryQuery, setGlossaryQuery] = useState('');
   const [glossaryCategory, setGlossaryCategory] = useState('ALL');
@@ -68,7 +67,7 @@ export default function App() {
   };
 
   // Memoized Simulators & Search Filters
-  const phase1Budget = useMemo(() => calculatePhase1Budget(includeFix27), [includeFix27]);
+  const phase1Budget = useMemo(() => calculatePhase1Budget(), []);
   const balanceModel = useMemo(() => calculateBalanceModel(exportHoursShare), [exportHoursShare]);
   const taxSim = useMemo(
     () => calculateTaxSim(selectedJurisdiction, mentorCompUsd),
@@ -114,9 +113,14 @@ export default function App() {
 
   return (
     <div
+      data-theme={isDark ? 'dark' : 'light'}
       className={`min-h-screen relative overflow-x-hidden transition-colors duration-300 ${bgMain}`}
       style={{ fontFamily: "'Inter', system-ui, -apple-system, sans-serif" }}
     >
+      <a href="#main-stage" className="skip-link">
+        Skip to main content
+      </a>
+
       <AmbientBackdrop isDark={isDark} />
 
       <TopExecutiveBar
@@ -141,13 +145,12 @@ export default function App() {
           activeChapterId={activeChapterId}
           goToChapter={goToChapter}
           currencyMode={currencyMode}
-          includeFix27={includeFix27}
-          setIncludeFix27={setIncludeFix27}
           phase1Budget={phase1Budget}
         />
 
-        <main className="flex-1 min-w-0 space-y-6">
+        <main id="main-stage" className="flex-1 min-w-0 space-y-6">
           <ChapterHeroHeader
+            isDark={isDark}
             currentChapter={currentChapter}
             cardSurface={cardSurface}
             textSecondary={textSecondary}
@@ -217,8 +220,6 @@ export default function App() {
               textSecondary={textSecondary}
               textMuted={textMuted}
               currencyMode={currencyMode}
-              includeFix27={includeFix27}
-              setIncludeFix27={setIncludeFix27}
               phase1Budget={phase1Budget}
             />
           )}
@@ -243,6 +244,7 @@ export default function App() {
 
           {activeChapterId === 'unit-economics' && (
             <Chapter06UnitEconomics
+              isDark={isDark}
               cardSurface={cardSurface}
               elevatedSurface={elevatedSurface}
               textSecondary={textSecondary}
@@ -260,6 +262,7 @@ export default function App() {
 
           {activeChapterId === 'team-governance' && (
             <Chapter07TeamGovernance
+              isDark={isDark}
               cardSurface={cardSurface}
               elevatedSurface={elevatedSurface}
               textSecondary={textSecondary}
