@@ -241,9 +241,9 @@ export function Chapter02CoalitionEsoDeals({
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
                 <PartnerPill partnerKey="DAIC" height={22} />
               </div>
-              <div className="text-xs font-bold">DAIC, GEMS &amp; Credit Unions</div>
+              <div className="text-xs font-bold">DAIC, Credit Unions &amp; Private Sector</div>
               <div className={`text-[11px] mt-0.5 ${textMuted}`}>
-                Dominica Chamber, independent SMEs &amp; strict GEMS conflict firewall
+                Dominica Chamber, independent SMEs &amp; strict sponsor conflict firewall
               </div>
             </div>
 

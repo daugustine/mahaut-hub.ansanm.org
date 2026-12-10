@@ -21,7 +21,7 @@ export const CHAPTERS = [
     shortTitle: 'Executive Summary',
     title: 'From Mahaut, With Love: Creating Opportunities for Mahaut Youth & Growing Businesses Across Dominica and Our Diaspora',
     subtitle:
-      'Prepared for Mr. Gregor Nassief, Mahaut Constituency & Business Review Advisors, and Public-Private Partners • Prepared by Dennis Augustine (Founder, The Ansanm Movement & Co-Founder, CDFA) • December 2026 Reconciled 2027–2028 Edition.',
+      'Prepared for Prospective Strategic, Philanthropic, Private-Sector, Institutional & Constituency Partners • Prepared by Dennis Augustine (Founder, The Ansanm Movement & Co-Founder, CDFA) • December 2026 Multi-Partner Edition.',
     icon: Compass
   },
   {
@@ -55,9 +55,9 @@ export const CHAPTERS = [
     id: 'phases-dates-budget',
     num: '04',
     shortTitle: 'Phases, Dates & Budget',
-    title: 'Reconciled 2027–2028 Phases, Calendar & Hard-Capped On-Island Budget',
+    title: 'Reconciled 2027–2028 Phases, Calendar & Two-Tier Catalytic Budget',
     subtitle:
-      'Achievable proof gates starting with a 100% on-island USD 28k gross / USD 20k net Mahaut pilot (while FiX27 Lounge BD runs independently on performance commission).',
+      'Achievable proof gates starting with a USD 28k gross / USD 20k net Lean Core Mahaut pilot—plus an optional +USD 25k Founder, Curriculum & Contingency module (USD 45k net full package).',
     icon: Calendar
   },
   {

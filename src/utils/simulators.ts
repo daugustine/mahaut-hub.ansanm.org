@@ -6,12 +6,44 @@ import { TAX_JURISDICTIONS } from '../data/phasesAndTax';
 // Extracted from App() in ansanm_interactive_proposal_dossier.tsx
 // ============================================================================
 
-export function calculatePhase1Budget() {
+export interface Phase1Budget {
+  coreGross: number;
+  idealModuleAddon: number;
+  founderSupportCap: number;
+  curriculumDevBudget: number;
+  extraContingencyBudget: number;
+  notionalHourlyRateUsd: number;
+  clientOffset: number;
+  totalGross: number;
+  totalNet: number;
+  leanNet: number;
+  idealNet: number;
+}
+
+export function calculatePhase1Budget(includeIdealModule = false): Phase1Budget {
   const coreGross = 28000;
+  const founderSupportCap = 10000;
+  const curriculumDevBudget = 9000;
+  const extraContingencyBudget = 6000;
+  const idealModuleAmount = founderSupportCap + curriculumDevBudget + extraContingencyBudget; // 25,000
+  const idealModuleAddon = includeIdealModule ? idealModuleAmount : 0;
+  const notionalHourlyRateUsd = 125; // Shared FMV rate for Lead Architect Jovan Alleyne & Founder Dennis Augustine
   const clientOffset = 8000; // 3 local SMEs @ $1k (2-Step Charter Co-Pay) + 2 export sprints @ $2.5k
-  const totalGross = coreGross;
+  const totalGross = coreGross + idealModuleAddon;
   const totalNet = totalGross - clientOffset;
-  return { coreGross, clientOffset, totalGross, totalNet };
+  return {
+    coreGross,
+    idealModuleAddon,
+    founderSupportCap,
+    curriculumDevBudget,
+    extraContingencyBudget,
+    notionalHourlyRateUsd,
+    clientOffset,
+    totalGross,
+    totalNet,
+    leanNet: coreGross - clientOffset,
+    idealNet: coreGross + idealModuleAmount - clientOffset,
+  };
 }
 
 export function calculateBalanceModel(exportHoursShare: number) {

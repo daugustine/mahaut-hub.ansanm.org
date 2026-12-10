@@ -1,7 +1,8 @@
 import React from 'react';
-import { BookOpen, Menu, Moon, Sun } from 'lucide-react';
+import { BookOpen, LogOut, Menu, Moon, Sun, UserCheck } from 'lucide-react';
 import { AnsanmLogo } from '../logos/AnsanmLogo';
 import { GLOSSARY_ITEMS } from '../../data/glossary';
+import type { AuthSession } from './LoginModal';
 
 export function TopExecutiveBar({
   isDark,
@@ -12,6 +13,19 @@ export function TopExecutiveBar({
   setMobileNavOpen,
   setGlossaryOpen,
   goToChapter,
+  authSession,
+  onSignOut,
+}: {
+  isDark: boolean;
+  setIsDark: (next: boolean) => void;
+  currencyMode: string;
+  setCurrencyMode: (mode: string) => void;
+  mobileNavOpen: boolean;
+  setMobileNavOpen: (open: boolean) => void;
+  setGlossaryOpen: (open: boolean) => void;
+  goToChapter: (id: string) => void;
+  authSession?: AuthSession;
+  onSignOut?: () => void;
 }) {
   return (
     <header
@@ -42,7 +56,7 @@ export function TopExecutiveBar({
           </button>
         </div>
 
-        <div className="hidden md:flex items-center gap-2 text-xs font-medium">
+        <div className="hidden xl:flex items-center gap-2 text-xs font-medium">
           <span
             className={`px-3 py-1 rounded-full border ${
               isDark
@@ -50,11 +64,11 @@ export function TopExecutiveBar({
                 : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'
             }`}
           >
-            From Mahaut, With Love • Prepared for Mr. Gregor Nassief &amp; Advisors (Dec 2026)
+            From Mahaut, With Love • Multi-Partner Co-Investment Dossier (Dec 2026)
           </span>
         </div>
 
-        {/* Right Controls: Currency, Glossary, Light/Dark */}
+        {/* Right Controls: Currency, Glossary, Light/Dark & Partner Session */}
         <div className="flex items-center gap-2">
           <div
             role="group"
@@ -109,6 +123,26 @@ export function TopExecutiveBar({
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+
+          {authSession?.authenticated && onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              title={`Signed in as ${authSession.displayName || authSession.username} — Click to sign out`}
+              aria-label={`Signed in as ${authSession.displayName || authSession.username}. Sign out`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                isDark
+                  ? 'bg-[#1E1E36] border-[#373755] text-[#CBD5E1] hover:border-[#FF8E72]'
+                  : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#5B4BCC]'
+              }`}
+            >
+              <UserCheck className={`w-3.5 h-3.5 ${isDark ? 'text-[#34D399]' : 'text-[#047857]'}`} />
+              <span className="hidden md:inline max-w-24 truncate">
+                {authSession.username}
+              </span>
+              <LogOut className="w-3.5 h-3.5 opacity-75" />
+            </button>
+          )}
         </div>
       </div>
     </header>

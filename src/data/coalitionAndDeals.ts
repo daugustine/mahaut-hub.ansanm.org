@@ -64,24 +64,24 @@ export const DEAL_CIRCLES = [
     ]
   },
   {
-    shortTab: '2. Dominica (DAIC & GEMS)',
+    shortTab: '2. Dominica Private Sector',
     ring: 'Circle 2 • National Dominica (Phase 1–2)',
     geography: 'Roseau & Island-Wide Dominican Private Sector',
     partners:
-      'Dominica Association of Industry & Commerce (DAIC / Dominica Chamber) • GEMS Holdings & GEMS Foundation • Local Credit Unions • Epic Communications & Jolly’s Pharmacy Allies',
+      'Dominica Association of Industry & Commerce (DAIC / Dominica Chamber) • Local Credit Unions • GEMS Holdings & GEMS Foundation • Epic Communications & Jolly’s Pharmacy Allies',
     logoKeys: ['DAIC', 'DSC'],
     textPartners: [
+      'Dominica Credit Unions',
       'GEMS Foundation & Supply Chain',
       'Phillip Nassief Challenge Winners',
-      'Dominica Credit Unions',
       'Epic & Jolly’s Allies'
     ],
-    status: 'DAIC Outreach Ready • Arm’s-Length Conflict Firewall Active',
+    status: 'DAIC Outreach Ready • Partner & Sponsor Conflict Firewall Active',
     dealSize: 'XCD 2,700–13,500 (USD 1,000–5,000) sprints + managed retainers',
     opportunities: [
+      'DAIC (Dominica Chamber of Commerce) & credit-union packages: cloud accounting/ERP rollouts, member-onboarding workflows, and "Human Firewall" cyber-hygiene setups.',
       'Digital upgrades for independent Phillip Nassief Entrepreneurship Challenge grant winners (XCD 10k–20k recipients), GEMS Artisan Market vendors, and independent supply-chain SMEs.',
-      'Arm’s-Length Conflict-of-Interest Firewall: Any enterprise owned by or affiliated with GEMS Holdings or pilot sponsors participates strictly as a full-rate commercial buyer or uncompensated mentor—never occupying subsidized XCD 2,700 Mahaut SME pilot slots, which are reserved 100% for independent businesses cleared by the Independent Panel.',
-      'DAIC (Dominica Chamber of Commerce) & credit-union packages: cloud accounting/ERP rollouts, member-onboarding workflows, and "Human Firewall" cyber-hygiene setups.'
+      'Arm’s-Length Partner & Sponsor Firewall: Any enterprise owned by or affiliated with a pilot funding partner, sponsor, or major Dominica corporate group (including GEMS Holdings) participates strictly as a full-rate commercial buyer or uncompensated mentor—never occupying subsidized XCD 2,700 Mahaut SME pilot slots, which are reserved 100% for independent businesses cleared by the Independent Panel.'
     ]
   },
   {

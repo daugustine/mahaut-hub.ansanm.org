@@ -7,18 +7,31 @@ This folder houses the modular, Master-Dossier-aligned Vite + React + TypeScript
 ```sh
 cd website
 npm install
-cp .env.example .env.local  # First-time setup only; set SITE_PASSWORD before starting
-npm run dev      # Starts Vite dev server
-npm run build    # Type-checks and builds production bundle into dist/
+cp users.example.json users.json  # First-time setup: configure partner usernames & passwords
+npm run dev                       # Starts Vite dev server
+npm run build                     # Type-checks and builds production bundle into dist/
 ```
 
 In Vercel, set the project root directory to `website` (or deploy directly from the `website` Git repository). Vite is detected automatically and the build output is `dist`.
 
-### Shared site password
+### Modal Login & JSON User Credentials
 
-Sign in at the browser prompt with username `viewer` and the shared password. For local development and `npm run preview`, set `SITE_PASSWORD` in the ignored `.env.local` file or the shell environment, then restart the server. An empty or missing password keeps the site locked.
+Visiting the site opens an Ansanm-branded **Modal Login Page** (no browser Basic Auth popup). Usernames and passwords are stored in the gitignored `website/users.json` file (see `website/users.example.json` for the schema):
 
-On Vercel, add `SITE_PASSWORD` as a sensitive environment variable for **Production and Preview**, then redeploy each environment. Use HTTPS for shared access. The routing middleware protects every request, including direct links to images and JavaScript. Do not prefix the secret with `VITE_` or publish `dist` on its own: a static-only host needs its own server-side access control.
+```json
+{
+  "users": [
+    {
+      "username": "viewer",
+      "password": "replace-with-strong-password",
+      "displayName": "Partner Reviewer"
+    }
+  ]
+}
+```
+
+- **Local Development & Preview (`npm run dev` / `npm run preview`):** Edit `website/users.json` directly—changes take effect immediately on the next login without restarting Vite. An empty, missing, or invalid credentials configuration keeps the site locked (`503`).
+- **Vercel / Cloud Deployment:** Either include `users.json` in your deployment bundle or set `SITE_USERS_JSON` (a JSON string matching `users.example.json`) as a sensitive environment variable for **Production and Preview** (`SITE_PASSWORD` is also supported as a single-account `viewer` fallback). Authenticated sessions use a signed `HttpOnly` cookie, and the routing middleware protects both HTML routes and direct links to compiled JavaScript and dossier assets.
 
 ---
 
@@ -40,8 +53,9 @@ src/
 │   │   └── PartnerMarks.tsx                   # 13 custom SVG partner logos + WCAG AA white PartnerPill & PartnerCard
 │   └── layout/
 │       ├── AmbientBackdrop.tsx                # Fixed blurred floating purple & coral/blue radial orbs
-│       ├── TopExecutiveBar.tsx                # Sticky backdrop-blur header, USD+XCD/USD/XCD toggle, Glossary & Theme buttons
-│       ├── ChapterSidebar.tsx                 # Sticky 9-chapter "Rational Walkthrough" nav + live Phase 1 Budget snapshot
+│       ├── TopExecutiveBar.tsx                # Sticky backdrop-blur header, USD+XCD/USD/XCD toggle, Glossary, Theme & Sign-Out
+│       ├── LoginModal.tsx                     # Ansanm-styled modal login dialog for partner sign-in & session switching
+│       ├── ChapterSidebar.tsx                 # Sticky 9-chapter "Rational Walkthrough" nav + live Two-Tier Budget snapshot
 │       ├── ChapterHeroHeader.tsx              # Section pill, Nunito display title, and subtitle card
 │       ├── ChapterStepper.tsx                 # Bottom Previous / Next pill navigation
 │       └── GlossaryDrawer.tsx                 # Slide-over modal drawer for searching/filtering 57 glossary terms
@@ -56,7 +70,7 @@ src/
     ├── Chapter01MsmeRemoteBalance.tsx         # CEDA Recharts horizontal bar chart + Export/Local cross-subsidy slider
     ├── Chapter02CoalitionEsoDeals.tsx         # Coalition cards, Orbtronics ESO tracks, 5 Deal Circles & 34-org search/filter
     ├── Chapter03DualCurriculum.tsx            # Side-by-Side / Builders Only / MSME Clients Only curriculum switcher
-    ├── Chapter04PhasesDatesBudget.tsx         # Optional FiX27 (+USD 5k) toggle, reconciled budget table & calendar
+    ├── Chapter04PhasesDatesBudget.tsx         # Optional +USD 25k Ideal Capacity toggle, two-tier budget table & calendar
     ├── Chapter05FintechTaxMentors.tsx         # Work Permit vs. WIN Visa switch + 10% Flat-Tax Recharts simulator
     ├── Chapter06UnitEconomics.tsx             # 3-slider export pod, utilization & SME retainer stress-tester
     ├── Chapter07TeamGovernance.tsx            # Core team grid, governance guardrails, Day-90 KPIs & Mahaut Covenant banner
@@ -84,7 +98,7 @@ src/
 ## Interactive Mechanics
 
 - **Global Tri-Mode Currency (`DUAL` | `USD` | `XCD`):** Controlled from the sticky top bar; `formatMoney()` converts every budget figure, simulator output, and tooltip at the fixed `XCD 2.70 = USD 1.00` peg.
-- **Hard-Capped On-Island Phase 1 Budget:** Fixed `USD 28,000` gross minus `USD 8,000` pre-committed client contracts = `USD 20,000 (XCD 54,000)` net ask (`USD 0` founder draw, `USD 0` off-island conference hotel grant cost).
+- **Two-Tier On-Island Phase 1 Budget (`USD 20k` Lean Core / `USD 45k` Ideal Full):** Preserves the `USD 28,000` gross minus `USD 8,000` pre-committed client contracts = `USD 20,000 (XCD 54,000)` Lean Core net ask (`USD 0` founder draw, `USD 0` off-island conference hotel grant cost), with an interactive toggle for the optional `+USD 25,000 (XCD 67,500)` Ideal Module (`up to USD 10,000` partial founder support at identical `USD 125/hr` notional FMV parity with Lead Architect Jovan Alleyne—incentivizing maximum unpaid sweat under Slicing Pie Dynamic Equity—plus `USD 9,000` bilingual curriculum/playbook engineering and `USD 6,000` expanded contingency).
 - **Interactive Simulators & Controls:**
   - *Chapter 01 Cross-Subsidy Slider:* Allocates 333 monthly Squad hours (~1,000 builder hours across 3 pods; `30%–85%` export at `USD 75/hr` Squad rate vs. local Dominican SMEs) and computes quarterly local MSME upgrades (`~8–10/qtr` at `65%–70%` export) and gross margin against `USD 11,300/mo` lean fixed hub overhead.
   - *Chapter 02 Concentric Deal Filter & Collapsible 34-Org Appendix:* Filters across 5 Deal Circles and expands/searches all 34 ecosystem entities on demand.

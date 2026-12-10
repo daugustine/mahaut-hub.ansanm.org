@@ -1,23 +1,80 @@
 import { defineConfig, loadEnv, type Connect } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { checkSiteAccess, privateHeaders } from './middleware.js';
+import { handleSiteRequest, privateHeaders } from './middleware.js';
+
+function readNodeBody(req: Connect.IncomingMessage): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
 
 export default defineConfig(({ mode }) => {
-  const { SITE_PASSWORD } = loadEnv(mode, process.cwd(), 'SITE_PASSWORD');
-  const requirePassword: Connect.NextHandleFunction = (req, res, next) => {
-    const denial = checkSiteAccess(req.headers.authorization, SITE_PASSWORD);
-    if (!denial) return next();
-    res.writeHead(denial.status, denial.headers);
-    res.end(denial.body);
+  const env = loadEnv(mode, process.cwd(), '');
+
+  const requireSessionModal: Connect.NextHandleFunction = async (req, res, next) => {
+    try {
+      const host = req.headers.host || 'localhost:5173';
+      const protoHeader = req.headers['x-forwarded-proto'];
+      const proto = Array.isArray(protoHeader)
+        ? protoHeader[0]
+        : protoHeader?.split(',')[0]?.trim() || 'http';
+      const url = `${proto}://${host}${req.url || '/'}`;
+
+      const headers = new Headers();
+      for (const [key, val] of Object.entries(req.headers)) {
+        if (Array.isArray(val)) {
+          for (const v of val) headers.append(key, v);
+        } else if (val !== undefined) {
+          headers.set(key, val);
+        }
+      }
+
+      const method = req.method || 'GET';
+      const hasBody = method !== 'GET' && method !== 'HEAD';
+      const bodyBuf = hasBody ? await readNodeBody(req) : undefined;
+
+      const webRequest = new Request(url, {
+        method,
+        headers,
+        body: bodyBuf && bodyBuf.length > 0 ? new Uint8Array(bodyBuf) : undefined,
+      });
+
+      const response = await handleSiteRequest(webRequest, {
+        siteUsersJson: env.SITE_USERS_JSON,
+        sitePassword: env.SITE_PASSWORD,
+        sessionSecret: env.SESSION_SECRET,
+      });
+
+      if (!response) {
+        res.setHeader('Cache-Control', privateHeaders['Cache-Control']);
+        return next();
+      }
+
+      res.statusCode = response.status;
+      response.headers.forEach((val, key) => {
+        res.setHeader(key, val);
+      });
+      const outBuf = Buffer.from(await response.arrayBuffer());
+      res.end(outBuf);
+    } catch (err) {
+      next(err);
+    }
   };
 
   return {
     plugins: [
       {
-        name: 'site-password',
-        configureServer(server) { server.middlewares.use(requirePassword); },
-        configurePreviewServer(server) { server.middlewares.use(requirePassword); },
+        name: 'site-modal-login',
+        configureServer(server) {
+          server.middlewares.use(requireSessionModal);
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use(requireSessionModal);
+        },
       },
       react(),
       tailwindcss(),

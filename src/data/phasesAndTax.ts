@@ -5,7 +5,7 @@ export const RECONCILED_PHASES = [
     headline: 'Lock 5 Paying Clients, Seat Independent Panel & Capture Fintech Leads at FiX27',
     budgetNote: 'USD 0 Mahaut Pilot Grant Cash (FiX27 Lounge Self-Funded via CDFA / DX Alliance)',
     milestones: [
-      'Jan 5–26, 2027: Finalize accessible Canefield / Lower Belfast / Mahaut studio; initiate UWI MOU renewal (confirming zero Phase 1 deliverables depend on UWI or multilateral sign-offs); launch CEDA, IDB, CTU, Cloud Carib & UWI "Give-to-Get" campaign; open DAIC, BCCI & CCAC member deal intake.',
+      'Jan 5–26, 2027: Finalize accessible Canefield / Lower Belfast / Mahaut studio; initiate UWI MOU renewal (confirming zero Phase 1 deliverables depend on UWI or multilateral sign-offs); launch CEDA, IDB, CTU, Cloud Carib & UWI "Give-to-Get" campaign; open DAIC, BCCI & CCAC member deal intake; and—if the optional +USD 25k Ideal Module is co-funded—accelerate turnkey bilingual curriculum & sandbox packaging.',
       'Jan 27–29, 2027 (FiX27, Barbados): Host fee-waived CDFA–Ansanm Headshot & Interview Lounge (Dennis Augustine & Galina Chernyshova, 6ix.studio) funded independently via CDFA / DX Alliance resources—earning a 6%–10% BD commission strictly on collected export contracts.',
       'Feb 1 – Mar 14, 2027: Sign 5 pre-committed Cohort 1 contracts (USD 8,000 [XCD 21,600] offset: 3 independent Mahaut SMEs on 2-Step XCD 2,700 Charter Co-Pays + 2 USD 2,500 export sprints), contract the On-Island Resident Technical Floor Lead, and seat the non-partisan Independent 3-Person Selection Panel.'
     ],
@@ -15,9 +15,9 @@ export const RECONCILED_PHASES = [
     phase: 'Phase 1 (Ring 1) • The 90-Day Mahaut Pilot',
     dates: 'March 15 – June 15, 2027 + June 16–30 Audit',
     headline: 'Empower 8–10 Mahaut Youth & Ship 5 ROI-Verified Client Deployments',
-    budgetNote: 'Hard Ceiling: USD 28,000 (XCD 75,600) Gross / USD 20,000 (XCD 54,000) Net',
+    budgetNote: 'Lean Core: USD 20k Net (USD 28k Gross) • Optional +USD 25k Ideal -> USD 45k Net',
     milestones: [
-      'Weeks 1–2 (Mar 15–28): Run 2 Mahaut Corridor Listening Clinics; panel selects 8–10 Mahaut youth (BYOD + 4 Loaner Laptops + upland commute/meal buffer); complete SME CDTI Check-Ups & Week-2 ROI sign-offs.',
+      'Weeks 1–2 (Mar 15–28): Run 2 Mahaut Corridor Listening Clinics; panel selects 8–10 Mahaut youth (BYOD + 4–6 Loaner Laptops + upland commute/meal buffer); complete SME CDTI Check-Ups & Week-2 ROI sign-offs.',
       'Weeks 3–5 (Mar 29 – Apr 18): Deliver Playbook 1 & Playbook 2 Builder Lab supervised in person >=20–25 hrs/wk by the Resident Floor Lead alongside weekly 2-hr MSME Owner Clinics and free Orbtronics LaunchPad onboarding.',
       'Weeks 6–12 (Apr 19 – Jun 15): Build, test, and launch 3 independent Dominican MSME upgrades + 2 export sprints; host Mahaut Demo Day; activate funded 60-day local SME warranty (USD 1,500 ring-fenced reserve).',
       'June 16–30, 2027: Publish ring-fenced Independent Day-90 Financial & Impact Audit.'

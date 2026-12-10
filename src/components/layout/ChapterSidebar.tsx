@@ -12,6 +12,8 @@ export function ChapterSidebar({
   goToChapter,
   currencyMode,
   phase1Budget,
+  includeIdealModule,
+  setIncludeIdealModule,
 }) {
   const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
   const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
@@ -71,19 +73,32 @@ export function ChapterSidebar({
           })}
         </nav>
 
-        {/* Hard-Capped On-Island Budget Snapshot inside Sidebar */}
+        {/* Two-Tier On-Island Budget Snapshot inside Sidebar */}
         <div className={`mt-4 pt-4 border-t ${isDark ? 'border-[#2D2D4A]' : 'border-[#E2E8F0]'}`}>
-          <div className="flex items-center justify-between text-xs mb-1">
-            <span className={textMuted}>Gross 90-Day Pilot Cap</span>
-            <span className="font-bold">
-              {formatMoney(phase1Budget.coreGross, currencyMode === 'XCD' ? 'XCD' : 'USD', true)}
+          <div className="flex items-center justify-between text-xs mb-1.5">
+            <span className={textMuted}>Lean Core Net Ask</span>
+            <span className={`font-bold ${accentEmerald}`}>
+              {formatMoney(phase1Budget.leanNet, currencyMode === 'XCD' ? 'XCD' : 'USD', true)}
             </span>
           </div>
           <div className="flex items-center justify-between text-xs mb-2">
-            <span className={textMuted}>Less 5 Pre-Sold Clients</span>
-            <span className={`font-bold ${accentEmerald}`}>
-              – {formatMoney(phase1Budget.clientOffset, currencyMode === 'XCD' ? 'XCD' : 'USD', true)}
-            </span>
+            <span className={textMuted}>+ Ideal Module (Opt.)</span>
+            <button
+              type="button"
+              aria-pressed={includeIdealModule}
+              onClick={() => setIncludeIdealModule(!includeIdealModule)}
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition-all border ${
+                includeIdealModule
+                  ? 'bg-[#5B4BCC] text-white border-[#5B4BCC]'
+                  : isDark
+                  ? 'bg-[#1A1A2E] text-[#CBD5E1] border-[#373755] hover:border-[#8B7FFF]'
+                  : 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1] hover:border-[#5B4BCC]'
+              }`}
+            >
+              {includeIdealModule
+                ? `ON (+${formatMoney(25000, currencyMode === 'XCD' ? 'XCD' : 'USD', true)})`
+                : 'OFF (USD 0)'}
+            </button>
           </div>
           <div
             className={`rounded-xl p-2.5 text-xs ${
@@ -91,7 +106,7 @@ export function ChapterSidebar({
             }`}
           >
             <div className={`text-[10px] uppercase font-bold ${textMuted}`}>
-              100% On-Island Net Ask
+              {includeIdealModule ? 'Ideal Full Net Ask' : 'Active Lean Net Ask'}
             </div>
             <div className="font-extrabold text-sm mt-0.5">
               {formatMoney(phase1Budget.totalNet, currencyMode)}

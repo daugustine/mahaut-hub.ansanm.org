@@ -6,14 +6,14 @@ const TEAM_MEMBERS = [
   {
     name: 'Dennis Augustine (Mahaut / Dominica & Canada)',
     initials: 'DA',
-    role: 'Founder & Establishment Lead (USD 0 Phase 1 Draw)',
-    bio: 'Mahaut roots; ~30 yrs enterprise software & regional digital policy; Founder, The DX Alliance; Co-Founder, CDFA; DRA founding subcommittee contributor. Intentional 24-month Managing Director succession plan.',
+    role: 'Founder & Establishment Lead (USD 125/hr Parity • Dynamic Equity)',
+    bio: 'Mahaut roots; ~30 yrs enterprise software & regional digital policy; Founder, The DX Alliance; Co-Founder, CDFA; DRA founding subcommittee contributor. USD 0 draw in Lean Core mode (or capped partial support under the optional +USD 25k module at identical USD 125/hr notional FMV parity with Jovan Alleyne, contributing maximum unpaid hours to retain Dynamic Equity). 24-month Managing Director succession plan.',
   },
   {
     name: 'Jovan Alleyne (Dominican Diaspora • Toronto)',
     initials: 'JA',
-    role: 'Lead Solutions Architect & AI Craft Lead',
-    bio: 'Toronto diaspora; 20+ yrs enterprise architecture & engineering leadership; architect of live ansanm.org & sovereign Matrix stack, paired with an On-Island Resident Senior Technical Floor Lead (>=20–25 hrs/wk in Mahaut).',
+    role: 'Lead Solutions Architect & AI Craft Lead (USD 125/hr Notional Parity)',
+    bio: 'Toronto diaspora; 20+ yrs enterprise architecture & engineering leadership; architect of live ansanm.org & sovereign Matrix stack at USD 125/hr notional FMV parity under Slicing Pie, paired with an On-Island Resident Senior Technical Floor Lead (>=20–25 hrs/wk in Mahaut).',
   },
   {
     name: 'Ayodele "Ayo" Andrew (Resident in Dominica)',
@@ -136,17 +136,19 @@ export function Chapter07TeamGovernance({
             <li className="flex items-start gap-2.5">
               <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${accentEmerald}`} />
               <span className={textSecondary}>
-                <strong>Ring-Fenced Pilot Cash &amp; Arm’s-Length Firewall:</strong> Zero Phase 1
-                pilot funds touch founder living expenses, off-island conference lodging, spousal
-                vendors, or private family properties, and zero subsidized SME slots go to sponsor
+                <strong>Ring-Fenced Pilot Cash &amp; Partner Firewall:</strong> Zero Phase 1
+                pilot funds touch off-island conference lodging, spousal vendors, or private family
+                properties, and zero subsidized SME slots go to funding-partner or sponsor
                 affiliates.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${accentEmerald}`} />
               <span className={textSecondary}>
-                <strong>Broad Youth &amp; Builder Co-Ownership:</strong> Transparent Dynamic
-                Equity (Slicing Pie) risk tracking plus a dedicated{' '}
+                <strong>Architect–Founder Parity &amp; Youth Co-Ownership:</strong> Dennis
+                Augustine &amp; Jovan Alleyne share identical <strong>USD 125/hr</strong> notional
+                FMV under Slicing Pie Dynamic Equity (where any partial cash draw reduces unpaid
+                2x equity slices dollar-for-dollar, rewarding maximum unpaid sweat), alongside a{' '}
                 <strong>12%–15% Secretariat &amp; Youth Builder Ownership Carve-Out</strong>.
               </span>
             </li>

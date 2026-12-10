@@ -16,6 +16,7 @@ import { ChapterSidebar } from './components/layout/ChapterSidebar';
 import { ChapterHeroHeader } from './components/layout/ChapterHeroHeader';
 import { ChapterStepper } from './components/layout/ChapterStepper';
 import { GlossaryDrawer } from './components/layout/GlossaryDrawer';
+import { LoginModal, type AuthSession } from './components/layout/LoginModal';
 
 import { Chapter00ExecSummary } from './chapters/Chapter00ExecSummary';
 import { Chapter01MsmeRemoteBalance } from './chapters/Chapter01MsmeRemoteBalance';
@@ -29,11 +30,74 @@ import { Chapter08ExecutiveGlossary } from './chapters/Chapter08ExecutiveGlossar
 
 export default function App() {
   const [activeChapterId, setActiveChapterId] = useState('exec-summary');
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem('ansanm-theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0F0F1A' : '#FAFAFA');
+    try {
+      localStorage.setItem('ansanm-theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage restrictions in private contexts
+    }
   }, [isDark]);
+
+  const [authSession, setAuthSession] = useState<AuthSession>({ authenticated: true });
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/auth/session', {
+      headers: { Accept: 'application/json' },
+      credentials: 'same-origin',
+    })
+      .then(async (res) => {
+        if (cancelled) return;
+        if (res.status === 401) {
+          setAuthSession({ authenticated: false });
+          setLoginModalOpen(true);
+          return;
+        }
+        if (res.ok) {
+          const data = await res.json().catch(() => null);
+          if (!cancelled && data?.authenticated) {
+            setAuthSession({
+              authenticated: true,
+              username: data.username,
+              displayName: data.displayName || data.username,
+            });
+            setLoginModalOpen(false);
+          }
+        }
+      })
+      .catch(() => {
+        // Keep view accessible if running as a pure static preview without /api/auth
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleSignOut = async () => {
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        credentials: 'same-origin',
+      });
+    } catch {
+      // Proceed to lock UI behind modal even if network request fails
+    }
+    setAuthSession({ authenticated: false });
+    setLoginModalOpen(true);
+  };
+
   const [currencyMode, setCurrencyMode] = useState('DUAL'); // 'DUAL' | 'USD' | 'XCD'
+  const [includeIdealModule, setIncludeIdealModule] = useState(false);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [glossaryQuery, setGlossaryQuery] = useState('');
   const [glossaryCategory, setGlossaryCategory] = useState('ALL');
@@ -70,7 +134,10 @@ export default function App() {
   };
 
   // Memoized Simulators & Search Filters
-  const phase1Budget = useMemo(() => calculatePhase1Budget(), []);
+  const phase1Budget = useMemo(
+    () => calculatePhase1Budget(includeIdealModule),
+    [includeIdealModule]
+  );
   const balanceModel = useMemo(() => calculateBalanceModel(exportHoursShare), [exportHoursShare]);
   const taxSim = useMemo(
     () => calculateTaxSim(selectedJurisdiction, mentorCompUsd),
@@ -135,180 +202,203 @@ export default function App() {
         setMobileNavOpen={setMobileNavOpen}
         setGlossaryOpen={setGlossaryOpen}
         goToChapter={goToChapter}
+        authSession={authSession}
+        onSignOut={handleSignOut}
       />
 
-      {/* Main Layout: Left Chapter Sidebar + Right Interactive Stage */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
-        <ChapterSidebar
+      {loginModalOpen ? (
+        <LoginModal
+          isOpen={loginModalOpen}
           isDark={isDark}
-          cardSurface={cardSurface}
-          textMuted={textMuted}
-          mobileNavOpen={mobileNavOpen}
-          activeIndex={activeIndex}
-          activeChapterId={activeChapterId}
-          goToChapter={goToChapter}
-          currencyMode={currencyMode}
-          phase1Budget={phase1Budget}
+          setIsDark={setIsDark}
+          onAuthenticated={(session) => {
+            setAuthSession(session);
+            setLoginModalOpen(false);
+          }}
         />
-
-        <main id="main-stage" className="flex-1 min-w-0 space-y-6">
-          <ChapterHeroHeader
-            isDark={isDark}
-            currentChapter={currentChapter}
-            cardSurface={cardSurface}
-            textSecondary={textSecondary}
-            textMuted={textMuted}
-          />
-
-          {activeChapterId === 'exec-summary' && (
-            <Chapter00ExecSummary
+      ) : (
+        <>
+          {/* Main Layout: Left Chapter Sidebar + Right Interactive Stage */}
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
+            <ChapterSidebar
               isDark={isDark}
               cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
               textMuted={textMuted}
-              currencyMode={currencyMode}
+              mobileNavOpen={mobileNavOpen}
+              activeIndex={activeIndex}
+              activeChapterId={activeChapterId}
               goToChapter={goToChapter}
-            />
-          )}
-
-          {activeChapterId === 'msme-remote-balance' && (
-            <Chapter01MsmeRemoteBalance
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-              textMuted={textMuted}
-              currencyMode={currencyMode}
-              exportHoursShare={exportHoursShare}
-              setExportHoursShare={setExportHoursShare}
-              balanceModel={balanceModel}
-            />
-          )}
-
-          {activeChapterId === 'coalition-eso-deals' && (
-            <Chapter02CoalitionEsoDeals
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-              textMuted={textMuted}
-              selectedCircleIdx={selectedCircleIdx}
-              setSelectedCircleIdx={setSelectedCircleIdx}
-              orgCategoryFilter={orgCategoryFilter}
-              setOrgCategoryFilter={setOrgCategoryFilter}
-              orgSearchQuery={orgSearchQuery}
-              setOrgSearchQuery={setOrgSearchQuery}
-              filteredOrgs={filteredOrgs}
-            />
-          )}
-
-          {activeChapterId === 'dual-curriculum' && (
-            <Chapter03DualCurriculum
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-              textMuted={textMuted}
-              curriculumView={curriculumView}
-              setCurriculumView={setCurriculumView}
-            />
-          )}
-
-          {activeChapterId === 'phases-dates-budget' && (
-            <Chapter04PhasesDatesBudget
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-              textMuted={textMuted}
               currencyMode={currencyMode}
               phase1Budget={phase1Budget}
+              includeIdealModule={includeIdealModule}
+              setIncludeIdealModule={setIncludeIdealModule}
             />
-          )}
 
-          {activeChapterId === 'fintech-tax-mentors' && (
-            <Chapter05FintechTaxMentors
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-              textMuted={textMuted}
-              currencyMode={currencyMode}
-              visaMode={visaMode}
-              setVisaMode={setVisaMode}
-              selectedJurisdiction={selectedJurisdiction}
-              setSelectedJurisdiction={setSelectedJurisdiction}
-              mentorCompUsd={mentorCompUsd}
-              setMentorCompUsd={setMentorCompUsd}
-              taxSim={taxSim}
-            />
-          )}
+            <main id="main-stage" className="flex-1 min-w-0 space-y-6">
+              <ChapterHeroHeader
+                isDark={isDark}
+                currentChapter={currentChapter}
+                cardSurface={cardSurface}
+                textSecondary={textSecondary}
+                textMuted={textMuted}
+              />
 
-          {activeChapterId === 'unit-economics' && (
-            <Chapter06UnitEconomics
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-              textMuted={textMuted}
-              currencyMode={currencyMode}
-              activeExportPods={activeExportPods}
-              setActiveExportPods={setActiveExportPods}
-              podUtilization={podUtilization}
-              setPodUtilization={setPodUtilization}
-              localRetainerCount={localRetainerCount}
-              setLocalRetainerCount={setLocalRetainerCount}
-              econSim={econSim}
-            />
-          )}
+              {activeChapterId === 'exec-summary' && (
+                <Chapter00ExecSummary
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  currencyMode={currencyMode}
+                  phase1Budget={phase1Budget}
+                  includeIdealModule={includeIdealModule}
+                  setIncludeIdealModule={setIncludeIdealModule}
+                  goToChapter={goToChapter}
+                />
+              )}
 
-          {activeChapterId === 'team-governance' && (
-            <Chapter07TeamGovernance
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-            />
-          )}
+              {activeChapterId === 'msme-remote-balance' && (
+                <Chapter01MsmeRemoteBalance
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  currencyMode={currencyMode}
+                  exportHoursShare={exportHoursShare}
+                  setExportHoursShare={setExportHoursShare}
+                  balanceModel={balanceModel}
+                />
+              )}
 
-          {activeChapterId === 'executive-glossary' && (
-            <Chapter08ExecutiveGlossary
-              isDark={isDark}
-              cardSurface={cardSurface}
-              elevatedSurface={elevatedSurface}
-              textSecondary={textSecondary}
-              textMuted={textMuted}
-              glossaryQuery={glossaryQuery}
-              setGlossaryQuery={setGlossaryQuery}
-              glossaryCategory={glossaryCategory}
-              setGlossaryCategory={setGlossaryCategory}
-              filteredGlossary={filteredGlossary}
-            />
-          )}
+              {activeChapterId === 'coalition-eso-deals' && (
+                <Chapter02CoalitionEsoDeals
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  selectedCircleIdx={selectedCircleIdx}
+                  setSelectedCircleIdx={setSelectedCircleIdx}
+                  orgCategoryFilter={orgCategoryFilter}
+                  setOrgCategoryFilter={setOrgCategoryFilter}
+                  orgSearchQuery={orgSearchQuery}
+                  setOrgSearchQuery={setOrgSearchQuery}
+                  filteredOrgs={filteredOrgs}
+                />
+              )}
 
-          <ChapterStepper
+              {activeChapterId === 'dual-curriculum' && (
+                <Chapter03DualCurriculum
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  curriculumView={curriculumView}
+                  setCurriculumView={setCurriculumView}
+                />
+              )}
+
+              {activeChapterId === 'phases-dates-budget' && (
+                <Chapter04PhasesDatesBudget
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  currencyMode={currencyMode}
+                  phase1Budget={phase1Budget}
+                  includeIdealModule={includeIdealModule}
+                  setIncludeIdealModule={setIncludeIdealModule}
+                />
+              )}
+
+              {activeChapterId === 'fintech-tax-mentors' && (
+                <Chapter05FintechTaxMentors
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  currencyMode={currencyMode}
+                  visaMode={visaMode}
+                  setVisaMode={setVisaMode}
+                  selectedJurisdiction={selectedJurisdiction}
+                  setSelectedJurisdiction={setSelectedJurisdiction}
+                  mentorCompUsd={mentorCompUsd}
+                  setMentorCompUsd={setMentorCompUsd}
+                  taxSim={taxSim}
+                />
+              )}
+
+              {activeChapterId === 'unit-economics' && (
+                <Chapter06UnitEconomics
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  currencyMode={currencyMode}
+                  activeExportPods={activeExportPods}
+                  setActiveExportPods={setActiveExportPods}
+                  podUtilization={podUtilization}
+                  setPodUtilization={setPodUtilization}
+                  localRetainerCount={localRetainerCount}
+                  setLocalRetainerCount={setLocalRetainerCount}
+                  econSim={econSim}
+                />
+              )}
+
+              {activeChapterId === 'team-governance' && (
+                <Chapter07TeamGovernance
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                />
+              )}
+
+              {activeChapterId === 'executive-glossary' && (
+                <Chapter08ExecutiveGlossary
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  glossaryQuery={glossaryQuery}
+                  setGlossaryQuery={setGlossaryQuery}
+                  glossaryCategory={glossaryCategory}
+                  setGlossaryCategory={setGlossaryCategory}
+                  filteredGlossary={filteredGlossary}
+                />
+              )}
+
+              <ChapterStepper
+                isDark={isDark}
+                cardSurface={cardSurface}
+                activeIndex={activeIndex}
+                goToChapter={goToChapter}
+              />
+            </main>
+          </div>
+
+          <GlossaryDrawer
+            glossaryOpen={glossaryOpen}
+            setGlossaryOpen={setGlossaryOpen}
             isDark={isDark}
-            cardSurface={cardSurface}
-            activeIndex={activeIndex}
-            goToChapter={goToChapter}
+            elevatedSurface={elevatedSurface}
+            textSecondary={textSecondary}
+            textMuted={textMuted}
+            glossaryQuery={glossaryQuery}
+            setGlossaryQuery={setGlossaryQuery}
+            glossaryCategory={glossaryCategory}
+            setGlossaryCategory={setGlossaryCategory}
+            filteredGlossary={filteredGlossary}
           />
-        </main>
-      </div>
-
-      <GlossaryDrawer
-        glossaryOpen={glossaryOpen}
-        setGlossaryOpen={setGlossaryOpen}
-        isDark={isDark}
-        elevatedSurface={elevatedSurface}
-        textSecondary={textSecondary}
-        textMuted={textMuted}
-        glossaryQuery={glossaryQuery}
-        setGlossaryQuery={setGlossaryQuery}
-        glossaryCategory={glossaryCategory}
-        setGlossaryCategory={setGlossaryCategory}
-        filteredGlossary={filteredGlossary}
-      />
+        </>
+      )}
     </div>
   );
 }

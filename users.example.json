@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "username": "viewer",
+      "password": "replace-with-strong-password",
+      "displayName": "Partner Reviewer"
+    },
+    {
+      "username": "advisor",
+      "password": "replace-with-advisor-password",
+      "displayName": "Due-Diligence Advisor"
+    }
+  ]
+}

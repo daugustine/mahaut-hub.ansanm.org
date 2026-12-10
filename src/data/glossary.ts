@@ -61,7 +61,7 @@ export const GLOSSARY_ITEMS = [
   {
     term: 'BYOD & Community Loaner Pool',
     category: 'Core & Governance',
-    def: 'Bring Your Own Device policy keeping Phase 1 CapEx lean, paired with a 4-to-6-laptop Mahaut Community Loaner Pool (4 budgeted inside Phase 1) so financial hardship never blocks capable youth.'
+    def: 'Bring Your Own Device policy keeping Phase 1 CapEx lean, paired with a 4-to-6-laptop Mahaut Community Loaner Pool (4 budgeted inside the Lean Core pilot, expandable to 6 via the optional +USD 25,000 module) so financial hardship never blocks capable youth.'
   },
   {
     term: 'CARDTP (Caribbean Digital Transformation Project)',
@@ -151,7 +151,7 @@ export const GLOSSARY_ITEMS = [
   {
     term: 'Dynamic Equity (Slicing Pie)',
     category: 'Core & Governance',
-    def: 'Transparent formula-based risk-accounting equity model (created by Mike Moyer) tracking unpaid contributions at 4x for at-risk cash and 2x Fair Market Value for unpaid labor/IP until equity freezes at sustained revenue (USD 15,000/mo x 3 mos) or priced seed (USD 250,000+) milestones.'
+    def: 'Transparent formula-based risk-accounting equity model (created by Mike Moyer) tracking unpaid contributions at 4x for at-risk cash and 2x Fair Market Value for unpaid labor/IP until equity freezes at sustained revenue (USD 15,000/mo x 3 mos) or priced seed (USD 250,000+) milestones. Founder Dennis Augustine and Lead Architect Jovan Alleyne share the exact same USD 125/hr (XCD 337.50/hr) notional hourly rate, and any partial cash support reduces unpaid 2x slices dollar-for-dollar—incentivizing the founder to contribute maximum unpaid hours to retain Dynamic Equity.'
   },
   {
     term: 'ECCB & ECPCGC',
@@ -191,7 +191,7 @@ export const GLOSSARY_ITEMS = [
   {
     term: 'GEMS Foundation & Supply Chain',
     category: 'Partners, BSOs & ESO',
-    def: 'Dominican hospitality training school, Phillip Nassief Entrepreneurship Challenge, Artisan Market, and independent supply-chain ecosystem—guarded by an explicit conflict firewall reserving subsidized XCD 2,700 pilot slots 100% for independent SMEs cleared by the Independent Panel.'
+    def: 'Dominican hospitality training school, Phillip Nassief Entrepreneurship Challenge, Artisan Market, and independent supply-chain ecosystem—guarded by an explicit partner/sponsor conflict firewall reserving subsidized XCD 2,700 pilot slots 100% for independent SMEs cleared by the Independent Panel.'
   },
   {
     term: 'GENIUS Act (U.S.) & MiCA (EU)',

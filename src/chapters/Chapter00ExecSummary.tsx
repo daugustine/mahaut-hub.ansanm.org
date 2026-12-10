@@ -12,6 +12,9 @@ export function Chapter00ExecSummary({
   textSecondary,
   textMuted,
   currencyMode,
+  phase1Budget,
+  includeIdealModule,
+  setIncludeIdealModule,
   goToChapter,
 }) {
   const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
@@ -58,15 +61,32 @@ export function Chapter00ExecSummary({
         {/* 4 Top-Line KPI Pills */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
-            <div className={`text-[11px] font-bold uppercase ${accentCoral}`}>
-              100% On-Island Net Ask
+            <div className="flex items-center justify-between gap-1.5">
+              <div className={`text-[11px] font-bold uppercase ${accentCoral}`}>
+                {includeIdealModule ? 'Ideal Full Net Ask' : 'Lean Core Net Ask'}
+              </div>
+              <button
+                type="button"
+                aria-pressed={includeIdealModule}
+                onClick={() => setIncludeIdealModule(!includeIdealModule)}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold border transition-all ${
+                  includeIdealModule
+                    ? 'bg-[#5B4BCC] text-white border-[#5B4BCC]'
+                    : isDark
+                    ? 'bg-[#1E1E36] text-[#CBD5E1] border-[#373755] hover:border-[#8B7FFF]'
+                    : 'bg-white text-[#334155] border-[#CBD5E1] hover:border-[#5B4BCC]'
+                }`}
+              >
+                {includeIdealModule ? '+USD 25k ON' : '+USD 25k Opt.'}
+              </button>
             </div>
             <div className="ansanm-heading text-xl font-extrabold mt-1">
-              {formatMoney(20000, currencyMode)}
+              {formatMoney(phase1Budget.totalNet, currencyMode)}
             </div>
             <div className={`text-xs mt-1 ${textMuted}`}>
-              {formatMoney(28000, currencyMode, true)} hard cap minus{' '}
-              {formatMoney(8000, currencyMode, true)} locked client revenue
+              {includeIdealModule
+                ? `${formatMoney(phase1Budget.totalGross, currencyMode, true)} gross (incl. optional +USD 25k founder/curriculum/contingency) minus ${formatMoney(phase1Budget.clientOffset, currencyMode, true)} locked revenue`
+                : `${formatMoney(phase1Budget.coreGross, currencyMode, true)} core cap minus ${formatMoney(phase1Budget.clientOffset, currencyMode, true)} locked revenue (optional +${formatMoney(25000, currencyMode, true)} ideal module)`}
             </div>
           </div>
 
@@ -218,8 +238,8 @@ export function Chapter00ExecSummary({
           Interactive Dossier Map — Click Any Pillar to Dive Deeper
         </h3>
         <p className={`text-xs mb-5 ${textMuted}`}>
-          Designed for rational scrutiny by Mr. Nassief, constituency leadership, and
-          financial/legal reviewers.
+          Designed for rigorous due diligence by prospective strategic, philanthropic,
+          private-sector, institutional, and constituency partners.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -237,7 +257,7 @@ export function Chapter00ExecSummary({
               num: '02',
               title: 'Launch Coalition, Orbtronics ESO & 5 Deal Circles',
               summary:
-                'CEDA, IDB, CTU, Cloud Carib & UWI launch campaign + free Orbtronics tracks + 2-Step Charter Co-Pays, GEMS conflict firewall & collapsible 34-org audit.',
+                'CEDA, IDB, CTU, Cloud Carib & UWI launch campaign + free Orbtronics tracks + 2-Step Charter Co-Pays, arm’s-length sponsor firewall & collapsible 34-org audit.',
               cta: 'Explore Partners & Deal Circles'
             },
             {
@@ -251,10 +271,10 @@ export function Chapter00ExecSummary({
             {
               id: 'phases-dates-budget',
               num: '04',
-              title: 'Hard-Capped On-Island Budget & Post-Election Calendar',
+              title: 'Two-Tier On-Island Budget & Post-Election Calendar',
               summary:
-                '100% on-island USD 28k gross / USD 20k net pilot (with itemized Floor Lead, 60-day warranty reserve & upland commute buffer; FiX27 self-funded).',
-              cta: 'Inspect Itemized Budget & Dates'
+                'USD 20k net Lean Core pilot + optional +USD 25k Ideal Module (founder support at USD 125/hr Architect parity, curriculum dev & contingency; FiX27 self-funded).',
+              cta: 'Inspect Two-Tier Budget & Dates'
             },
             {
               id: 'fintech-tax-mentors',
