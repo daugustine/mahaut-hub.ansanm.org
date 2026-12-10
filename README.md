@@ -68,8 +68,8 @@ src/
 ## How It Was Styled
 
 1. **Tailwind CSS Utility-First Bento Cards + Frosted Glass ("Keynote Dark" & "Reading Light")**
-   - **Keynote Dark (default):** `#0F0F1A` canvas (`bgMain`), `#1E1E36`/80 translucent cards with `backdrop-blur-xl` and `#2D2D4A` borders (`cardSurface`), and `#1A1A2E` nested bento tiles with `#373755` borders (`elevatedSurface`).
-   - **Reading Light:** `#FAFAFA` canvas, crisp `#FFFFFF` cards (`#E2E8F0` borders), and `#F1F5F9` nested tiles (`#CBD5E1` borders).
+   - **Reading Light (default):** `#FAFAFA` canvas, crisp `#FFFFFF` cards (`#E2E8F0` borders), and `#F1F5F9` nested tiles (`#CBD5E1` borders).
+   - **Keynote Dark:** `#0F0F1A` canvas (`bgMain`), `#1E1E36`/80 translucent cards with `backdrop-blur-xl` and `#2D2D4A` borders (`cardSurface`), and `#1A1A2E` nested bento tiles with `#373755` borders (`elevatedSurface`).
 2. **Typography Pairing**
    - **Headings (`.ansanm-heading`):** `Nunito` (`font-bold` / `font-extrabold`, tight tracking) for warmth and executive clarity.
    - **Body & Controls:** `Inter` for dense tables, financial KPIs, and filter controls.

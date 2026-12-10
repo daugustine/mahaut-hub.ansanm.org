@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CHAPTERS } from './data/chapters';
 import { MASTER_ORG_DIRECTORY } from './data/coalitionAndDeals';
 import { GLOSSARY_ITEMS } from './data/glossary';
@@ -29,7 +29,10 @@ import { Chapter08ExecutiveGlossary } from './chapters/Chapter08ExecutiveGlossar
 
 export default function App() {
   const [activeChapterId, setActiveChapterId] = useState('exec-summary');
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0F0F1A' : '#FAFAFA');
+  }, [isDark]);
   const [currencyMode, setCurrencyMode] = useState('DUAL'); // 'DUAL' | 'USD' | 'XCD'
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [glossaryQuery, setGlossaryQuery] = useState('');
