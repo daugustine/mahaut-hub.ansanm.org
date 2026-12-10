@@ -1,6 +1,16 @@
 # From Mahaut, With Love — Ansanm Interactive Proposal Dossier (`website/`)
 
-This folder houses the modular, Master-Dossier-aligned Vite + React + TypeScript + Tailwind CSS v4 + Recharts application unpacked from the Gemini Canvas interactive proposal dossier (`docs/ansanm_interactive_proposal_dossier.tsx`) and aligned 100% with `docs/gregor_nassief_the_ansanm_movement_master_dossier.md`.
+The website presents the December 2026 plain-English [Ansanm Mahaut Hub Dossier](<../docs/Ansanm Mahaut Hub Dossier.md>). It opens with the elevator pitch and executive summary, followed by sections 1–7. The budget, partner explorer, and other interactive tools are available alongside the relevant chapters.
+
+### Updating the dossier
+
+The website deploys as a standalone repository. When the editorial Markdown changes, copy it into the website from this directory:
+
+```powershell
+Copy-Item -LiteralPath '..\docs\Ansanm Mahaut Hub Dossier.md' -Destination '.\src\data\dossier.md'
+```
+
+The [reading view](./src/components/DossierArticle.tsx), glossary search, and inline definitions use that same [manuscript](./src/data/dossier.md). Underlined terms reveal their definitions on hover, keyboard focus, or tap; Escape dismisses them. If a new compound term has a short form used in the text, add the alias in [glossary.ts](./src/data/glossary.ts). The downloadable master white paper is a separate PDF.
 
 ## Run Locally & Deploy
 
@@ -9,7 +19,8 @@ cd website
 npm install
 cp users.example.json users.json  # First-time setup: configure partner usernames & passwords
 npm run dev                       # Starts Vite dev server
-npm run build                     # Type-checks and builds production bundle into dist/
+npm test                          # Checks dossier rendering, glossary matching and site access
+npm run build                     # Builds production bundle into dist/
 ```
 
 In Vercel, set the project root directory to `website` (or deploy directly from the `website` Git repository). Vite is detected automatically and the build output is `dist`.
@@ -73,25 +84,25 @@ src/
 │       ├── AmbientBackdrop.tsx                # Fixed blurred floating purple & coral/blue radial orbs
 │       ├── TopExecutiveBar.tsx                # Sticky backdrop-blur header, USD+XCD/USD/XCD toggle, Glossary, Theme & Sign-Out
 │       ├── LoginModal.tsx                     # Ansanm-styled modal login dialog for partner sign-in & session switching
-│       ├── ChapterSidebar.tsx                 # Sticky 9-chapter "Rational Walkthrough" nav + live Two-Tier Budget snapshot
+│       ├── ChapterSidebar.tsx                 # Chapter navigation + live two-tier budget snapshot
 │       ├── ChapterHeroHeader.tsx              # Section pill, Nunito display title, and subtitle card
 │       ├── ChapterStepper.tsx                 # Bottom Previous / Next pill navigation
 │       └── GlossaryDrawer.tsx                 # Slide-over modal drawer for searching/filtering 57 glossary terms
 ├── data/
-│   ├── chapters.ts                            # Chapters 00–08 metadata & Lucide icons
+│   ├── dossier.md / dossier.ts                # Manuscript and parsed sections, tables and glossary
+│   ├── chapters.ts                            # Sections 00–07, navigation labels & Lucide icons
 │   ├── coalitionAndDeals.ts                   # CEDA empirical chart data, Orbtronics tracks, 5 Deal Circles & 34-org directory
-│   ├── curricula.ts                           # 12-week Builder & MSME Client curricula
 │   ├── phasesAndTax.ts                        # Reconciled 2027–2028 phases & 5-jurisdiction tax rules
-│   └── glossary.ts                            # 57 categorized executive glossary entries
+│   └── glossary.ts                            # Glossary aliases and whole-term matching
 └── chapters/
-    ├── Chapter00ExecSummary.tsx               # KPI cards, partner strip, 4-phase strip & 6-pillar interactive jump map
+    ├── Chapter00ExecSummary.tsx               # Pilot snapshot and partner logos
     ├── Chapter01MsmeRemoteBalance.tsx         # CEDA Recharts horizontal bar chart + Export/Local cross-subsidy slider
-    ├── Chapter02CoalitionEsoDeals.tsx         # Coalition cards, Orbtronics ESO tracks, 5 Deal Circles & 34-org search/filter
+    ├── Chapter02CoalitionEsoDeals.tsx         # 5 Deal Circles & 34-org search/filter
     ├── Chapter03DualCurriculum.tsx            # Side-by-Side / Builders Only / MSME Clients Only curriculum switcher
-    ├── Chapter04PhasesDatesBudget.tsx         # Optional +USD 25k Ideal Capacity toggle, two-tier budget table & calendar
+    ├── Chapter04PhasesDatesBudget.tsx         # Optional +USD 25k Ideal Capacity toggle and two-tier budget table
     ├── Chapter05FintechTaxMentors.tsx         # Work Permit vs. WIN Visa switch + 10% Flat-Tax Recharts simulator
     ├── Chapter06UnitEconomics.tsx             # 3-slider export pod, utilization & SME retainer stress-tester
-    ├── Chapter07TeamGovernance.tsx            # Core team grid, governance guardrails, Day-90 KPIs & Mahaut Covenant banner
+    ├── Chapter07TeamGovernance.tsx            # Supplementary team profiles and portraits
     └── Chapter08ExecutiveGlossary.tsx         # Full-page two-column searchable & filterable glossary
 ```
 
@@ -115,12 +126,12 @@ src/
 
 ## Interactive Mechanics
 
-- **Global Tri-Mode Currency (`DUAL` | `USD` | `XCD`):** Controlled from the sticky top bar; `formatMoney()` converts every budget figure, simulator output, and tooltip at the fixed `XCD 2.70 = USD 1.00` peg.
+- **Currency (`DUAL` | `USD` | `XCD`):** The top-bar control changes calculator and budget displays at the fixed `XCD 2.70 = USD 1.00` peg. Manuscript figures and glossary definitions keep their authored currency labels.
 - **Two-Tier On-Island Phase 1 Budget (`USD 20k` Lean Core / `USD 45k` Ideal Full):** Preserves the `USD 28,000` gross minus `USD 8,000` pre-committed client contracts = `USD 20,000 (XCD 54,000)` Lean Core net ask (`USD 0` founder draw, `USD 0` off-island conference hotel grant cost), with an interactive toggle for the optional `+USD 25,000 (XCD 67,500)` Ideal Module (`up to USD 10,000` partial founder support at identical `USD 125/hr` notional FMV parity with Lead Architect Jovan Alleyne—incentivizing maximum unpaid sweat under Slicing Pie Dynamic Equity—plus `USD 9,000` bilingual curriculum/playbook engineering and `USD 6,000` expanded contingency).
 - **Interactive Simulators & Controls:**
   - *Chapter 01 Cross-Subsidy Slider:* Allocates 333 monthly Squad hours (~1,000 builder hours across 3 pods; `30%–85%` export at `USD 75/hr` Squad rate vs. local Dominican SMEs) and computes quarterly local MSME upgrades (`~8–10/qtr` at `65%–70%` export) and gross margin against `USD 11,300/mo` lean fixed hub overhead.
   - *Chapter 02 Concentric Deal Filter & Collapsible 34-Org Appendix:* Filters across 5 Deal Circles and expands/searches all 34 ecosystem entities on demand.
   - *Chapter 03 Dual Curriculum Switcher:* Toggles Side-by-Side, Builders Only, or MSME Clients Only tracks.
   - *Chapter 05 2027 10% Flat-Tax & 1:3 Understudy Simulator:* Compares Specialist Work Permit (`~USD 295/yr`, paired with a mandatory `1:3` Dominican Youth Understudy Plan) vs. WIN 18-month visa across 5 origins (`Canada`, `UK`, `EU`, `US`, `Local Dominican`).
-  - *Chapter 06 Unit Economics Stress-Tester:* Varies export pod count (`1–6`, `160` Squad-hrs/mo each at `USD 75/hr`), utilization (`45%–85%`), and local SME retainers (`3–30`) plus `~8` local SME sprints/quarter against `USD 11,300/mo` lean fixed hub overhead—hitting the Master Dossier's exact `~USD 21,940/mo (XCD 59,238/mo)` break-even at `2` export pods, `68%` utilization, and `10` local SLAs.
-- **Two-Way Glossary Access:** Accessible both as Chapter 08 and from anywhere via the top-bar slide-over `GlossaryDrawer` (`57` terms across 5 categories, synced verbatim with the Master Dossier).
+  - *Chapter 04 Unit Economics Lab:* Varies export pod count, utilization and local SME retainers to test hub break-even.
+- **Glossary access:** Section 07, the top-bar drawer, and inline tooltips share all 57 definitions from the manuscript.

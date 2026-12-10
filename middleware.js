@@ -674,8 +674,8 @@ export function renderLoginModalPage(errorMessage = '', prefillUsername = '') {
           From Mahaut, With Love — Interactive Dossier
         </h1>
         <p id="login-modal-desc" class="subtitle">
-          Sign in with your partner credentials to inspect the 9-chapter interactive blueprint,
-          two-tier budget options, and unit-economics simulators.
+          Sign in to read the plain-English dossier, explore the pilot budget,
+          and look up terms as you go.
         </p>
 
         <div

@@ -18,6 +18,7 @@ import { ChapterStepper } from './components/layout/ChapterStepper';
 import { GlossaryDrawer } from './components/layout/GlossaryDrawer';
 import { LoginModal, type AuthSession } from './components/layout/LoginModal';
 
+import { DossierArticle } from './components/DossierArticle';
 import { Chapter00ExecSummary } from './chapters/Chapter00ExecSummary';
 import { Chapter01MsmeRemoteBalance } from './chapters/Chapter01MsmeRemoteBalance';
 import { Chapter02CoalitionEsoDeals } from './chapters/Chapter02CoalitionEsoDeals';
@@ -30,6 +31,7 @@ import { Chapter08ExecutiveGlossary } from './chapters/Chapter08ExecutiveGlossar
 
 export default function App() {
   const [activeChapterId, setActiveChapterId] = useState('exec-summary');
+  const [chapterView, setChapterView] = useState<'read' | 'tool' | 'economics'>('read');
   const [isDark, setIsDark] = useState(() => {
     try {
       return localStorage.getItem('ansanm-theme') === 'dark';
@@ -129,6 +131,7 @@ export default function App() {
 
   const goToChapter = (id: string) => {
     setActiveChapterId(id);
+    setChapterView('read');
     setMobileNavOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -243,12 +246,27 @@ export default function App() {
                 textMuted={textMuted}
               />
 
-              {activeChapterId === 'exec-summary' && (
+              {currentChapter.tool && (
+                <div role="group" aria-label="Chapter view" className="flex flex-wrap gap-2">
+                  {([
+                    ['read', 'Read dossier'], ['tool', currentChapter.tool],
+                    ...(activeChapterId === 'phases-dates-budget' ? [['economics', 'Unit economics lab'] as const] : []),
+                  ] as const).map(([view, label]) => (
+                    <button key={view} type="button" aria-pressed={chapterView === view}
+                      className={`rounded-full border px-4 py-2 text-sm font-semibold ${chapterView === view ? 'bg-[#5B4BCC] border-[#5B4BCC] text-white' : cardSurface}`}
+                      onClick={() => setChapterView(view)}>{label}</button>
+                  ))}
+                </div>
+              )}
+
+              {chapterView === 'read' && activeChapterId !== 'executive-glossary' && activeChapterId !== 'dual-curriculum' && (
+                <DossierArticle nodes={currentChapter.nodes} surface={cardSurface} />
+              )}
+
+              {activeChapterId === 'exec-summary' && chapterView === 'tool' && (
                 <Chapter00ExecSummary
                   isDark={isDark}
-                  cardSurface={cardSurface}
                   elevatedSurface={elevatedSurface}
-                  textSecondary={textSecondary}
                   textMuted={textMuted}
                   currencyMode={currencyMode}
                   phase1Budget={phase1Budget}
@@ -258,7 +276,7 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'msme-remote-balance' && (
+              {activeChapterId === 'msme-remote-balance' && chapterView === 'tool' && (
                 <Chapter01MsmeRemoteBalance
                   isDark={isDark}
                   cardSurface={cardSurface}
@@ -272,7 +290,7 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'coalition-eso-deals' && (
+              {activeChapterId === 'coalition-eso-deals' && chapterView === 'tool' && (
                 <Chapter02CoalitionEsoDeals
                   isDark={isDark}
                   cardSurface={cardSurface}
@@ -291,21 +309,17 @@ export default function App() {
 
               {activeChapterId === 'dual-curriculum' && (
                 <Chapter03DualCurriculum
-                  isDark={isDark}
                   cardSurface={cardSurface}
-                  elevatedSurface={elevatedSurface}
-                  textSecondary={textSecondary}
-                  textMuted={textMuted}
+                  nodes={currentChapter.nodes}
                   curriculumView={curriculumView}
                   setCurriculumView={setCurriculumView}
                 />
               )}
 
-              {activeChapterId === 'phases-dates-budget' && (
+              {activeChapterId === 'phases-dates-budget' && chapterView === 'tool' && (
                 <Chapter04PhasesDatesBudget
                   isDark={isDark}
                   cardSurface={cardSurface}
-                  elevatedSurface={elevatedSurface}
                   textSecondary={textSecondary}
                   textMuted={textMuted}
                   currencyMode={currencyMode}
@@ -315,7 +329,7 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'fintech-tax-mentors' && (
+              {activeChapterId === 'fintech-tax-mentors' && chapterView === 'tool' && (
                 <Chapter05FintechTaxMentors
                   isDark={isDark}
                   cardSurface={cardSurface}
@@ -333,7 +347,7 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'unit-economics' && (
+              {activeChapterId === 'phases-dates-budget' && chapterView === 'economics' && (
                 <Chapter06UnitEconomics
                   isDark={isDark}
                   cardSurface={cardSurface}
@@ -351,13 +365,9 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'team-governance' && (
-                <Chapter07TeamGovernance
-                  isDark={isDark}
-                  cardSurface={cardSurface}
-                  elevatedSurface={elevatedSurface}
-                  textSecondary={textSecondary}
-                />
+              {activeChapterId === 'team-governance' && chapterView === 'tool' && (
+                <Chapter07TeamGovernance isDark={isDark} cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface} textSecondary={textSecondary} />
               )}
 
               {activeChapterId === 'executive-glossary' && (

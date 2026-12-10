@@ -1,4 +1,4 @@
-import React from 'react';
+import { withGlossaryTerms } from '../components/GlossaryText';
 import {
   ResponsiveContainer,
   BarChart,
@@ -27,64 +27,9 @@ export function Chapter01MsmeRemoteBalance({
   const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
   const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
   const accentMagenta = isDark ? 'text-[#E879C0]' : 'text-[#9D174D]';
-  const accentAmber = isDark ? 'text-[#FBBF24]' : 'text-[#B45309]';
-  const accentRed = isDark ? 'text-[#F87171]' : 'text-[#B91C1C]';
 
-  return (
+  return withGlossaryTerms(
     <div className="space-y-6">
-      {/* Why Pure Remote OR Pure Local Alone Fails */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className={`rounded-3xl border p-5 ${cardSurface}`}>
-          <span className={`text-[11px] font-bold uppercase ${accentRed}`}>
-            Trap 1 • 100% Remote Enclave
-          </span>
-          <h3 className="ansanm-heading font-bold text-lg mt-1">
-            "Brain-Drain-in-Place"
-          </h3>
-          <p className={`text-xs mt-2 leading-relaxed ${textSecondary}`}>
-            If Mahaut youth only build for USD 75/hr North American and European clients,
-            local Canefield agro-processors, Mahaut retailers, and Dominican tour guides get
-            priced out—leaving local businesses stuck in manual ledgers and 15%–30% foreign
-            OTA leakage.
-          </p>
-        </div>
-
-        <div className={`rounded-3xl border p-5 ${cardSurface}`}>
-          <span className={`text-[11px] font-bold uppercase ${accentAmber}`}>
-            Trap 2 • 100% Local Micro-SMEs
-          </span>
-          <h3 className="ansanm-heading font-bold text-lg mt-1">
-            Permanent Donor Dependency
-          </h3>
-          <p className={`text-xs mt-2 leading-relaxed ${textSecondary}`}>
-            Because 93.6% of regional firms are Micro (77.7%) or Small (15.9%)—unable to absorb
-            bloated Silicon Valley software licenses or USD 150/hr foreign consultants—serving
-            local micro-businesses alone at XCD 2,700 co-pays cannot sustain senior
-            engineering mentorship or stop ambitious Dominican graduates from emigrating.
-          </p>
-        </div>
-
-        <div
-          className={`rounded-3xl border p-5 ${
-            isDark
-              ? 'bg-[#1A1A2E] border-[#10B981]/50'
-              : 'bg-[#ECFDF5]/60 border-[#10B981]'
-          }`}
-        >
-          <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
-            Ansanm Solution • Shared-Core Engine
-          </span>
-          <h3 className="ansanm-heading font-bold text-lg mt-1">
-            Earn Globally, Modernize Locally
-          </h3>
-          <p className={`text-xs mt-2 leading-relaxed ${textSecondary}`}>
-            75% of the technical DNA is shared! Payment APIs, SQL accounting reconciliation,
-            workflow automation, and cyber-hygiene serve <em>both</em> local Dominican SMEs
-            (via 2-Step XCD 2,700 Charter Co-Pays) and high-margin USD 75/hr Payment-Ops &amp;
-            RegTech Squads that keep the hub profitable.
-          </p>
-        </div>
-      </div>
 
       {/* CEDA Empirical Baseline Chart + Mapping Table */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>

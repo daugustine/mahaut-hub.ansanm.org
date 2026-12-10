@@ -36,7 +36,7 @@ export function Chapter08ExecutiveGlossary({
               aria-label="Search executive glossary"
               value={glossaryQuery}
               onChange={(e) => setGlossaryQuery(e.target.value)}
-              placeholder="Search 57 terms (e.g., CCAC, MiCA, 10% PIT, RocketShip)..."
+              placeholder={`Search ${GLOSSARY_ITEMS.length} terms (e.g., CCAC, MiCA, RocketShip)...`}
               className={`w-full pl-10 pr-4 py-2 rounded-2xl text-xs border ${
                 isDark
                   ? 'bg-[#1A1A2E] border-[#373755] text-white'

@@ -64,7 +64,7 @@ export function TopExecutiveBar({
                 : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'
             }`}
           >
-            From Mahaut, With Love • Multi-Partner Co-Investment Dossier (Dec 2026)
+            From Mahaut, With Love • Plain-English Business Edition (Dec 2026)
           </span>
         </div>
 
@@ -110,6 +110,7 @@ export function TopExecutiveBar({
           <button
             type="button"
             onClick={() => setGlossaryOpen(true)}
+            aria-label={`Open glossary (${GLOSSARY_ITEMS.length} terms)`}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
               isDark
                 ? 'bg-[#1E1E36] border-[#373755] text-[#E2E8F0] hover:border-[#8B7FFF]'

@@ -1,4 +1,4 @@
-import React from 'react';
+import { withGlossaryTerms } from '../components/GlossaryText';
 import { formatMoney } from '../utils/currency';
 
 export function Chapter06UnitEconomics({
@@ -21,7 +21,7 @@ export function Chapter06UnitEconomics({
   const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
   const accentRed = isDark ? 'text-[#F87171]' : 'text-[#B91C1C]';
 
-  return (
+  return withGlossaryTerms(
     <div className="space-y-6">
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>

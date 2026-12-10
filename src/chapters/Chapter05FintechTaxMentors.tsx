@@ -1,4 +1,4 @@
-import React from 'react';
+import { withGlossaryTerms } from '../components/GlossaryText';
 import {
   ResponsiveContainer,
   BarChart,
@@ -29,55 +29,9 @@ export function Chapter05FintechTaxMentors({
 }) {
   const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
   const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
-  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
 
-  return (
+  return withGlossaryTerms(
     <div className="space-y-6">
-      {/* Market Validation Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className={`rounded-3xl border p-5 ${cardSurface}`}>
-          <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
-            Fintech Payment-Ops &amp; RegTech Demand
-          </span>
-          <div className="ansanm-heading text-2xl font-extrabold mt-1">
-            25.9% Compliance Tags
-          </div>
-          <p className={`text-xs mt-1.5 leading-relaxed ${textSecondary}`}>
-            Late-2026 hiring data (<em>Finjobsly</em> Oct 2026; <em>Find Web3</em> Dec 2026) shows
-            compliance appearing in <strong>25.9%</strong> of fintech job postings (behind payments
-            at 47%) and regulated digital-asset compliance paying a{' '}
-            <strong>USD 162,000/yr median</strong> amid EU MiCA &amp; U.S. GENIUS Act bottlenecks.
-          </p>
-        </div>
-
-        <div className={`rounded-3xl border p-5 ${cardSurface}`}>
-          <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
-            EU Whitelist + 10% Flat PIT
-          </span>
-          <div className="ansanm-heading text-2xl font-extrabold mt-1">
-            Oct 9, 2026 Green Tier
-          </div>
-          <p className={`text-xs mt-1.5 leading-relaxed ${textSecondary}`}>
-            Council of the EU confirmed Dominica has zero pending tax commitments—so European
-            enterprise &amp; MiCA clients face <strong>zero EU tax-haven withholding</strong> while
-            residents pay a <strong>10% flat PIT</strong> from Jan 1, 2027.
-          </p>
-        </div>
-
-        <div className={`rounded-3xl border p-5 ${cardSurface}`}>
-          <span className={`text-[11px] font-bold uppercase ${accentIndigo}`}>
-            Mandatory Local Skill Transfer
-          </span>
-          <div className="ansanm-heading text-2xl font-extrabold mt-1">
-            1:3 Understudy Mandate
-          </div>
-          <p className={`text-xs mt-1.5 leading-relaxed ${textSecondary}`}>
-            Every foreign Specialist Work Permit sponsored by Ansanm requires a formal{' '}
-            <strong>1:3 Dominican Youth Understudy Plan</strong> graduating local Pod Leads within
-            18–24 months while boosting year-round eco-hospitality stays.
-          </p>
-        </div>
-      </div>
 
       {/* Interactive Foreign Mentor Tax & Immigration Simulator */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>

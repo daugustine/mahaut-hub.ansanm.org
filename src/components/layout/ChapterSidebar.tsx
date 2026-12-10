@@ -29,7 +29,7 @@ export function ChapterSidebar({
       <div className={`rounded-3xl border p-4 ${cardSurface}`}>
         <div className="flex items-center justify-between mb-3 px-2">
           <span className={`text-[11px] font-bold uppercase tracking-wider ${accentCoral}`}>
-            Rational Walkthrough
+            Dossier chapters
           </span>
           <span className={`text-[11px] font-semibold ${textMuted}`}>
             {activeIndex + 1} / {CHAPTERS.length}

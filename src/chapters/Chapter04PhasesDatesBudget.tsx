@@ -1,14 +1,10 @@
-import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
-import { CdfaLogo } from '../components/logos/CdfaLogo';
+import { withGlossaryTerms } from '../components/GlossaryText';
 import { PartnerPill } from '../components/logos/PartnerMarks';
-import { RECONCILED_PHASES } from '../data/phasesAndTax';
 import { formatMoney } from '../utils/currency';
 
 export function Chapter04PhasesDatesBudget({
   isDark,
   cardSurface,
-  elevatedSurface,
   textSecondary,
   textMuted,
   currencyMode,
@@ -18,9 +14,8 @@ export function Chapter04PhasesDatesBudget({
 }) {
   const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
   const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
-  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
 
-  return (
+  return withGlossaryTerms(
     <div className="space-y-6">
       {/* Interactive Optional +USD 25,000 Ideal Founder, Curriculum & Contingency Module Card */}
       <div
@@ -47,7 +42,7 @@ export function Chapter04PhasesDatesBudget({
               >
                 Ideal, Strictly Optional Capacity Module • +{formatMoney(25000, currencyMode)}
               </span>
-            </div>
+                </div>
             <h3 className="ansanm-heading text-lg sm:text-xl font-extrabold">
               Optional Founder Sustainability, Bilingual Curriculum &amp; Contingency Module
             </h3>
@@ -256,77 +251,6 @@ export function Chapter04PhasesDatesBudget({
         </div>
       </div>
 
-      {/* Self-Funded FiX27 CDFA-Ansanm Lounge Callout (USD 0 Grant Cost) */}
-      <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-2.5 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center justify-center px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] shadow-xs">
-                <CdfaLogo variant="secondary" isDark={false} size={26} />
-              </div>
-              <PartnerPill partnerKey="FINTECH_ISLANDS" height={24} />
-              <PartnerPill partnerKey="STUDIO_6IX" height={24} />
-              <span
-                className={`text-[11px] font-bold uppercase px-2.5 py-1 rounded-full ${
-                  isDark
-                    ? 'bg-[#10B981]/15 text-[#34D399]'
-                    : 'bg-[#D1FAE5] text-[#047857]'
-                }`}
-              >
-                USD 0 Mahaut Grant Cost • Performance-Only BD
-              </span>
-            </div>
-            <h3 className="ansanm-heading text-lg sm:text-xl font-extrabold">
-              Self-Funded CDFA–Ansanm Headshot &amp; Interview Lounge at FiX27 (Jan 27–29, 2027)
-            </h3>
-            <p className={`text-xs sm:text-sm leading-relaxed ${textSecondary}`}>
-              Sponsor fees at <strong>FiX27 (Sam Lord’s Castle, Barbados)</strong> are 100% waived
-              for Dennis Augustine (<strong>CDFA</strong>) and Headshot Photographer{' '}
-              <strong>Galina Chernyshova</strong> (<code>6ix.studio</code>). To keep the Mahaut
-              youth pilot 100% on-island and politically bulletproof, all FiX27 venue/travel costs
-              are funded <strong>independently via CDFA and DX Alliance resources</strong>—earning a
-              standard <strong>6%–10% commercial BD referral commission strictly on cash collected</strong>{' '}
-              from export contracts brought back to the Mahaut Hub.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Reconciled Phase-by-Phase Master Calendar */}
-      <div className="space-y-4">
-        {RECONCILED_PHASES.map((p, idx) => (
-          <div key={idx} className={`rounded-3xl border p-6 ${cardSurface}`}>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-current/10">
-              <div>
-                <span className={`text-xs font-bold uppercase ${accentCoral}`}>
-                  {p.phase} • {p.dates}
-                </span>
-                <h4 className="ansanm-heading text-lg font-extrabold mt-0.5">
-                  {p.headline}
-                </h4>
-              </div>
-              <span
-                className={`text-xs font-bold px-3 py-1.5 rounded-xl border self-start ${elevatedSurface}`}
-              >
-                {p.budgetNote}
-              </span>
-            </div>
-
-            <ul className="mt-3.5 space-y-2">
-              {p.milestones.map((m, i) => (
-                <li key={i} className={`text-xs sm:text-sm flex items-start gap-2.5 ${textSecondary}`}>
-                  <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${accentIndigo}`} />
-                  <span>{m}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className={`mt-4 pt-3 border-t border-dashed border-current/15 text-xs font-bold ${accentEmerald}`}>
-              Proof Gate: {p.gate}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+</div>
   );
 }

@@ -1,6 +1,4 @@
-import React from 'react';
-import { ShieldCheck } from 'lucide-react';
-import { PartnerPill } from '../components/logos/PartnerMarks';
+import { withGlossaryTerms } from '../components/GlossaryText';
 
 const TEAM_MEMBERS = [
   {
@@ -54,10 +52,8 @@ export function Chapter07TeamGovernance({
   textSecondary,
 }) {
   const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
-  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
-  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
 
-  return (
+  return withGlossaryTerms(
     <div className="space-y-6">
       {/* Team Grid with Integrated Portraits & Monogram Avatars */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
@@ -83,7 +79,7 @@ export function Chapter07TeamGovernance({
                         loading="lazy"
                       />
                     ))}
-                  </div>
+                      </div>
                 ) : m.photo ? (
                   <img
                     src={m.photo}
@@ -110,112 +106,6 @@ export function Chapter07TeamGovernance({
         </div>
       </div>
 
-      {/* Clean Governance & Three Audited Day-90 KPIs */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
-                Non-Partisan &amp; Conflict-Free
-              </span>
-              <h4 className="ansanm-heading text-lg font-extrabold mt-0.5">
-                Strict Governance &amp; Balance-Sheet Hygiene
-              </h4>
-            </div>
-            <PartnerPill partnerKey="SLICING_PIE" height={24} />
-          </div>
-          <ul className="space-y-2.5 text-xs sm:text-sm">
-            <li className="flex items-start gap-2.5">
-              <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${accentEmerald}`} />
-              <span className={textSecondary}>
-                <strong>Independent 3-Person Selection Panel:</strong> 1 Mahaut
-                educator/community rep, 1 local private-sector rep, and 1 Ansanm technical
-                rep scoring a published merit-and-need rubric—zero political favoritism.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${accentEmerald}`} />
-              <span className={textSecondary}>
-                <strong>Ring-Fenced Pilot Cash &amp; Partner Firewall:</strong> Zero Phase 1
-                pilot funds touch off-island conference lodging, spousal vendors, or private family
-                properties, and zero subsidized SME slots go to funding-partner or sponsor
-                affiliates.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${accentEmerald}`} />
-              <span className={textSecondary}>
-                <strong>Architect–Founder Parity &amp; Youth Co-Ownership:</strong> Dennis
-                Augustine &amp; Jovan Alleyne share identical <strong>USD 125/hr</strong> notional
-                FMV under Slicing Pie Dynamic Equity (where any partial cash draw reduces unpaid
-                2x equity slices dollar-for-dollar, rewarding maximum unpaid sweat), alongside a{' '}
-                <strong>12%–15% Secretariat &amp; Youth Builder Ownership Carve-Out</strong>.
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-          <span className={`text-[11px] font-bold uppercase ${accentIndigo}`}>
-            June 16–30, 2027 Independent Audit Gate
-          </span>
-          <h4 className="ansanm-heading text-lg font-extrabold mt-0.5 mb-3">
-            Three Non-Negotiable Day-90 KPIs Before Scaling
-          </h4>
-          <div className="space-y-3">
-            <div className={`rounded-2xl p-3.5 border ${elevatedSurface}`}>
-              <div className={`text-xs font-bold ${accentEmerald}`}>
-                KPI 1 • &gt;=75% Pure Market-Earned Income Conversion
-              </div>
-              <p className={`text-xs mt-1 ${textSecondary}`}>
-                Within 30 days of Demo Day, at least 6 of 8 (or 8 of 10) Mahaut graduates earn{' '}
-                <strong>&gt;=XCD 1,350/mo (USD 500/mo)</strong> strictly from{' '}
-                <em>customer-funded</em> Month-4+ SME retainers, export Squad billings, or formal
-                fintech/tech contracts (excluding Phase 1 training stipends).
-              </p>
-            </div>
-            <div className={`rounded-2xl p-3.5 border ${elevatedSurface}`}>
-              <div className={`text-xs font-bold ${accentCoral}`}>
-                KPI 2 • &gt;=80% Verified Client ROI Sign-Off
-              </div>
-              <p className={`text-xs mt-1 ${textSecondary}`}>
-                At least 4 of 5 pilot clients (including &gt;=2 independent Mahaut SMEs and &gt;=1
-                export client) sign off on live ROI-verified deployments and commit to an ongoing
-                retainer or published case study.
-              </p>
-            </div>
-            <div className={`rounded-2xl p-3.5 border ${elevatedSurface}`}>
-              <div className={`text-xs font-bold ${accentIndigo}`}>
-                KPI 3 • 100% Clean Independent Financial &amp; Conflict Audit
-              </div>
-              <p className={`text-xs mt-1 ${textSecondary}`}>
-                Published third-party audit confirming net cost per graduate, &gt;=50% export
-                Squads gross margin, and 100% non-partisan, conflict-free governance before
-                unlocking Phase 2.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Closing Covenant Banner */}
-      <div className="rounded-3xl p-6 sm:p-8 ansanm-grad-bg text-white shadow-xl">
-        <div className="max-w-3xl space-y-2">
-          <div className="text-xs font-bold uppercase tracking-widest opacity-90">
-            The Mahaut Proof-First Covenant
-          </div>
-          <h3 className="ansanm-heading text-2xl sm:text-3xl font-extrabold">
-            "Can two walk together, except they be agreed?" (Amos 3:3)
-          </h3>
-          <p className="text-sm sm:text-base opacity-95 leading-relaxed">
-            Neither Mahaut nor Dominica is asked to take a sweeping regional vision on
-            faith. Hold two listening clinics, lock five paying clients, empower 8 to 10
-            Mahaut young people over 90 disciplined days, and publish an independently
-            audited scorecard. From that honest foundation, Mahaut leads Dominica—and
-            Dominica leads the region.
-          </p>
-        </div>
-      </div>
-    </div>
+</div>
   );
 }

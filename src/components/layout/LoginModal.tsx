@@ -118,8 +118,8 @@ export function LoginModal({
           From Mahaut, With Love — Interactive Dossier
         </h2>
         <p id="react-login-modal-desc" className={`text-xs sm:text-sm mt-2 leading-relaxed ${textSecondary}`}>
-          Sign in with your partner credentials to inspect the 9-chapter interactive blueprint,
-          two-tier budget options, and unit-economics simulators.
+          Sign in to read the plain-English dossier, explore the pilot budget,
+          and look up terms as you go.
         </p>
 
         {errorMessage && (

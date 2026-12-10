@@ -8,14 +8,16 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "upload:pdf": "node scripts/upload-dossier-pdf.mjs",
-    "test": "node --test test/site-access.test.js"
+    "test": "node --test test/site-access.test.js test/dossier.test.js"
   },
   "dependencies": {
+    "@floating-ui/react": "^0.27.20",
     "@tailwindcss/vite": "^4.1.3",
     "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.12.2",
     "@vitejs/plugin-react": "^4.3.4",
     "lucide-react": "^0.468.0",
+    "markdown-to-jsx": "^9.11.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.15.1",

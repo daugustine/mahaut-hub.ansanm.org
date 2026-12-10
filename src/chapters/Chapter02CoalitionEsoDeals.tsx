@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { withGlossaryTerms } from '../components/GlossaryText';
 import { CheckCircle2, ChevronDown, Search } from 'lucide-react';
 import { AnsanmLogo } from '../components/logos/AnsanmLogo';
 import { CdfaLogo } from '../components/logos/CdfaLogo';
-import { PartnerCard, PartnerPill } from '../components/logos/PartnerMarks';
+import { PartnerPill } from '../components/logos/PartnerMarks';
 import {
-  ORBTRONICS_TRACKS,
   DEAL_CIRCLES,
   STANDARD_DEAL_PACKAGES,
   MASTER_ORG_DIRECTORY,
@@ -29,164 +29,8 @@ export function Chapter02CoalitionEsoDeals({
   const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
   const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
 
-  return (
+  return withGlossaryTerms(
     <div className="space-y-6">
-      {/* Institutional Launch Campaign Coalition */}
-      <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-          <div>
-            <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
-              Institutional Backing • Committed Regional Launch Campaign
-            </span>
-            <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
-              CEDA, IDB, CTU, Cloud Carib & UWI Launch Coalition + CDFA Fintech Bridge
-            </h3>
-            <p className={`text-xs mt-1 max-w-3xl ${textSecondary}`}>
-              Led by <strong>The DX Alliance</strong> alongside <strong>CDFA</strong>, Ansanm
-              serves as the live "Action Layer" transforming CEDA and IDB’s Caribbean
-              Digital Transformation Institute (CDTI) from a static diagnostic into an
-              execution marketplace—backed by a coordinated regional launch campaign targeting
-              15,000+ MSMEs.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <PartnerPill partnerKey="DX_ALLIANCE" height={30} />
-            <div className="px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] shadow-xs">
-              <CdfaLogo variant="main" isDark={false} size={30} />
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <PartnerCard
-            name="CEDA (Caribbean Export)"
-            partnerKey="CEDA"
-            status="Active Contract Partner"
-            role="Co-leading the regional 'Give-to-Get' MSME launch campaign and connecting CDTI-assessed firms & EUR 50k BRIDGE grant applicants to vetted Ansanm pods."
-            isDark={isDark}
-          />
-          <PartnerCard
-            name="IDB (Inter-American Dev. Bank)"
-            partnerKey="IDB"
-            status="CDTI & CARIBEquity Catalyst"
-            role="Championed evolving CDTI into a dynamic two-sided marketplace (Dr. Sylvia Dohnert) while co-funding Orbtronics ESO support via IDB Lab CARIBEquity."
-            isDark={isDark}
-          />
-          <PartnerCard
-            name="CTU (Caribbean Telecom Union)"
-            partnerKey="CTU"
-            status="Executed LOI & Policy Ally"
-            role="Co-champion of the Sept 2025 CDAPF ministerial resolution and regional launch campaign partner with interest in sovereign Matrix coordination."
-            isDark={isDark}
-          />
-          <PartnerCard
-            name="Cloud Carib"
-            partnerKey="CLOUD_CARIB"
-            status="Sovereign Hosting Ally"
-            role="Regional Tier-3 sovereign cloud & hurricane-resilient disaster recovery partner supporting the launch campaign and regulated enterprise deployments."
-            isDark={isDark}
-          />
-          <PartnerCard
-            name="UWI (Univ. of the West Indies)"
-            partnerKey="UWI"
-            status="MOU Slated for Renewal (Phase 0)"
-            role="Committed launch ally; inactive prior MOU slated for Q1 2027 renewal around student/graduate internships, applied curriculum, and ESO incubation."
-            isDark={isDark}
-          />
-          <PartnerCard
-            name="Orbtronics ESO"
-            partnerKey="ORBTRONICS"
-            status="Active CARIBEquity ESO Partner"
-            role="Delivering 100% free venture coaching, financial modeling, and startup tracks (LaunchPad, RocketShip, MoonShot) for Ansanm builders and SME clients."
-            isDark={isDark}
-          />
-        </div>
-
-        {/* Local Academic & Regional Free-Movement Enablers */}
-        <div className={`mt-4 rounded-2xl p-4 border flex flex-col md:flex-row md:items-center justify-between gap-4 ${elevatedSurface}`}>
-          <div className="space-y-1 max-w-2xl">
-            <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
-              Zero Local Duplication &amp; Friction-Free Regional Mobility
-            </span>
-            <p className={`text-xs leading-relaxed ${textSecondary}`}>
-              <strong>Dominica State College (DSC)</strong> graduates feed directly into the
-              applied Mahaut apprenticeship, while <strong>CARICOM’s October 2025 Full Free
-              Movement</strong> grants Dominican builders indefinite work-permit-free access to
-              Barbados’s ~60 fintechs and <strong>BCCI</strong> member enterprises.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <PartnerPill partnerKey="DSC" height={30} />
-            <PartnerPill partnerKey="CARICOM" height={30} />
-          </div>
-        </div>
-      </div>
-
-      {/* Orbtronics ESO Three-Track Integration */}
-      <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-          <div>
-            <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
-              Zero Administrative Overhead • IDB Lab &amp; EU Global Gateway CARIBEquity
-            </span>
-            <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
-              How Orbtronics’ Three ESO Tracks Empower Both Mahaut Builders &amp; MSME Clients
-            </h3>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <PartnerPill partnerKey="ORBTRONICS" height={26} />
-            <PartnerPill partnerKey="IDB" height={26} />
-          </div>
-        </div>
-        <p className={`text-xs mb-5 ${textSecondary}`}>
-          Because The DX Alliance is already onboarded as an active Orbtronics ESO client,
-          our youth builders and local/diaspora clients access all three hybrid stages at{' '}
-          <strong>USD 0 / XCD 0 tuition cost</strong>—keeping Mahaut Hub overhead radically
-          lean.
-        </p>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {ORBTRONICS_TRACKS.map((t, i) => (
-            <div
-              key={i}
-              className={`rounded-2xl p-5 border flex flex-col justify-between ${elevatedSurface}`}
-            >
-              <div>
-                <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#5B4BCC]/15 ${accentIndigo}`}>
-                  {t.stage}
-                </span>
-                <h4 className="ansanm-heading text-lg font-extrabold mt-2">{t.name}</h4>
-                <div className={`text-[11px] font-medium mt-0.5 ${accentCoral}`}>
-                  {t.duration}
-                </div>
-                <p className={`text-xs mt-2.5 leading-relaxed ${textMuted}`}>
-                  {t.curriculum}
-                </p>
-
-                <div className="mt-4 space-y-2.5 pt-3 border-t border-current/10">
-                  <div>
-                    <span className={`text-[11px] font-bold block ${accentEmerald}`}>
-                      For Mahaut Youth Builders:
-                    </span>
-                    <p className={`text-xs leading-relaxed ${textSecondary}`}>
-                      {t.forBuilders}
-                    </p>
-                  </div>
-                  <div>
-                    <span className={`text-[11px] font-bold block ${accentCoral}`}>
-                      For Dominican &amp; Diaspora Clients:
-                    </span>
-                    <p className={`text-xs leading-relaxed ${textSecondary}`}>
-                      {t.forClients}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className={`mt-4 pt-2 text-[11px] font-mono ${textMuted}`}>{t.url}</div>
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* Concentric Deal Pipeline Explorer (Hyper-Local Mahaut Outward) */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>

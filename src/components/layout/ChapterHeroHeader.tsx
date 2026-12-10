@@ -1,4 +1,5 @@
 import React from 'react';
+import { GlossaryText } from '../GlossaryText';
 
 export function ChapterHeroHeader({
   isDark = true,
@@ -20,15 +21,17 @@ export function ChapterHeroHeader({
           Section {currentChapter.num} • {currentChapter.shortTitle}
         </span>
         <span className={`text-xs font-medium ${textMuted}`}>
-          XCD 2.70 = USD 1.00 Fixed Peg • Proof-Gated Architecture
+          December 2026 • Plain-English Business Edition
         </span>
       </div>
 
       <h1 className="ansanm-heading text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-        {currentChapter.title}
+        <GlossaryText text={currentChapter.title} />
       </h1>
       <p className={`mt-3 text-sm sm:text-base leading-relaxed max-w-4xl ${textSecondary}`}>
-        {currentChapter.subtitle}
+        {currentChapter.id === 'executive-glossary'
+          ? 'Search by term, acronym, or definition, or choose a category.'
+          : 'Hover over, focus, or tap an underlined term to read its glossary definition.'}
       </p>
     </section>
   );
