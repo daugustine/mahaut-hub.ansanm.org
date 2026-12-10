@@ -372,6 +372,48 @@ export const DossierArticle = memo(function DossierArticle({
     if (node.type === RuleType.heading) {
       const rawTitle = plainText(node.children).trim();
 
+      if (node.level === 2 && rawTitle === 'The Elevator Pitch') {
+        flushSheet();
+        sheets.push([
+          <div key="elevator-pitch-video" className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200/80 dark:border-[#2A2E4D]">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#C2410C] dark:text-[#FF8E72]">
+                  <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Executive Video Briefing</span>
+                </div>
+                <h3 className="mt-1">Watch the Mahaut Hub Overview</h3>
+              </div>
+              <a
+                href={PITCH_VIDEO_DOWNLOAD_URL}
+                download={PITCH_VIDEO_FILENAME}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-[#2A2E4D] bg-[#F8FAFC] dark:bg-[#101324] text-[#1E293B] dark:text-[#E2E8F0] hover:border-[#5B4BCC] transition-all self-start sm:self-auto shrink-0"
+              >
+                <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Download Video</span>
+              </a>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#2A2E4D] bg-[#0B0E1E] shadow-md">
+              <video
+                controls
+                preload="metadata"
+                playsInline
+                aria-label="Ansanm Mahaut Executive Overview Video"
+                className="w-full aspect-video block bg-[#0B0E1E]"
+              >
+                <source src={PITCH_VIDEO_URL} type="video/mp4" />
+                Your browser does not support embedded MP4 playback.{' '}
+                <a href={PITCH_VIDEO_URL} target="_blank" rel="noopener noreferrer">
+                  Open video directly
+                </a>
+                .
+              </video>
+            </div>
+          </div>,
+        ]);
+      }
+
       if (node.level === 3 && rawTitle === 'One-Line Pitch' && nodes[i + 1]?.type === RuleType.paragraph) {
         const nextPara = nodes[i + 1] as DossierNode & { children: DossierNode[] };
         currentSheet.push(
@@ -422,48 +464,6 @@ export const DossierArticle = memo(function DossierArticle({
             )}
           </div>
         );
-
-        // Close the Elevator Pitch sheet and immediately render the Embedded Briefing Video
-        flushSheet();
-        sheets.push([
-          <div key="elevator-pitch-video" className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200/80 dark:border-[#2A2E4D]">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#C2410C] dark:text-[#FF8E72]">
-                  <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Executive Video Briefing</span>
-                </div>
-                <h3 className="mt-1">Watch the Mahaut Hub Overview</h3>
-              </div>
-              <a
-                href={PITCH_VIDEO_DOWNLOAD_URL}
-                download={PITCH_VIDEO_FILENAME}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-[#2A2E4D] bg-[#F8FAFC] dark:bg-[#101324] text-[#1E293B] dark:text-[#E2E8F0] hover:border-[#5B4BCC] transition-all self-start sm:self-auto shrink-0"
-              >
-                <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Download Video</span>
-              </a>
-            </div>
-
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#2A2E4D] bg-[#0B0E1E] shadow-md">
-              <video
-                controls
-                preload="metadata"
-                playsInline
-                aria-label="Ansanm Mahaut Executive Overview Video"
-                className="w-full aspect-video block bg-[#0B0E1E]"
-              >
-                <source src={PITCH_VIDEO_URL} type="video/mp4" />
-                Your browser does not support embedded MP4 playback.{' '}
-                <a href={PITCH_VIDEO_URL} target="_blank" rel="noopener noreferrer">
-                  Open video directly
-                </a>
-                .
-              </video>
-            </div>
-          </div>,
-        ]);
-
         i++;
         continue;
       }

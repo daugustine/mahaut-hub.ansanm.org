@@ -27,14 +27,15 @@ test('the reading view includes the new pitch, embedded video, presentation deck
   assert.match(intro, /54\.1%/);
   assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>CEDA<\/button>/);
 
-  const pitchPos = intro.indexOf('The 60-Second Business Pitch');
   const videoPos = intro.indexOf('https://go43vszkjaz3ltnz.public.blob.vercel-storage.com/Ansanm%20Mahaut%20-%20MVP%20-%20Video.mp4');
+  const elevatorHeadingPos = intro.indexOf('<h2>The Elevator Pitch</h2>');
+  const pitchPos = intro.indexOf('The 60-Second Business Pitch');
   const execPos = intro.indexOf('0. Executive Summary:');
   const guardrailsPos = intro.indexOf('Four Guardrails That Make This Safe');
   const deckEmbedPos = intro.indexOf('data-presentation-deck="true"');
   const deckDownloadPos = intro.indexOf('https://go43vszkjaz3ltnz.public.blob.vercel-storage.com/Ansanm%20Mahaut%20-%20MVP%20-%20Presentation.pdf?download=1');
 
-  assert.ok(pitchPos > -1 && videoPos > pitchPos && videoPos < execPos, 'Video must appear right after Elevator Pitch and before Executive Summary');
+  assert.ok(videoPos > -1 && elevatorHeadingPos > videoPos && pitchPos > elevatorHeadingPos && pitchPos < execPos, 'Video must appear right before The Elevator Pitch');
   assert.ok(guardrailsPos > execPos && deckEmbedPos > guardrailsPos && deckDownloadPos > guardrailsPos, 'Presentation deck embed and download must appear after Executive Summary');
 
   const budget = render('phases-dates-budget');
