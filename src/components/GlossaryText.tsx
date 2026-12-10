@@ -35,18 +35,41 @@ export function GlossaryText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
   let end = 0;
   for (const { index, word, entry } of glossaryMatches(text)) {
-    parts.push(text.slice(end, index), <GlossaryTerm key={index} word={word} entry={entry} />);
-    end = index + word.length;
+    const before = text.slice(end, index);
+    const after = text.slice(index + word.length);
+    const openMatch = word.length <= 14 ? /(\([+–-]?|\[)$/.exec(before) : null;
+    const closeMatch = word.length <= 14 ? /^([)\],.;:])/.exec(after) : null;
+
+    if (openMatch || closeMatch) {
+      const prefix = openMatch ? openMatch[0] : '';
+      const suffix = closeMatch ? closeMatch[0] : '';
+      if (prefix) {
+        parts.push(before.slice(0, before.length - prefix.length));
+      } else {
+        parts.push(before);
+      }
+      parts.push(
+        <span key={index} className="whitespace-nowrap">
+          {prefix}
+          <GlossaryTerm word={word} entry={entry} />
+          {suffix}
+        </span>
+      );
+      end = index + word.length + suffix.length;
+    } else {
+      parts.push(before, <GlossaryTerm key={index} word={word} entry={entry} />);
+      end = index + word.length;
+    }
   }
   return <Fragment>{parts}{text.slice(end)}</Fragment>;
 }
 
-// Annotate prose, not control labels, link targets, or chart/component internals.
+// Annotate prose, not headings, control labels, link targets, media embeds, or chart/component internals.
 export function withGlossaryTerms(content: ReactNode): ReactNode {
   if (typeof content === 'string') return <GlossaryText text={content} />;
   if (Array.isArray(content)) return Children.map(content, withGlossaryTerms);
   if (!isValidElement<{ children?: ReactNode }>(content) || !content.props.children) return content;
   if (content.type !== Fragment && (typeof content.type !== 'string' ||
-    ['a', 'button', 'label', 'select', 'svg', 'textarea'].includes(content.type))) return content;
+    ['a', 'button', 'h1', 'h2', 'h3', 'h4', 'h5', 'iframe', 'label', 'object', 'select', 'source', 'svg', 'textarea', 'th', 'video'].includes(content.type))) return content;
   return cloneElement(content, {}, withGlossaryTerms(content.props.children));
 }

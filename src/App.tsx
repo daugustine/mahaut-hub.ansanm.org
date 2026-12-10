@@ -40,7 +40,7 @@ export default function App() {
     }
   });
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0F0F1A' : '#FAFAFA');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0C0E1A' : '#F4F6FB');
     try {
       localStorage.setItem('ansanm-theme', isDark ? 'dark' : 'light');
     } catch {
@@ -222,7 +222,7 @@ export default function App() {
       ) : (
         <>
           {/* Main Layout: Left Chapter Sidebar + Right Interactive Stage */}
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
+          <div className="relative z-10 max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-8 lg:py-10 flex flex-col lg:flex-row gap-7 lg:gap-9">
             <ChapterSidebar
               isDark={isDark}
               cardSurface={cardSurface}
@@ -237,7 +237,7 @@ export default function App() {
               setIncludeIdealModule={setIncludeIdealModule}
             />
 
-            <main id="main-stage" className="flex-1 min-w-0 space-y-6">
+            <main id="main-stage" className="flex-1 min-w-0 space-y-7">
               <ChapterHeroHeader
                 isDark={isDark}
                 currentChapter={currentChapter}
@@ -247,14 +247,33 @@ export default function App() {
               />
 
               {currentChapter.tool && (
-                <div role="group" aria-label="Chapter view" className="flex flex-wrap gap-2">
+                <div
+                  role="group"
+                  aria-label="Chapter view"
+                  className={`inline-flex flex-wrap items-center gap-1.5 rounded-2xl border p-1.5 ${cardSurface}`}
+                >
                   {([
-                    ['read', 'Read dossier'], ['tool', currentChapter.tool],
-                    ...(activeChapterId === 'phases-dates-budget' ? [['economics', 'Unit economics lab'] as const] : []),
+                    ['read', 'Read Dossier'],
+                    ['tool', currentChapter.tool],
+                    ...(activeChapterId === 'phases-dates-budget'
+                      ? [['economics', 'Unit Economics Lab'] as const]
+                      : []),
                   ] as const).map(([view, label]) => (
-                    <button key={view} type="button" aria-pressed={chapterView === view}
-                      className={`rounded-full border px-4 py-2 text-sm font-semibold ${chapterView === view ? 'bg-[#5B4BCC] border-[#5B4BCC] text-white' : cardSurface}`}
-                      onClick={() => setChapterView(view)}>{label}</button>
+                    <button
+                      key={view}
+                      type="button"
+                      aria-pressed={chapterView === view}
+                      className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${
+                        chapterView === view
+                          ? 'bg-[#5B4BCC] text-white shadow-sm'
+                          : isDark
+                          ? 'text-[#CBD5E1] hover:bg-white/8 hover:text-white'
+                          : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
+                      }`}
+                      onClick={() => setChapterView(view)}
+                    >
+                      {label}
+                    </button>
                   ))}
                 </div>
               )}
@@ -366,15 +385,17 @@ export default function App() {
               )}
 
               {activeChapterId === 'team-governance' && chapterView === 'tool' && (
-                <Chapter07TeamGovernance isDark={isDark} cardSurface={cardSurface}
-                  elevatedSurface={elevatedSurface} textSecondary={textSecondary} />
+                <Chapter07TeamGovernance
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  textSecondary={textSecondary}
+                />
               )}
 
               {activeChapterId === 'executive-glossary' && (
                 <Chapter08ExecutiveGlossary
                   isDark={isDark}
                   cardSurface={cardSurface}
-                  elevatedSurface={elevatedSurface}
                   textSecondary={textSecondary}
                   textMuted={textMuted}
                   glossaryQuery={glossaryQuery}

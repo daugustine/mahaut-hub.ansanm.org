@@ -23,17 +23,17 @@ export interface SurfaceTheme {
 export function getSurfaceTheme(isDark: boolean): SurfaceTheme {
   return {
     isDark,
-    bgMain: isDark ? 'bg-[#0F0F1A] text-[#F8FAFC]' : 'bg-[#FAFAFA] text-[#0F172A]',
+    bgMain: isDark ? 'bg-[#0C0E1A] text-[#F8FAFC]' : 'bg-[#F4F6FB] text-[#0F172A]',
     cardSurface: isDark
-      ? 'bg-[#1E1E36]/80 border-[#2D2D4A] backdrop-blur-xl shadow-lg'
-      : 'bg-white border-[#E2E8F0] shadow-sm',
+      ? 'bg-[#15182C]/92 border-[#2A2E4D] backdrop-blur-xl shadow-lg'
+      : 'bg-white border-[#E2E8F0] shadow-[0_2px_14px_rgba(15,23,42,0.04)]',
     elevatedSurface: isDark
-      ? 'bg-[#1A1A2E] border-[#373755]'
-      : 'bg-[#F1F5F9] border-[#CBD5E1]',
-    textSecondary: isDark ? 'text-[#E2E8F0]' : 'text-[#334155]',
+      ? 'bg-[#101324] border-[#2A2E4D]'
+      : 'bg-[#F8FAFC] border-[#E2E8F0]',
+    textSecondary: isDark ? 'text-[#E2E8F0]' : 'text-[#1E293B]',
     textMuted: isDark ? 'text-[#94A3B8]' : 'text-[#64748B]',
     // WCAG 2.1 AA verified semantic text accents (>= 4.8:1 across both themes)
-    accentCoral: isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]',
+    accentCoral: isDark ? 'text-[#FF8E72]' : 'text-[#C2410C]',
     accentEmerald: isDark ? 'text-[#34D399]' : 'text-[#047857]',
     accentIndigo: isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]',
     accentMagenta: isDark ? 'text-[#E879C0]' : 'text-[#9D174D]',
@@ -42,7 +42,7 @@ export function getSurfaceTheme(isDark: boolean): SurfaceTheme {
     // Gradient restraint: crisp Deep Twilight Purple active state for secondary filter/tab controls
     activeFilterPill: 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-xs',
     inactiveFilterPill: isDark
-      ? 'bg-[#1A1A2E] border-[#373755] text-[#CBD5E1] hover:border-[#8B7FFF]'
-      : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155] hover:border-[#5B4BCC]',
+      ? 'bg-[#101324] border-[#2A2E4D] text-[#CBD5E1] hover:border-[#8B7FFF]'
+      : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#5B4BCC]',
   };
 }

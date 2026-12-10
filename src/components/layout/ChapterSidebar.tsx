@@ -1,6 +1,7 @@
 import React from 'react';
 import { FileDown } from 'lucide-react';
 import { CHAPTERS } from '../../data/chapters';
+import { DOSSIER_PDF_DOWNLOAD_URL, DOSSIER_PDF_FILENAME } from '../../data/mediaAssets';
 import { formatMoney } from '../../utils/currency';
 
 export function ChapterSidebar({
@@ -16,7 +17,7 @@ export function ChapterSidebar({
   includeIdealModule,
   setIncludeIdealModule,
 }) {
-  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#C2410C]';
   const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
 
   return (
@@ -24,19 +25,19 @@ export function ChapterSidebar({
       aria-label="Dossier chapter navigation"
       className={`${
         mobileNavOpen ? 'block' : 'hidden'
-      } lg:block lg:w-72 shrink-0 self-start lg:sticky lg:top-24`}
+      } lg:block lg:w-[19rem] shrink-0 self-start lg:sticky lg:top-24`}
     >
-      <div className={`rounded-3xl border p-4 ${cardSurface}`}>
-        <div className="flex items-center justify-between mb-3 px-2">
-          <span className={`text-[11px] font-bold uppercase tracking-wider ${accentCoral}`}>
-            Dossier chapters
+      <div className={`rounded-3xl border p-5 ${cardSurface}`}>
+        <div className="flex items-center justify-between mb-3.5 px-1.5">
+          <span className={`text-[11px] font-extrabold uppercase tracking-[0.09em] ${accentCoral}`}>
+            Dossier Chapters
           </span>
-          <span className={`text-[11px] font-semibold ${textMuted}`}>
-            {activeIndex + 1} / {CHAPTERS.length}
+          <span className={`text-xs font-semibold ${textMuted}`}>
+            {activeIndex + 1} of {CHAPTERS.length}
           </span>
         </div>
 
-        <nav className="space-y-1">
+        <nav className="space-y-1.5">
           {CHAPTERS.map((chap) => {
             const Icon = chap.icon;
             const active = chap.id === activeChapterId;
@@ -46,54 +47,54 @@ export function ChapterSidebar({
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => goToChapter(chap.id)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-left transition-all ${
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left transition-all ${
                   active
                     ? 'ansanm-grad-bg text-white shadow-md'
                     : isDark
-                    ? 'text-[#CBD5E1] hover:bg-[#2A2A48]/70'
-                    : 'text-[#334155] hover:bg-[#F1F5F9]'
+                    ? 'text-[#CBD5E1] hover:bg-[#222644]/80'
+                    : 'text-[#1E293B] hover:bg-[#F1F5F9]'
                 }`}
               >
                 <span
-                  className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
+                  className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
                     active
                       ? 'bg-white/20 text-white'
                       : isDark
-                      ? 'bg-[#1A1A2E] text-[#A59BFF]'
-                      : 'bg-[#F1F5F9] text-[#4338CA]'
+                      ? 'bg-[#101324] text-[#A59BFF]'
+                      : 'bg-[#EEF2FF] text-[#4338CA]'
                   }`}
                 >
                   {chap.num}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold truncate">{chap.shortTitle}</div>
+                  <div className="text-[13px] font-bold leading-snug">{chap.shortTitle}</div>
                 </div>
-                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'opacity-60'}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'opacity-55'}`} />
               </button>
             );
           })}
         </nav>
 
         {/* Two-Tier On-Island Budget Snapshot inside Sidebar */}
-        <div className={`mt-4 pt-4 border-t ${isDark ? 'border-[#2D2D4A]' : 'border-[#E2E8F0]'}`}>
-          <div className="flex items-center justify-between text-xs mb-1.5">
+        <div className={`mt-5 pt-5 border-t space-y-2.5 ${isDark ? 'border-[#2A2E4D]' : 'border-[#E2E8F0]'}`}>
+          <div className="flex items-center justify-between text-xs">
             <span className={textMuted}>Lean Core Net Ask</span>
             <span className={`font-bold ${accentEmerald}`}>
               {formatMoney(phase1Budget.leanNet, currencyMode === 'XCD' ? 'XCD' : 'USD', true)}
             </span>
           </div>
-          <div className="flex items-center justify-between text-xs mb-2">
+          <div className="flex items-center justify-between text-xs">
             <span className={textMuted}>+ Ideal Module (Opt.)</span>
             <button
               type="button"
               aria-pressed={includeIdealModule}
               onClick={() => setIncludeIdealModule(!includeIdealModule)}
-              className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition-all border ${
+              className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all border ${
                 includeIdealModule
                   ? 'bg-[#5B4BCC] text-white border-[#5B4BCC]'
                   : isDark
-                  ? 'bg-[#1A1A2E] text-[#CBD5E1] border-[#373755] hover:border-[#8B7FFF]'
-                  : 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1] hover:border-[#5B4BCC]'
+                  ? 'bg-[#101324] text-[#CBD5E1] border-[#2A2E4D] hover:border-[#8B7FFF]'
+                  : 'bg-[#F8FAFC] text-[#334155] border-[#CBD5E1] hover:border-[#5B4BCC]'
               }`}
             >
               {includeIdealModule
@@ -102,35 +103,35 @@ export function ChapterSidebar({
             </button>
           </div>
           <div
-            className={`rounded-xl p-2.5 text-xs ${
-              isDark ? 'bg-[#1A1A2E]' : 'bg-[#F1F5F9]'
+            className={`rounded-2xl p-3 border ${
+              isDark ? 'bg-[#101324] border-[#2A2E4D]' : 'bg-[#F8FAFC] border-[#E2E8F0]'
             }`}
           >
-            <div className={`text-[10px] uppercase font-bold ${textMuted}`}>
+            <div className={`text-[10.5px] uppercase tracking-wider font-bold ${textMuted}`}>
               {includeIdealModule ? 'Ideal Full Net Ask' : 'Active Lean Net Ask'}
             </div>
-            <div className="font-extrabold text-sm mt-0.5">
+            <div className="ansanm-heading font-extrabold text-[15px] mt-0.5">
               {formatMoney(phase1Budget.totalNet, currencyMode)}
             </div>
           </div>
 
           <a
-            href="/api/dossier-pdf"
-            download="From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf"
-            className={`mt-3 w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl border text-left transition-all ${
+            href={DOSSIER_PDF_DOWNLOAD_URL}
+            download={DOSSIER_PDF_FILENAME}
+            className={`mt-1 w-full flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-2xl border text-left transition-all ${
               isDark
-                ? 'bg-[#5B4BCC]/20 border-[#8B7FFF]/50 text-white hover:bg-[#5B4BCC]/30'
-                : 'bg-[#EEF2FF] border-[#5B4BCC]/40 text-[#0F172A] hover:border-[#5B4BCC]'
+                ? 'bg-[#5B4BCC]/20 border-[#8B7FFF]/45 text-white hover:bg-[#5B4BCC]/30'
+                : 'bg-[#F5F3FF] border-[#C7D2FE] text-[#0F172A] hover:border-[#5B4BCC]'
             }`}
           >
             <div className="min-w-0">
-              <div className="text-xs font-extrabold">Download PDF Dossier</div>
-              <div className={`text-[10px] truncate ${textMuted}`}>
-                Master White Paper (2027–2028)
+              <div className="text-xs font-extrabold">Download Dossier PDF</div>
+              <div className={`text-[11px] mt-0.5 truncate ${textMuted}`}>
+                {DOSSIER_PDF_FILENAME}
               </div>
             </div>
-            <span className="w-7 h-7 rounded-xl bg-[#5B4BCC] text-white flex items-center justify-center shrink-0">
-              <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="w-8 h-8 rounded-xl bg-[#5B4BCC] text-white flex items-center justify-center shrink-0">
+              <FileDown className="w-4 h-4" aria-hidden="true" />
             </span>
           </a>
         </div>

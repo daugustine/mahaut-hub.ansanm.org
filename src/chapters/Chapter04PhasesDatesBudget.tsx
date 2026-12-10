@@ -12,69 +12,88 @@ export function Chapter04PhasesDatesBudget({
   includeIdealModule,
   setIncludeIdealModule,
 }) {
-  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#C2410C]';
   const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
 
   return withGlossaryTerms(
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Interactive Optional +USD 25,000 Ideal Founder, Curriculum & Contingency Module Card */}
       <div
-        className={`rounded-3xl border p-6 transition-all ${
+        className={`rounded-3xl border p-6 sm:p-9 transition-all ${
           includeIdealModule
             ? isDark
-              ? 'bg-[#1A1A2E] border-[#8B7FFF]'
-              : 'bg-[#EEF2FF]/70 border-[#5B4BCC]'
+              ? 'bg-[#171A33] border-[#8B7FFF]'
+              : 'bg-[#F6F5FF] border-[#5B4BCC]'
             : cardSurface
         }`}
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-2.5 max-w-3xl">
+        <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-6">
+          <div className="space-y-3.5 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2.5">
               <PartnerPill partnerKey="SLICING_PIE" height={24} />
               <span
-                className={`text-[11px] font-bold uppercase px-2.5 py-1 rounded-full ${
+                className={`text-[11px] font-extrabold uppercase tracking-[0.07em] px-3 py-1 rounded-full ${
                   includeIdealModule
                     ? 'bg-[#5B4BCC] text-white'
                     : isDark
-                    ? 'bg-[#5B4BCC]/20 text-[#A59BFF]'
+                    ? 'bg-[#5B4BCC]/20 text-[#C4B5FD]'
                     : 'bg-[#EEF2FF] text-[#4338CA]'
                 }`}
               >
-                Ideal, Strictly Optional Capacity Module • +{formatMoney(25000, currencyMode)}
+                Optional Capacity Module • +{formatMoney(25000, currencyMode)}
               </span>
-                </div>
-            <h3 className="ansanm-heading text-lg sm:text-xl font-extrabold">
+            </div>
+            <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold">
               Optional Founder Sustainability, Bilingual Curriculum &amp; Contingency Module
             </h3>
-            <p className={`text-xs sm:text-sm leading-relaxed ${textSecondary}`}>
+            <p className={`text-sm sm:text-[0.965rem] leading-[1.76] ${textSecondary}`}>
               A single partner can launch the <strong>Lean Core Pilot</strong> at{' '}
               <strong>{formatMoney(phase1Budget.leanNet, currencyMode)} net</strong> (where
-              Founder Dennis Augustine draws <strong>USD 0</strong>). Ideally—either via one
-              lead backer or a two-partner syndicate—adding an optional{' '}
-              <strong>{formatMoney(25000, currencyMode)}</strong> unlocks{' '}
-              <strong>up to {formatMoney(phase1Budget.founderSupportCap, currencyMode, true)}</strong>{' '}
-              in partial founder establishment support (benchmarked at the{' '}
-              <strong>exact same USD {phase1Budget.notionalHourlyRateUsd}/hr notional Fair
-              Market Value rate as Lead Architect Jovan Alleyne</strong>, with Dennis
-              contributing as many unpaid hours as he can to retain{' '}
-              <strong>Slicing Pie Dynamic Equity</strong>),{' '}
-              <strong>{formatMoney(phase1Budget.curriculumDevBudget, currencyMode, true)}</strong>{' '}
-              for pre-Day-1 bilingual curriculum &amp; playbook engineering, and{' '}
-              <strong>{formatMoney(phase1Budget.extraContingencyBudget, currencyMode, true)}</strong>{' '}
-              in additional operational &amp; loaner-laptop contingency.
+              Founder Dennis Augustine draws <strong>USD 0</strong>). Optionally—via one lead
+              backer or a two-partner syndicate—adding{' '}
+              <strong>{formatMoney(25000, currencyMode)}</strong> unlocks three dedicated capacity
+              accelerators:
             </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+              <div className="dossier-subcard">
+                <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentCoral}`}>
+                  Up to {formatMoney(phase1Budget.founderSupportCap, currencyMode, true)}
+                </div>
+                <div className="text-xs sm:text-[13.5px] leading-relaxed mt-1">
+                  Partial founder support at <strong>USD {phase1Budget.notionalHourlyRateUsd}/hr</strong>{' '}
+                  notional parity with Jovan Alleyne (retaining Slicing Pie Dynamic Equity on unpaid hours).
+                </div>
+              </div>
+              <div className="dossier-subcard">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#4338CA] dark:text-[#A59BFF]">
+                  {formatMoney(phase1Budget.curriculumDevBudget, currencyMode, true)}
+                </div>
+                <div className="text-xs sm:text-[13.5px] leading-relaxed mt-1">
+                  Pre-Day-1 bilingual (English/Kwéyòl) curriculum, automated lab sandboxes &amp; SOP playbooks.
+                </div>
+              </div>
+              <div className="dossier-subcard">
+                <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentEmerald}`}>
+                  {formatMoney(phase1Budget.extraContingencyBudget, currencyMode, true)}
+                </div>
+                <div className="text-xs sm:text-[13.5px] leading-relaxed mt-1">
+                  Expanded operational &amp; loaner-laptop contingency (expanding the pool from 4 to 6 laptops).
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="shrink-0 flex flex-col items-start lg:items-end gap-2">
+          <div className="shrink-0 flex flex-col items-start xl:items-end gap-2.5">
             <button
               type="button"
               aria-pressed={includeIdealModule}
               onClick={() => setIncludeIdealModule(!includeIdealModule)}
-              className={`px-5 py-3 rounded-full text-xs font-extrabold transition-all border ${
+              className={`px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all border ${
                 includeIdealModule
                   ? 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-md'
                   : isDark
-                  ? 'bg-[#2A2A48] text-[#E2E8F0] border-[#4A4A6A] hover:border-[#8B7FFF]'
+                  ? 'bg-[#101324] text-[#E2E8F0] border-[#2A2E4D] hover:border-[#8B7FFF]'
                   : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:border-[#5B4BCC]'
               }`}
             >
@@ -82,123 +101,111 @@ export function Chapter04PhasesDatesBudget({
                 ? `Included in Budget (+${formatMoney(25000, currencyMode, true)})`
                 : `Add Ideal Module (+${formatMoney(25000, currencyMode, true)})`}
             </button>
-            <span className={`text-[11px] ${textMuted}`}>
-              Toggle between Lean Core ({formatMoney(phase1Budget.leanNet, currencyMode, true)}) &amp; Ideal Full ({formatMoney(phase1Budget.idealNet, currencyMode, true)})
+            <span className={`text-xs ${textMuted}`}>
+              Compare Lean Core ({formatMoney(phase1Budget.leanNet, currencyMode, true)}) vs. Ideal Full ({formatMoney(phase1Budget.idealNet, currencyMode, true)})
             </span>
           </div>
         </div>
       </div>
 
       {/* Reconciled Two-Tier On-Island Phase 1 Budget Table */}
-      <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div className={`rounded-3xl border p-6 sm:p-9 ${cardSurface}`}>
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-5 mb-5 border-b border-slate-200/80 dark:border-[#2A2E4D]">
           <div>
-            <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
+            <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentEmerald}`}>
               100% Productive Delivery &amp; IP • USD 0 Off-Island Conference Hotel Grant Cost
             </span>
-            <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
+            <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
               Phase 1 Mahaut Pilot Budget — {includeIdealModule ? 'Ideal Full Package' : 'Lean Core Ceiling'} (March 15 – June 15, 2027)
             </h3>
           </div>
-          <div className="text-right">
-            <div className={`text-xs ${textMuted}`}>
+          <div className="sm:text-right">
+            <div className={`text-xs font-semibold ${textMuted}`}>
               Active Net External Catalytic Capital Ask
             </div>
-            <div className={`ansanm-heading text-2xl font-extrabold ${accentEmerald}`}>
+            <div className={`ansanm-heading text-2xl sm:text-3xl font-extrabold mt-0.5 ${accentEmerald}`}>
               {formatMoney(phase1Budget.totalNet, currencyMode)}
             </div>
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="dossier-table dossier-table--budget">
+          <table>
             <thead>
-              <tr
-                className={`border-b ${
-                  isDark ? 'border-[#373755] text-[#94A3B8]' : 'border-[#CBD5E1] text-[#475569]'
-                }`}
-              >
-                <th className="py-3 pr-4 font-bold">Budget Line Item</th>
-                <th className="py-3 px-4 font-bold">Itemized Sub-Allocation &amp; Governance Guardrail</th>
-                <th className="py-3 pl-4 font-bold text-right">Amount</th>
+              <tr>
+                <th>Budget Line Item</th>
+                <th>Itemized Sub-Allocation &amp; Governance Guardrail</th>
+                <th>Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-current/10">
+            <tbody>
               <tr>
-                <td className="py-3 pr-4 font-bold">
+                <td className="font-bold">
                   1. Resident Technical Floor Lead, Architecture, Hub Ops &amp; Warranty
                 </td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
+                <td>
                   <strong>USD 5,000</strong> On-Island Resident Senior Technical Floor Lead (90 days,
-                  &gt;=20–25 hrs/wk in Mahaut) • <strong>USD 4,000</strong> Remote Chief Architect
+                  &ge;20–25 hrs/wk in Mahaut) • <strong>USD 4,000</strong> Remote Chief Architect
                   Milestone Gates (Jovan Alleyne @ <strong>USD {phase1Budget.notionalHourlyRateUsd}/hr</strong> notional FMV + Dynamic Equity) • <strong>USD 3,500</strong>{' '}
                   Mahaut Studio Fiber/Backup Power/Clinic Ops &amp; Local Coordination •{' '}
                   <strong>USD 1,500</strong> ring-fenced <strong>60-Day Post-Launch SME Warranty Reserve</strong>
                 </td>
-                <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
+                <td className="font-semibold">
                   {formatMoney(14000, currencyMode)}
                 </td>
               </tr>
               <tr>
-                <td className="py-3 pr-4 font-bold">
+                <td className="font-bold">
                   2. Upland Youth Commute/Meal Buffer, Stipends &amp; Loaner Laptops
                 </td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
+                <td>
                   Need-based daily minibus &amp; midday meal buffer protecting upland commuters
                   (Campbell, Warner, Jimmit, Tarreau) + milestone completion stipends for 8–10
                   Mahaut youth + <strong>4-laptop Community Loaner Pool</strong> alongside BYOD
                   (expandable to 6 laptops under optional module)
                 </td>
-                <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
+                <td className="font-semibold">
                   {formatMoney(7000, currencyMode)}
                 </td>
               </tr>
               <tr>
-                <td className="py-3 pr-4 font-bold">
+                <td className="font-bold">
                   3. Cloud/AI Tooling &amp; Independent Day-90 Audit
                 </td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
+                <td>
                   Staging infra &amp; AI builder licenses (USD 2,200) + ring-fenced{' '}
                   <strong>Independent Day-90 Financial &amp; Impact Audit (USD 1,800)</strong>
                 </td>
-                <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
+                <td className="font-semibold">
                   {formatMoney(4000, currencyMode)}
                 </td>
               </tr>
               <tr>
-                <td className="py-3 pr-4 font-bold">4. Ring-Fenced Core Pilot Contingency</td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
+                <td className="font-bold">4. Ring-Fenced Core Pilot Contingency</td>
+                <td>
                   10.7% baseline reserve for connectivity/equipment resilience (zero founder living draw)
                 </td>
-                <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
+                <td className="font-semibold">
                   {formatMoney(3000, currencyMode)}
                 </td>
               </tr>
               <tr>
-                <td className="py-3 pr-4 font-bold">
+                <td className="font-bold">
                   5. FiX27 Barbados Lodging &amp; Orbtronics ESO Tuition
                 </td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
+                <td>
                   FiX27 Barbados Lounge funded 100% outside pilot grant via CDFA / DX Alliance;
                   Orbtronics tracks 100% CARIBEquity funded (Dennis also draws USD 0 in Lean Core mode)
                 </td>
-                <td className={`py-3 pl-4 text-right font-bold whitespace-nowrap ${accentEmerald}`}>
+                <td className={`font-bold ${accentEmerald}`}>
                   USD 0 (XCD 0)
                 </td>
               </tr>
-              <tr
-                className={
-                  includeIdealModule
-                    ? isDark
-                      ? 'bg-[#5B4BCC]/15'
-                      : 'bg-[#EEF2FF]'
-                    : 'opacity-70'
-                }
-              >
-                <td className="py-3 pr-4 font-bold">
+              <tr>
+                <td className="font-bold">
                   6. Optional Ideal Founder, Curriculum &amp; Contingency Module
                 </td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
+                <td>
                   <strong>Up to USD 10,000</strong> Partial Founder Support (Dennis Augustine @{' '}
                   <strong>USD {phase1Budget.notionalHourlyRateUsd}/hr</strong> notional FMV parity
                   with Jovan Alleyne—contributing maximum unpaid hours to retain Slicing Pie Dynamic
@@ -206,43 +213,43 @@ export function Chapter04PhasesDatesBudget({
                   SOP Playbooks • <strong>USD 6,000</strong> Expanded Contingency (total USD 9,000
                   reserve &amp; up to 6 loaner laptops)
                 </td>
-                <td className="py-3 pl-4 text-right font-bold whitespace-nowrap">
+                <td className="font-bold">
                   {includeIdealModule
                     ? formatMoney(25000, currencyMode)
                     : 'USD 0 (Lean Core)'}
                 </td>
               </tr>
-              <tr className={isDark ? 'bg-[#1A1A2E]' : 'bg-[#F1F5F9]'}>
-                <td className="py-3 pr-4 font-extrabold">Gross On-Island Pilot Ceiling</td>
-                <td className={`py-3 px-4 font-medium ${textMuted}`}>
+              <tr>
+                <td className="font-extrabold">Gross On-Island Pilot Ceiling</td>
+                <td>
                   {includeIdealModule
                     ? 'Lean Core Pilot + Ideal Founder, Curriculum & Contingency Module'
                     : 'Lean Core Pilot Only (100% On-Island Youth & SME Delivery)'}
                 </td>
-                <td className="py-3 pl-4 text-right font-extrabold whitespace-nowrap">
+                <td className="font-extrabold">
                   {formatMoney(phase1Budget.totalGross, currencyMode)}
                 </td>
               </tr>
               <tr>
-                <td className={`py-3 pr-4 font-bold ${accentEmerald}`}>
+                <td className="font-bold">
                   Less: 5 Pre-Committed Client Contracts (Locked Pre-Day 1)
                 </td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
+                <td>
                   3 Independent Mahaut SMEs @ USD 1,000 (XCD 2,700 2-Step Charter Co-Pay) + 2 Export
                   Sprints @ USD 2,500 (XCD 6,750)
                 </td>
-                <td className={`py-3 pl-4 text-right font-bold whitespace-nowrap ${accentEmerald}`}>
+                <td className="font-bold">
                   – {formatMoney(phase1Budget.clientOffset, currencyMode)}
                 </td>
               </tr>
-              <tr className="border-t-2 border-[#FF8E72]">
-                <td className="py-3.5 pr-4 font-extrabold text-base">
+              <tr>
+                <td className="font-extrabold">
                   Net Catalytic Capital Required
                 </td>
-                <td className={`py-3.5 px-4 font-semibold ${textSecondary}`}>
+                <td className="font-semibold">
                   Non-Dilutive Grant / Philanthropic / CSR Single-Partner or Syndicate Match
                 </td>
-                <td className={`py-3.5 pl-4 text-right font-extrabold text-base whitespace-nowrap ${accentCoral}`}>
+                <td className="font-extrabold">
                   {formatMoney(phase1Budget.totalNet, currencyMode)}
                 </td>
               </tr>
@@ -250,7 +257,6 @@ export function Chapter04PhasesDatesBudget({
           </table>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

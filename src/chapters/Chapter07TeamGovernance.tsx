@@ -48,26 +48,31 @@ const TEAM_MEMBERS = [
 export function Chapter07TeamGovernance({
   isDark = true,
   cardSurface,
-  elevatedSurface,
   textSecondary,
 }) {
-  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#C2410C]';
+  const variants = ['indigo', 'coral', 'emerald', 'magenta', 'indigo', 'emerald'] as const;
 
   return withGlossaryTerms(
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Team Grid with Integrated Portraits & Monogram Avatars */}
-      <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-        <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
-          Complementary Strengths • Dominican Roots, Resident Floor Lead &amp; Global Allies
-        </span>
-        <h3 className="ansanm-heading text-xl font-extrabold mt-0.5 mb-4">
-          Core Builders, Diaspora Leads &amp; Strategic Allies
-        </h3>
+      <div className={`rounded-3xl border p-6 sm:p-9 ${cardSurface}`}>
+        <div className="pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
+          <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
+            Complementary Strengths • Dominican Roots, Resident Floor Lead &amp; Global Allies
+          </span>
+          <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
+            Core Builders, Diaspora Leads &amp; Strategic Allies
+          </h3>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
           {TEAM_MEMBERS.map((m, idx) => (
-            <div key={idx} className={`rounded-2xl p-4 border ${elevatedSurface}`}>
-              <div className="flex items-start gap-3">
+            <div
+              key={idx}
+              className={`dossier-item-card dossier-item-card--${variants[idx % variants.length]}`}
+            >
+              <div className="flex items-start gap-3.5">
                 {m.photos ? (
                   <div className="flex -space-x-2 shrink-0">
                     {m.photos.map((p) => (
@@ -75,37 +80,38 @@ export function Chapter07TeamGovernance({
                         key={p.src}
                         src={p.src}
                         alt={p.alt}
-                        className="w-11 h-11 rounded-full object-cover border-2 border-[#5B4BCC]"
+                        className="w-12 h-12 rounded-full object-cover border-2 border-[#5B4BCC]"
                         loading="lazy"
                       />
                     ))}
-                      </div>
+                  </div>
                 ) : m.photo ? (
                   <img
                     src={m.photo}
                     alt={m.photoAlt || m.name}
-                    className="w-11 h-11 rounded-full object-cover border-2 border-[#5B4BCC] shrink-0"
+                    className="w-12 h-12 rounded-full object-cover border-2 border-[#5B4BCC] shrink-0"
                     loading="lazy"
                   />
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="w-11 h-11 rounded-full bg-[#5B4BCC] text-white font-extrabold text-xs flex items-center justify-center shrink-0"
+                    className="w-12 h-12 rounded-full bg-[#5B4BCC] text-white font-extrabold text-xs flex items-center justify-center shrink-0"
                   >
                     {m.initials}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <div className="ansanm-heading font-bold text-sm sm:text-base">{m.name}</div>
-                  <div className={`text-xs font-bold mt-0.5 ${accentCoral}`}>{m.role}</div>
+                  <div className="ansanm-heading font-extrabold text-base sm:text-[1.06rem] leading-snug">
+                    {m.name}
+                  </div>
+                  <div className={`text-xs font-bold mt-1 ${accentCoral}`}>{m.role}</div>
                 </div>
               </div>
-              <p className={`text-xs mt-2.5 leading-relaxed ${textSecondary}`}>{m.bio}</p>
+              <p className={`text-sm mt-3 leading-[1.74] ${textSecondary}`}>{m.bio}</p>
             </div>
           ))}
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

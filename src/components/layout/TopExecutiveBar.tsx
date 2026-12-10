@@ -2,6 +2,7 @@ import React from 'react';
 import { BookOpen, FileDown, LogOut, Menu, Moon, Sun, UserCheck } from 'lucide-react';
 import { AnsanmLogo } from '../logos/AnsanmLogo';
 import { GLOSSARY_ITEMS } from '../../data/glossary';
+import { DOSSIER_PDF_DOWNLOAD_URL, DOSSIER_PDF_FILENAME } from '../../data/mediaAssets';
 import type { AuthSession } from './LoginModal';
 
 export function TopExecutiveBar({
@@ -30,11 +31,11 @@ export function TopExecutiveBar({
   return (
     <header
       className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors ${
-        isDark ? 'bg-[#0F0F1A]/85 border-[#2D2D4A]' : 'bg-white/90 border-[#E2E8F0]'
+        isDark ? 'bg-[#0C0E1A]/90 border-[#2A2E4D]' : 'bg-white/92 border-[#E2E8F0]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="max-w-[88rem] mx-auto px-3.5 sm:px-6 lg:px-10 h-16 sm:h-[4.25rem] flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setMobileNavOpen(!mobileNavOpen)}
@@ -49,36 +50,37 @@ export function TopExecutiveBar({
           <button
             type="button"
             onClick={() => goToChapter('exec-summary')}
-            className="text-left"
+            className="text-left shrink-0"
             aria-label="Ansanm — Return to Executive Summary"
           >
-            <AnsanmLogo isDark={isDark} size={34} />
+            <AnsanmLogo isDark={isDark} size={32} />
           </button>
         </div>
 
         <div className="hidden xl:flex items-center gap-2 text-xs font-medium">
           <span
-            className={`px-3 py-1 rounded-full border ${
+            className={`px-3.5 py-1.5 rounded-full border ${
               isDark
-                ? 'bg-[#1A1A2E] border-[#373755] text-[#CBD5E1]'
-                : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'
+                ? 'bg-[#15182C] border-[#2A2E4D] text-[#CBD5E1]'
+                : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#334155]'
             }`}
           >
-            From Mahaut, With Love • Plain-English Business Edition (Dec 2026)
+            From Mahaut, With Love • Reconciled 2027–2028 Edition
           </span>
         </div>
 
         {/* Right Controls: Persistent PDF Download, Currency, Glossary, Light/Dark & Partner Session */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <a
-            href="/api/dossier-pdf"
-            download="From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf"
-            aria-label="Download Master White Paper PDF"
-            title="Download Master White Paper (PDF)"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all shrink-0"
+            href={DOSSIER_PDF_DOWNLOAD_URL}
+            download={DOSSIER_PDF_FILENAME}
+            aria-label={`Download Dossier PDF (${DOSSIER_PDF_FILENAME})`}
+            title={`Download ${DOSSIER_PDF_FILENAME}`}
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all shrink-0"
           >
             <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Download PDF</span>
+            <span className="hidden sm:inline">Download Dossier</span>
+            <span className="sm:hidden">Dossier</span>
           </a>
 
           <div
