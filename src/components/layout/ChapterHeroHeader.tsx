@@ -1,6 +1,7 @@
 import React from 'react';
 
 export function ChapterHeroHeader({
+  isDark = true,
   currentChapter,
   cardSurface,
   textSecondary,
@@ -9,7 +10,13 @@ export function ChapterHeroHeader({
   return (
     <section className={`rounded-3xl border p-6 sm:p-8 ${cardSurface}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FF8E72]/15 text-[#FF8E72] border border-[#FF8E72]/30">
+        <span
+          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
+            isDark
+              ? 'bg-[#FF8E72]/15 text-[#FF8E72] border-[#FF8E72]/30'
+              : 'bg-[#FFF1EC] text-[#B43B1B] border-[#FDBA9C]'
+          }`}
+        >
           Section {currentChapter.num} • {currentChapter.shortTitle}
         </span>
         <span className={`text-xs font-medium ${textMuted}`}>

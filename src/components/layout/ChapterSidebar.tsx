@@ -11,19 +11,21 @@ export function ChapterSidebar({
   activeChapterId,
   goToChapter,
   currencyMode,
-  includeFix27,
-  setIncludeFix27,
   phase1Budget,
 }) {
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
+
   return (
     <aside
+      aria-label="Dossier chapter navigation"
       className={`${
         mobileNavOpen ? 'block' : 'hidden'
       } lg:block lg:w-72 shrink-0 self-start lg:sticky lg:top-24`}
     >
       <div className={`rounded-3xl border p-4 ${cardSurface}`}>
         <div className="flex items-center justify-between mb-3 px-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF8E72]">
+          <span className={`text-[11px] font-bold uppercase tracking-wider ${accentCoral}`}>
             Rational Walkthrough
           </span>
           <span className={`text-[11px] font-semibold ${textMuted}`}>
@@ -38,6 +40,8 @@ export function ChapterSidebar({
             return (
               <button
                 key={chap.id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => goToChapter(chap.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-left transition-all ${
                   active
@@ -52,8 +56,8 @@ export function ChapterSidebar({
                     active
                       ? 'bg-white/20 text-white'
                       : isDark
-                      ? 'bg-[#1A1A2E] text-[#8B7FFF]'
-                      : 'bg-[#F1F5F9] text-[#5B4BCC]'
+                      ? 'bg-[#1A1A2E] text-[#A59BFF]'
+                      : 'bg-[#F1F5F9] text-[#4338CA]'
                   }`}
                 >
                   {chap.num}
@@ -67,28 +71,19 @@ export function ChapterSidebar({
           })}
         </nav>
 
-        {/* Quick Budget Snapshot inside Sidebar */}
+        {/* Hard-Capped On-Island Budget Snapshot inside Sidebar */}
         <div className={`mt-4 pt-4 border-t ${isDark ? 'border-[#2D2D4A]' : 'border-[#E2E8F0]'}`}>
           <div className="flex items-center justify-between text-xs mb-1">
-            <span className={textMuted}>Phase 1 Core Net Ask</span>
-            <span className="font-bold text-[#10B981]">
-              {formatMoney(20000, currencyMode === 'XCD' ? 'XCD' : 'USD', true)}
+            <span className={textMuted}>Gross 90-Day Pilot Cap</span>
+            <span className="font-bold">
+              {formatMoney(phase1Budget.coreGross, currencyMode === 'XCD' ? 'XCD' : 'USD', true)}
             </span>
           </div>
           <div className="flex items-center justify-between text-xs mb-2">
-            <span className={textMuted}>+ FiX27 Venue BD (Opt.)</span>
-            <button
-              onClick={() => setIncludeFix27(!includeFix27)}
-              className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition-all ${
-                includeFix27
-                  ? 'bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40'
-                  : isDark
-                  ? 'bg-[#1A1A2E] text-[#94A3B8] border border-[#373755]'
-                  : 'bg-[#F1F5F9] text-[#64748B] border border-[#CBD5E1]'
-              }`}
-            >
-              {includeFix27 ? 'ON (+USD 5k)' : 'OFF (USD 0)'}
-            </button>
+            <span className={textMuted}>Less 5 Pre-Sold Clients</span>
+            <span className={`font-bold ${accentEmerald}`}>
+              – {formatMoney(phase1Budget.clientOffset, currencyMode === 'XCD' ? 'XCD' : 'USD', true)}
+            </span>
           </div>
           <div
             className={`rounded-xl p-2.5 text-xs ${
@@ -96,7 +91,7 @@ export function ChapterSidebar({
             }`}
           >
             <div className={`text-[10px] uppercase font-bold ${textMuted}`}>
-              Active Net Catalytic Capital
+              100% On-Island Net Ask
             </div>
             <div className="font-extrabold text-sm mt-0.5">
               {formatMoney(phase1Budget.totalNet, currencyMode)}
