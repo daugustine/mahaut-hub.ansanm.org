@@ -14,12 +14,14 @@ export function Chapter08ExecutiveGlossary({
   setGlossaryCategory,
   filteredGlossary,
 }) {
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+
   return (
     <div className="space-y-6">
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#FF8E72]">
+            <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
               Living Reference • {GLOSSARY_ITEMS.length} Synchronized Definitions
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
@@ -28,13 +30,14 @@ export function Chapter08ExecutiveGlossary({
           </div>
 
           <div className="relative w-full lg:w-80 shrink-0">
-            <Search className={`w-4 h-4 absolute left-3.5 top-2.5 ${textMuted}`} />
+            <Search className={`w-4 h-4 absolute left-3.5 top-2.5 ${textMuted}`} aria-hidden="true" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search executive glossary"
               value={glossaryQuery}
               onChange={(e) => setGlossaryQuery(e.target.value)}
-              placeholder="Search 55+ terms (e.g., CCAC, MiCA, 10% PIT, RocketShip)..."
-              className={`w-full pl-10 pr-4 py-2 rounded-2xl text-xs border focus:outline-none ${
+              placeholder="Search 57 terms (e.g., CCAC, MiCA, 10% PIT, RocketShip)..."
+              className={`w-full pl-10 pr-4 py-2 rounded-2xl text-xs border ${
                 isDark
                   ? 'bg-[#1A1A2E] border-[#373755] text-white'
                   : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#0F172A]'
@@ -44,7 +47,7 @@ export function Chapter08ExecutiveGlossary({
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Glossary category filter">
           {GLOSSARY_CATEGORIES.map((cat) => {
             const count =
               cat === 'ALL'
@@ -53,10 +56,12 @@ export function Chapter08ExecutiveGlossary({
             return (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={glossaryCategory === cat}
                 onClick={() => setGlossaryCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${
                   glossaryCategory === cat
-                    ? 'ansanm-grad-bg text-white border-transparent shadow'
+                    ? 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-xs'
                     : isDark
                     ? 'bg-[#1A1A2E] border-[#373755] text-[#CBD5E1]'
                     : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'
@@ -76,7 +81,13 @@ export function Chapter08ExecutiveGlossary({
                 <h4 className="ansanm-heading font-extrabold text-sm sm:text-base">
                   {item.term}
                 </h4>
-                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#FF8E72]/15 text-[#FF8E72]">
+                <span
+                  className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
+                    isDark
+                      ? 'bg-[#FF8E72]/15 text-[#FF8E72]'
+                      : 'bg-[#FFF1EC] text-[#B43B1B]'
+                  }`}
+                >
                   {item.category}
                 </span>
               </div>

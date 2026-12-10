@@ -2,6 +2,7 @@ import React from 'react';
 import { formatMoney } from '../utils/currency';
 
 export function Chapter06UnitEconomics({
+  isDark = true,
   cardSurface,
   elevatedSurface,
   textSecondary,
@@ -15,14 +16,19 @@ export function Chapter06UnitEconomics({
   setLocalRetainerCount,
   econSim,
 }) {
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
+  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
+  const accentRed = isDark ? 'text-[#F87171]' : 'text-[#B91C1C]';
+
   return (
     <div className="space-y-6">
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-        <span className="text-[11px] font-bold uppercase text-[#FF8E72]">
+        <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
           Phase 2 Commercial Sustainability Lab • 53.3% Export Squads Margin
         </span>
         <h3 className="ansanm-heading text-xl font-extrabold mt-0.5 mb-1">
-          Stress-Test Export Squad Utilization & Local Dominican SME Retainers
+          Stress-Test Export Squad Utilization &amp; Local Dominican SME Retainers
         </h3>
         <p className={`text-xs mb-6 ${textSecondary}`}>
           Export 3-person Squads bill at <strong>USD 75/hr (XCD 202.50/hr)</strong> per Squad-hour
@@ -38,16 +44,17 @@ export function Chapter06UnitEconomics({
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className="flex justify-between text-xs font-bold mb-2">
               <span>Active 3-Person Export Pods</span>
-              <span className="text-[#8B7FFF]">{activeExportPods} Pods</span>
+              <span className={accentIndigo}>{activeExportPods} Pods</span>
             </div>
             <input
               type="range"
+              aria-label="Active 3-person export pods"
               min={1}
               max={6}
               step={1}
               value={activeExportPods}
               onChange={(e) => setActiveExportPods(Number(e.target.value))}
-              className="w-full accent-[#8B7FFF] cursor-pointer"
+              className="w-full accent-[#5B4BCC] cursor-pointer"
             />
             <div className={`text-[11px] mt-1 ${textMuted}`}>
               {activeExportPods * 3} builders + fractional pod leads
@@ -57,16 +64,17 @@ export function Chapter06UnitEconomics({
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className="flex justify-between text-xs font-bold mb-2">
               <span>Billable Pod Utilization</span>
-              <span className="text-[#FF8E72]">{podUtilization}%</span>
+              <span className={accentCoral}>{podUtilization}%</span>
             </div>
             <input
               type="range"
+              aria-label="Billable pod utilization percentage"
               min={45}
               max={85}
               step={1}
               value={podUtilization}
               onChange={(e) => setPodUtilization(Number(e.target.value))}
-              className="w-full accent-[#FF8E72] cursor-pointer"
+              className="w-full accent-[#5B4BCC] cursor-pointer"
             />
             <div className={`text-[11px] mt-1 ${textMuted}`}>
               Conservative break-even baseline = 68%
@@ -76,16 +84,17 @@ export function Chapter06UnitEconomics({
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className="flex justify-between text-xs font-bold mb-2">
               <span>Local Dominican SME Retainers</span>
-              <span className="text-[#10B981]">{localRetainerCount} SMEs</span>
+              <span className={accentEmerald}>{localRetainerCount} SMEs</span>
             </div>
             <input
               type="range"
+              aria-label="Active local Dominican SME retainers"
               min={3}
               max={30}
               step={1}
               value={localRetainerCount}
               onChange={(e) => setLocalRetainerCount(Number(e.target.value))}
-              className="w-full accent-[#10B981] cursor-pointer"
+              className="w-full accent-[#5B4BCC] cursor-pointer"
             />
             <div className={`text-[11px] mt-1 ${textMuted}`}>
               Blended XCD 810/mo (~USD 300/mo) SLA support
@@ -108,7 +117,7 @@ export function Chapter06UnitEconomics({
 
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className={`text-xs ${textMuted}`}>Net Contribution Gross Margin</div>
-            <div className="ansanm-heading text-xl font-extrabold mt-1 text-[#8B7FFF]">
+            <div className={`ansanm-heading text-xl font-extrabold mt-1 ${accentIndigo}`}>
               {formatMoney(econSim.totalGrossMargin, currencyMode)}
             </div>
             <div className={`text-[11px] mt-1 ${textMuted}`}>
@@ -121,7 +130,7 @@ export function Chapter06UnitEconomics({
             <div className={`text-xs ${textMuted}`}>Monthly Net Operating Surplus</div>
             <div
               className={`ansanm-heading text-xl font-extrabold mt-1 ${
-                econSim.netOperatingSurplus >= 0 ? 'text-[#10B981]' : 'text-[#EF4444]'
+                econSim.netOperatingSurplus >= 0 ? accentEmerald : accentRed
               }`}
             >
               {econSim.netOperatingSurplus >= 0 ? '+' : ''}
@@ -136,11 +145,11 @@ export function Chapter06UnitEconomics({
 
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className={`text-xs ${textMuted}`}>Phase 2 Youth Credential Pool / Mo</div>
-            <div className="ansanm-heading text-xl font-extrabold mt-1 text-[#FF8E72]">
+            <div className={`ansanm-heading text-xl font-extrabold mt-1 ${accentCoral}`}>
               {formatMoney(econSim.youthCredentialPool, currencyMode)}
             </div>
             <div className={`text-[11px] mt-1 ${textMuted}`}>
-              Self-funds ACAMS, CASS, PMP & PCI-DSS exams
+              Self-funds ACAMS, CASS, PMP &amp; PCI-DSS exams
             </div>
           </div>
         </div>
