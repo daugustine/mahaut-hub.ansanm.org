@@ -181,7 +181,7 @@ export const GLOSSARY_ITEMS = [
   {
     term: 'FiX27 & CDFA–Ansanm Lounge',
     category: 'Partners, BSOs & ESO',
-    def: 'FinTech Islands 2027 (Jan 27–29, 2027, Sam Lord’s Castle, Barbados), where sponsor fees are 100% waived for a CDFA–Ansanm Headshot & Interview Lounge; an optional USD 5,000 (XCD 13,500) budget add-on covers on-site venue stay for full-time contract and mentor capture.'
+    def: 'FinTech Islands 2027 (Jan 27–29, 2027, Sam Lord’s Castle, Barbados), where sponsor fees are 100% waived for a CDFA–Ansanm Headshot & Interview Lounge; executed independently via CDFA / DX Alliance resources at USD 0 Mahaut pilot grant cost, earning a 6%–10% BD commission strictly on collected export contracts.'
   },
   {
     term: 'Force Four Management & Future Caribbean',
@@ -191,7 +191,7 @@ export const GLOSSARY_ITEMS = [
   {
     term: 'GEMS Foundation & Supply Chain',
     category: 'Partners, BSOs & ESO',
-    def: 'Dominican hospitality training school, Phillip Nassief Entrepreneurship Challenge, Artisan Market, and Fort Young / Secret Bay "All-Inclusive, Island-Included" vendor ecosystem—complemented with affordable digital upgrades delivered by Mahaut youth.'
+    def: 'Dominican hospitality training school, Phillip Nassief Entrepreneurship Challenge, Artisan Market, and independent supply-chain ecosystem—guarded by an explicit conflict firewall reserving subsidized XCD 2,700 pilot slots 100% for independent SMEs cleared by the Independent Panel.'
   },
   {
     term: 'GENIUS Act (U.S.) & MiCA (EU)',
@@ -271,7 +271,7 @@ export const GLOSSARY_ITEMS = [
   {
     term: 'Specialist Work Permit vs. Work in Nature (WIN) Visa',
     category: 'Tax, Mobility & Relocation',
-    def: 'Dominica’s two relocation pathways for foreign mentors: the ~ USD 295/yr Labour Division Specialist Work Permit (enabling local Hub payroll, 183+ day residency, and 10% flat PIT) versus the 18-month WIN nomad visa (waiving Dominica tax on foreign-only remote income for visiting sabbatical mentors).'
+    def: 'Dominica’s two relocation pathways for foreign mentors: the ~ USD 295/yr Labour Division Specialist Work Permit (enabling local Hub payroll, 183+ day residency, 10% flat PIT, and a mandatory 1:3 Dominican Youth Understudy Plan) versus the 18-month WIN nomad visa (waiving Dominica tax on foreign-only remote income for visiting sabbatical mentors).'
   },
   {
     term: 'Squads-as-a-Service',

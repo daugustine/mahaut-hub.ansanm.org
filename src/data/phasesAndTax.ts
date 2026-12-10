@@ -1,40 +1,40 @@
 export const RECONCILED_PHASES = [
   {
-    phase: 'Phase 0 • Readiness, Coalition Launch & FiX27',
-    dates: 'January 5 – February 28, 2027 (6 Weeks)',
-    headline: 'Lock 5 Paying Clients, Renew UWI MOU & Capture Regional Fintech Leads at FiX27',
-    budgetNote: 'USD 0 Core Cash (or Optional USD 5,000 FiX27 On-Site Venue BD Module)',
+    phase: 'Phase 0 • Readiness, Coalition Launch & Self-Funded FiX27 Lounge',
+    dates: 'January 5 – March 14, 2027 (10 Weeks)',
+    headline: 'Lock 5 Paying Clients, Seat Independent Panel & Capture Fintech Leads at FiX27',
+    budgetNote: 'USD 0 Mahaut Pilot Grant Cash (FiX27 Lounge Self-Funded via CDFA / DX Alliance)',
     milestones: [
-      'Jan 5–25, 2027: Finalize Lower Belfast / Mahaut hub venue; initiate UWI MOU renewal; launch coordinated CEDA, IDB, CTU, Cloud Carib & UWI "Give-to-Get" campaign; open DAIC, BCCI & CCAC member deal intake.',
-      'Jan 27–29, 2027 (FiX27, Barbados): Host fee-waived CDFA–Ansanm Headshot & Interview Lounge (Dennis Augustine & Galina Chernyshova, 6ix.studio) to close regional fintech sprints and recruit senior compliance mentors.',
-      'Feb 1–28, 2027: Sign 5 pre-committed Cohort 1 client contracts (USD 8,000 [XCD 21,600] earned offset) and seat the non-partisan Independent 3-Person Selection Panel.'
+      'Jan 5–26, 2027: Finalize accessible Canefield / Lower Belfast / Mahaut studio; initiate UWI MOU renewal (confirming zero Phase 1 deliverables depend on UWI or multilateral sign-offs); launch CEDA, IDB, CTU, Cloud Carib & UWI "Give-to-Get" campaign; open DAIC, BCCI & CCAC member deal intake.',
+      'Jan 27–29, 2027 (FiX27, Barbados): Host fee-waived CDFA–Ansanm Headshot & Interview Lounge (Dennis Augustine & Galina Chernyshova, 6ix.studio) funded independently via CDFA / DX Alliance resources—earning a 6%–10% BD commission strictly on collected export contracts.',
+      'Feb 1 – Mar 14, 2027: Sign 5 pre-committed Cohort 1 contracts (USD 8,000 [XCD 21,600] offset: 3 independent Mahaut SMEs on 2-Step XCD 2,700 Charter Co-Pays + 2 USD 2,500 export sprints), contract the On-Island Resident Technical Floor Lead, and seat the non-partisan Independent 3-Person Selection Panel.'
     ],
-    gate: '5 Signed Paying/Co-Paying Contracts + Seated Independent Selection Panel Before Day 1'
+    gate: '5 Signed Client Contracts + Named Resident Floor Lead + Seated Independent Panel Before Day 1'
   },
   {
     phase: 'Phase 1 (Ring 1) • The 90-Day Mahaut Pilot',
-    dates: 'March 1 – May 31, 2027 + June 1–15 Audit',
+    dates: 'March 15 – June 15, 2027 + June 16–30 Audit',
     headline: 'Empower 8–10 Mahaut Youth & Ship 5 ROI-Verified Client Deployments',
-    budgetNote: 'USD 28,000 Gross / USD 20,000 Net Core Cap (+ Optional USD 5k FiX27)',
+    budgetNote: 'Hard Ceiling: USD 28,000 (XCD 75,600) Gross / USD 20,000 (XCD 54,000) Net',
     milestones: [
-      'Weeks 1–2 (Mar 1–14): Run 2 Mahaut Corridor Listening Clinics (youth + local SMEs); panel selects 8–10 Mahaut youth (BYOD + 4-to-6-laptop Community Loaner Pool); complete SME CDTI Digital Check-Ups.',
-      'Weeks 3–5 (Mar 15 – Apr 4): Deliver synchronized Architecture-First AI + Payments/FinCrime Builder Lab alongside weekly 2-hr MSME Owner Clinics and free Orbtronics LaunchPad onboarding.',
-      'Weeks 6–12 (Apr 5 – May 31): Build, test, and launch 3 local Dominican MSME upgrades + 2 diaspora/fintech export sprints; host Mahaut Demo Day; begin 60-day local SME support warranty.',
-      'June 1–15, 2027: Publish ring-fenced Independent Day-90 Financial & Impact Audit.'
+      'Weeks 1–2 (Mar 15–28): Run 2 Mahaut Corridor Listening Clinics; panel selects 8–10 Mahaut youth (BYOD + 4 Loaner Laptops + upland commute/meal buffer); complete SME CDTI Check-Ups & Week-2 ROI sign-offs.',
+      'Weeks 3–5 (Mar 29 – Apr 18): Deliver Playbook 1 & Playbook 2 Builder Lab supervised in person >=20–25 hrs/wk by the Resident Floor Lead alongside weekly 2-hr MSME Owner Clinics and free Orbtronics LaunchPad onboarding.',
+      'Weeks 6–12 (Apr 19 – Jun 15): Build, test, and launch 3 independent Dominican MSME upgrades + 2 export sprints; host Mahaut Demo Day; activate funded 60-day local SME warranty (USD 1,500 ring-fenced reserve).',
+      'June 16–30, 2027: Publish ring-fenced Independent Day-90 Financial & Impact Audit.'
     ],
-    gate: 'Independently Audited Day-90 Report Passing >=75% Youth Income, >=80% Client ROI & Clean Books'
+    gate: 'Independently Audited Day-90 Report Passing >=75% Pure Market-Earned Income, >=80% Client ROI & Clean Books'
   },
   {
     phase: 'Phase 2 (Ring 2) • Dominica National & Diaspora Scale',
-    dates: 'June 16 – December 31, 2027 (Months 4–10)',
-    headline: 'Island-Wide Expansion, Margin-Funded Fintech Credentials & 10%-Tax Mentor Relocation',
+    dates: 'July 1 – December 31, 2027 (Months 5–10)',
+    headline: 'Island-Wide Expansion, Margin-Funded Credentials & 1:3 Understudy Mentor Relocation',
     budgetNote: 'Unlocked Strictly Upon Audited Day-90 KPIs • ~USD 21,940/mo (XCD 59,238/mo) Break-Even',
     milestones: [
       'Expand to Cohort 2 (12–16 youth across Dominica) and submit non-partisan public-private coalition proposal to the Government of Dominica backed by audited Mahaut proof.',
-      'Scale deal flow across DAIC, CCAC (~10 Canadian associations), BCCI, CDFA, and EU MiCA / North American nearshore fintechs; advance top teams into Orbtronics RocketShip.',
-      'Activate margin- and voucher-funded Credential Pool (CASS, ACAMS CCAS/CAMS, PMP, PCI-DSS ISA/QSA) and relocate first 2–4 NA/EU Team Leads under Dominica’s Jan 1, 2027 10% flat PIT (~USD 21,940/mo [XCD 59,238/mo] lean hub break-even at 68% utilization across 2 export pods + local retainers).'
+      'Scale deal flow across DAIC, CCAC (~10 Canadian associations), BCCI, CDFA, and EU MiCA / North American payment-ops & RegTech buyers; advance top teams into Orbtronics RocketShip.',
+      'Activate margin- and voucher-funded Credential Pool (CASS, ACAMS CCAS/CAMS, PMP, PCI-DSS ISA/QSA) and sponsor first 2–4 NA/EU Team Leads under Dominica’s Jan 1, 2027 10% flat PIT paired with a mandatory 1:3 Dominican Youth Understudy Plan (~USD 21,940/mo [XCD 59,238/mo] lean hub break-even at 68% utilization).'
     ],
-    gate: '3 Consecutive Months >= USD 21,940/mo (XCD 59,238/mo) Break-Even Billing + First Credentialed Fintech Cohort'
+    gate: '3 Consecutive Months >= USD 21,940/mo (XCD 59,238/mo) Break-Even Billing + Active 1:3 Local Understudy Track'
   },
   {
     phase: 'Phase 3 (Ring 3) • Regional Allyship, Sovereign Comms & Green Compute',

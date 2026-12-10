@@ -55,18 +55,18 @@ export const CHAPTERS = [
     id: 'phases-dates-budget',
     num: '04',
     shortTitle: 'Phases, Dates & Budget',
-    title: 'Reconciled 2027–2028 Phases, Calendar & Optional FiX27 BD Booster',
+    title: 'Reconciled 2027–2028 Phases, Calendar & Hard-Capped On-Island Budget',
     subtitle:
-      'Achievable proof gates starting with a USD 28k gross / USD 20k net Mahaut pilot (+ optional USD 5k FiX27 CDFA–Ansanm Lounge module).',
+      'Achievable proof gates starting with a 100% on-island USD 28k gross / USD 20k net Mahaut pilot (while FiX27 Lounge BD runs independently on performance commission).',
     icon: Calendar
   },
   {
     id: 'fintech-tax-mentors',
     num: '05',
-    shortTitle: 'Fintech & 10% Tax Edge',
-    title: 'Web3 Fintech Arbitrage, 2027 10% Flat Tax & Relocating Team Leads',
+    shortTitle: 'Fintech, RegTech & 10% Tax',
+    title: 'Fintech Payment-Ops, RegTech Arbitrage & Phase 2 Skills-Transfer Tax Magnet',
     subtitle:
-      'Capturing remote North American and European fintech demand while attracting senior team leads to live, mentor, and pay tax in Dominica.',
+      'Capturing North American and European payment-ops & RegTech demand while pairing Dominica’s 2027 10% flat PIT with a mandatory 1:3 Dominican youth understudy ratio.',
     icon: TrendingUp
   },
   {

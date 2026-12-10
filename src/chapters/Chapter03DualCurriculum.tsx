@@ -12,28 +12,36 @@ export function Chapter03DualCurriculum({
   curriculumView,
   setCurriculumView,
 }) {
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
+  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
+
   return (
     <div className="space-y-6">
       {/* Top Rationale + View Switcher */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="text-[11px] font-bold uppercase text-[#FF8E72]">
-              Closing CEDA’s Execution Deficit • Two-Sided Enablement
+            <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
+              Closing CEDA’s Execution Deficit • On-Island Floor Supervision + Owner Enablement
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
-              Why We Train Both Youth Builders AND Business Clients Together
+              Two Repeatable Build Playbooks Supervised In-Person in Mahaut
             </h3>
             <p className={`text-xs mt-1 leading-relaxed ${textSecondary}`}>
-              Our CEDA research proved that handing new software to an overwhelmed small
-              business owner without process habits leads to Month-4 abandonment. Synchronizing
-              a <strong>35–40 hr/wk Builder Apprenticeship</strong> with a{' '}
+              Handing software to an overwhelmed small business owner without process habits leads
+              to Month-4 abandonment. Synchronizing a{' '}
+              <strong>35–40 hr/wk Builder Apprenticeship</strong> (supervised in person{' '}
+              <strong>&gt;=20–25 hrs/wk</strong> by a Resident Dominican Senior Technical Floor
+              Lead under Jovan Alleyne’s architecture gates) with a{' '}
               <strong>2 hr/wk Plain-English MSME Owner Clinic</strong> ensures every deployment
               produces audited cashflow gains.
             </p>
           </div>
 
           <div
+            role="group"
+            aria-label="Curriculum track view"
             className={`inline-flex rounded-2xl p-1 border self-start ${
               isDark ? 'bg-[#1A1A2E] border-[#373755]' : 'bg-[#F1F5F9] border-[#CBD5E1]'
             }`}
@@ -45,10 +53,12 @@ export function Chapter03DualCurriculum({
             ].map((tab) => (
               <button
                 key={tab.key}
+                type="button"
+                aria-pressed={curriculumView === tab.key}
                 onClick={() => setCurriculumView(tab.key)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   curriculumView === tab.key
-                    ? 'ansanm-grad-bg text-white shadow'
+                    ? 'bg-[#5B4BCC] text-white shadow-xs'
                     : isDark
                     ? 'text-[#CBD5E1]'
                     : 'text-[#334155]'
@@ -72,7 +82,7 @@ export function Chapter03DualCurriculum({
           <div className={`rounded-3xl border p-6 space-y-4 ${cardSurface}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-current/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#5B4BCC]/20 text-[#8B7FFF] flex items-center justify-center">
+                <div className={`w-9 h-9 rounded-xl bg-[#5B4BCC]/15 flex items-center justify-center ${accentIndigo}`}>
                   <Code2 className="w-5 h-5" />
                 </div>
                 <div>
@@ -80,7 +90,7 @@ export function Chapter03DualCurriculum({
                     Track A: Mahaut Youth Builder Curriculum
                   </h4>
                   <p className={`text-xs ${textMuted}`}>
-                    8–10 Young Adults (Ages 18–30) • 35–40 hrs/wk Applied Studio
+                    8–10 Young Adults (Ages 18–30) • Resident Floor Lead (&gt;=20–25 hrs/wk)
                   </p>
                 </div>
               </div>
@@ -94,7 +104,7 @@ export function Chapter03DualCurriculum({
             {BUILDER_CURRICULUM.map((mod, idx) => (
               <div key={idx} className={`rounded-2xl p-4 border ${elevatedSurface}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[11px] font-bold uppercase text-[#8B7FFF]">
+                  <span className={`text-[11px] font-bold uppercase ${accentIndigo}`}>
                     {mod.weeks}
                   </span>
                   <span className={`text-[11px] font-semibold ${textMuted}`}>
@@ -107,12 +117,12 @@ export function Chapter03DualCurriculum({
                 <ul className="mt-2.5 space-y-1.5">
                   {mod.topics.map((t, i) => (
                     <li key={i} className={`text-xs flex items-start gap-2 ${textSecondary}`}>
-                      <span className="text-[#8B7FFF] font-bold mt-0.5">•</span>
+                      <span className={`${accentIndigo} font-bold mt-0.5`}>•</span>
                       <span>{t}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-3 pt-2.5 border-t border-current/10 text-xs font-semibold text-[#10B981]">
+                <div className={`mt-3 pt-2.5 border-t border-current/10 text-xs font-semibold ${accentEmerald}`}>
                   Exit Artifact: {mod.deliverable}
                 </div>
               </div>
@@ -125,7 +135,7 @@ export function Chapter03DualCurriculum({
           <div className={`rounded-3xl border p-6 space-y-4 ${cardSurface}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-current/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#FF8E72]/20 text-[#FF8E72] flex items-center justify-center">
+                <div className={`w-9 h-9 rounded-xl bg-[#FF8E72]/20 flex items-center justify-center ${accentCoral}`}>
                   <Store className="w-5 h-5" />
                 </div>
                 <div>
@@ -133,7 +143,7 @@ export function Chapter03DualCurriculum({
                     Track B: MSME Client "Presence to Profit" Curriculum
                   </h4>
                   <p className={`text-xs ${textMuted}`}>
-                    Business Owners & Staff • 2 hrs/wk Practical Zero-Jargon Clinics
+                    Business Owners &amp; Staff • 2 hrs/wk Practical Zero-Jargon Clinics
                   </p>
                 </div>
               </div>
@@ -146,7 +156,7 @@ export function Chapter03DualCurriculum({
             {CLIENT_CURRICULUM.map((mod, idx) => (
               <div key={idx} className={`rounded-2xl p-4 border ${elevatedSurface}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[11px] font-bold uppercase text-[#FF8E72]">
+                  <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
                     {mod.weeks}
                   </span>
                   <span className={`text-[11px] font-semibold ${textMuted}`}>
@@ -159,12 +169,12 @@ export function Chapter03DualCurriculum({
                 <ul className="mt-2.5 space-y-1.5">
                   {mod.topics.map((t, i) => (
                     <li key={i} className={`text-xs flex items-start gap-2 ${textSecondary}`}>
-                      <span className="text-[#FF8E72] font-bold mt-0.5">•</span>
+                      <span className={`${accentCoral} font-bold mt-0.5`}>•</span>
                       <span>{t}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-3 pt-2.5 border-t border-current/10 text-xs font-semibold text-[#10B981]">
+                <div className={`mt-3 pt-2.5 border-t border-current/10 text-xs font-semibold ${accentEmerald}`}>
                   Business Outcome: {mod.deliverable}
                 </div>
               </div>

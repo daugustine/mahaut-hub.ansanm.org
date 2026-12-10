@@ -1,5 +1,5 @@
-import React from 'react';
-import { CheckCircle2, Search } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, ChevronDown, Search } from 'lucide-react';
 import { AnsanmLogo } from '../components/logos/AnsanmLogo';
 import { CdfaLogo } from '../components/logos/CdfaLogo';
 import { PartnerCard, PartnerPill } from '../components/logos/PartnerMarks';
@@ -24,13 +24,18 @@ export function Chapter02CoalitionEsoDeals({
   setOrgSearchQuery,
   filteredOrgs,
 }) {
+  const [appendixOpen, setAppendixOpen] = useState(false);
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
+  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
+
   return (
     <div className="space-y-6">
       {/* Institutional Launch Campaign Coalition */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#FF8E72]">
+            <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
               Institutional Backing • Committed Regional Launch Campaign
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
@@ -282,12 +287,14 @@ export function Chapter02CoalitionEsoDeals({
         </div>
 
         {/* Circle Filter Pills ('ALL' Active by Default so Nothing Is Hidden) */}
-        <div className="flex flex-wrap gap-2 mb-5">
+        <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Filter concentric deal circles">
           <button
+            type="button"
+            aria-pressed={selectedCircleIdx === 'ALL'}
             onClick={() => setSelectedCircleIdx('ALL')}
             className={`px-3.5 py-2 rounded-2xl text-xs font-bold transition-all border ${
               selectedCircleIdx === 'ALL'
-                ? 'ansanm-grad-bg text-white border-transparent shadow'
+                ? 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-xs'
                 : isDark
                 ? 'bg-[#1A1A2E] border-[#373755] text-[#CBD5E1] hover:border-[#8B7FFF]'
                 : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155] hover:border-[#5B4BCC]'
@@ -298,10 +305,12 @@ export function Chapter02CoalitionEsoDeals({
           {DEAL_CIRCLES.map((c, idx) => (
             <button
               key={idx}
+              type="button"
+              aria-pressed={selectedCircleIdx === idx}
               onClick={() => setSelectedCircleIdx(idx)}
               className={`px-3.5 py-2 rounded-2xl text-xs font-bold transition-all border ${
                 selectedCircleIdx === idx
-                  ? 'ansanm-grad-bg text-white border-transparent shadow'
+                  ? 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-xs'
                   : isDark
                   ? 'bg-[#1A1A2E] border-[#373755] text-[#CBD5E1] hover:border-[#8B7FFF]'
                   : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155] hover:border-[#5B4BCC]'
@@ -321,7 +330,7 @@ export function Chapter02CoalitionEsoDeals({
             <div key={cIdx} className={`rounded-2xl p-5 sm:p-6 border ${elevatedSurface}`}>
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 pb-4 border-b border-current/10">
                 <div>
-                  <div className="text-xs font-bold uppercase text-[#FF8E72]">
+                  <div className={`text-xs font-bold uppercase ${accentCoral}`}>
                     {activeCircle.ring}
                   </div>
                   <h4 className="ansanm-heading text-lg sm:text-xl font-extrabold mt-0.5">
@@ -355,7 +364,13 @@ export function Chapter02CoalitionEsoDeals({
                   </div>
                 </div>
                 <div className="shrink-0 text-left md:text-right">
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#10B981]/20 text-[#10B981]">
+                  <span
+                    className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
+                      isDark
+                        ? 'bg-[#10B981]/20 text-[#34D399]'
+                        : 'bg-[#D1FAE5] text-[#047857]'
+                    }`}
+                  >
                     {activeCircle.status}
                   </span>
                   <div className="text-xs font-bold mt-1.5">{activeCircle.dealSize}</div>
@@ -363,12 +378,12 @@ export function Chapter02CoalitionEsoDeals({
               </div>
 
               <div className="mt-4 space-y-2">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#8B7FFF]">
+                <div className={`text-xs font-bold uppercase tracking-wider ${accentIndigo}`}>
                   Concrete Deal Packages &amp; Revenue Wedges:
                 </div>
                 {activeCircle.opportunities.map((opp, i) => (
                   <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${accentEmerald}`} />
                     <span className={textSecondary}>{opp}</span>
                   </div>
                 ))}
@@ -379,19 +394,19 @@ export function Chapter02CoalitionEsoDeals({
 
         {/* Standardized BSO & Diaspora Deal Catalog ("From Barrels to Backlogs") */}
         <div className="mt-6 pt-5 border-t border-current/10">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#FF8E72] mb-3">
+          <div className={`text-xs font-bold uppercase tracking-wider mb-3 ${accentCoral}`}>
             How CCAC, BCCI, DAIC &amp; CDFA Convert Introductions into Signed Contracts
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {STANDARD_DEAL_PACKAGES.map((pkg, idx) => (
               <div key={idx} className={`rounded-2xl p-4 border ${elevatedSurface}`}>
-                <span className="text-[10px] font-bold uppercase text-[#8B7FFF]">
+                <span className={`text-[10px] font-bold uppercase ${accentIndigo}`}>
                   {pkg.channels}
                 </span>
                 <h5 className="ansanm-heading font-extrabold text-sm sm:text-base mt-1">
                   {pkg.tier}
                 </h5>
-                <div className="text-xs font-extrabold text-[#10B981] mt-0.5">
+                <div className={`text-xs font-extrabold mt-0.5 ${accentEmerald}`}>
                   {pkg.price}
                 </div>
                 <p className={`text-xs mt-2 leading-relaxed ${textSecondary}`}>
@@ -403,129 +418,162 @@ export function Chapter02CoalitionEsoDeals({
         </div>
       </div>
 
-      {/* Complete 34-Organization Ecosystem & Coverage Directory (Deal Flow & Otherwise) */}
+      {/* Collapsible 34-Organization Ecosystem Audit Appendix (Closed by Default per Red-Team Review) */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#8B7FFF]">
-              100% Ecosystem Accountability • Deal Flow &amp; Non-Deal-Flow Partners
+            <span className={`text-[11px] font-bold uppercase ${accentIndigo}`}>
+              Ecosystem Audit Appendix • 100% Non-Duplication Accountability
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
               Complete Organization &amp; Partner Coverage Directory ({MASTER_ORG_DIRECTORY.length} Entities)
             </h3>
             <p className={`text-xs mt-1 ${textSecondary}`}>
-              Every institutional, BSO, diaspora, academic, local Dominican, and policy
-              organization referenced in the dossier—showing exact deal-flow role, current
-              status, and non-duplication guardrails.
+              Collapsed by default so Phase 1 execution stays front-and-center—expand anytime to
+              audit every institutional, BSO, diaspora, local Dominican, and policy partner.
             </p>
           </div>
 
-          {/* Quick Search Input */}
-          <div className="relative w-full lg:w-72 shrink-0">
-            <Search className={`w-4 h-4 absolute left-3.5 top-2.5 ${textMuted}`} />
-            <input
-              type="text"
-              value={orgSearchQuery}
-              onChange={(e) => setOrgSearchQuery(e.target.value)}
-              placeholder="Filter orgs (e.g., CCAC, DAIC, UWI, GEMS)..."
-              className={`w-full pl-9 pr-3 py-2 rounded-2xl text-xs border focus:outline-none ${
-                isDark
-                  ? 'bg-[#1A1A2E] border-[#373755] text-white'
-                  : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#0F172A]'
-              }`}
+          <button
+            type="button"
+            aria-expanded={appendixOpen}
+            onClick={() => setAppendixOpen(!appendixOpen)}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold border shrink-0 self-start md:self-center transition-all ${
+              appendixOpen
+                ? 'bg-[#5B4BCC] text-white border-[#5B4BCC]'
+                : isDark
+                ? 'bg-[#1A1A2E] border-[#373755] text-[#E2E8F0] hover:border-[#8B7FFF]'
+                : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#0F172A] hover:border-[#5B4BCC]'
+            }`}
+          >
+            <span>
+              {appendixOpen
+                ? 'Hide 34-Entity Ecosystem Appendix'
+                : `View Full ${MASTER_ORG_DIRECTORY.length}-Entity Ecosystem Audit Appendix`}
+            </span>
+            <ChevronDown
+              className={`w-4 h-4 transition-transform ${appendixOpen ? 'rotate-180' : ''}`}
             />
-          </div>
+          </button>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap gap-2 mb-5">
-          {[
-            { key: 'ALL', label: `All Organizations (${MASTER_ORG_DIRECTORY.length})` },
-            {
-              key: 'DEAL_FLOW',
-              label: `Deal Flow & BSOs (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'DEAL_FLOW').length})`
-            },
-            {
-              key: 'COALITION',
-              label: `Launch Coalition & ESO (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'COALITION').length})`
-            },
-            {
-              key: 'DOMINICA_ECO',
-              label: `Dominica & Local Allies (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'DOMINICA_ECO').length})`
-            },
-            {
-              key: 'POLICY_TECH',
-              label: `Policy, Mobility & Public (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'POLICY_TECH').length})`
-            },
-            {
-              key: 'CORE',
-              label: `Core & Anchors (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'CORE').length})`
-            }
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => setOrgCategoryFilter(tab.key)}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                orgCategoryFilter === tab.key
-                  ? 'ansanm-grad-bg text-white border-transparent shadow'
-                  : isDark
-                  ? 'bg-[#1A1A2E] border-[#373755] text-[#CBD5E1]'
-                  : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        {appendixOpen && (
+          <div className="mt-5 pt-5 border-t border-current/10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+              {/* Category Filter Tabs */}
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Organization categories">
+                {[
+                  { key: 'ALL', label: `All (${MASTER_ORG_DIRECTORY.length})` },
+                  {
+                    key: 'DEAL_FLOW',
+                    label: `Deal Flow & BSOs (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'DEAL_FLOW').length})`
+                  },
+                  {
+                    key: 'COALITION',
+                    label: `Launch Coalition & ESO (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'COALITION').length})`
+                  },
+                  {
+                    key: 'DOMINICA_ECO',
+                    label: `Dominica & Local Allies (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'DOMINICA_ECO').length})`
+                  },
+                  {
+                    key: 'POLICY_TECH',
+                    label: `Policy, Mobility & Public (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'POLICY_TECH').length})`
+                  },
+                  {
+                    key: 'CORE',
+                    label: `Core & Anchors (${MASTER_ORG_DIRECTORY.filter((o) => o.category === 'CORE').length})`
+                  }
+                ].map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    aria-pressed={orgCategoryFilter === tab.key}
+                    onClick={() => setOrgCategoryFilter(tab.key)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${
+                      orgCategoryFilter === tab.key
+                        ? 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-xs'
+                        : isDark
+                        ? 'bg-[#1A1A2E] border-[#373755] text-[#CBD5E1]'
+                        : 'bg-[#F1F5F9] border-[#CBD5E1] text-[#334155]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
 
-        {/* Directory Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredOrgs.map((org, idx) => (
-            <div
-              key={idx}
-              className={`rounded-2xl p-4 border flex flex-col justify-between ${elevatedSurface}`}
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#5B4BCC]/20 text-[#8B7FFF]">
-                    {org.categoryLabel}
-                  </span>
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981]">
-                    {org.status}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 mb-2">
-                  <div>
-                    <h4 className="ansanm-heading font-extrabold text-sm sm:text-base">
-                      {org.name}
-                    </h4>
-                    <div className="text-[11px] font-bold text-[#FF8E72]">
-                      Role: {org.dealRole}
-                    </div>
-                  </div>
-                  {org.partnerKey && (
-                    <div className="shrink-0">
-                      <PartnerPill partnerKey={org.partnerKey} height={22} />
-                    </div>
-                  )}
-                  {org.isCdfa && (
-                    <div className="shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0]">
-                      <CdfaLogo variant="secondary" isDark={false} size={22} />
-                    </div>
-                  )}
-                  {org.isAnsanm && (
-                    <div className="shrink-0">
-                      <AnsanmLogo isDark={isDark} size={26} />
-                    </div>
-                  )}
-                </div>
-
-                <p className={`text-xs leading-relaxed ${textSecondary}`}>{org.summary}</p>
+              {/* Quick Search Input */}
+              <div className="relative w-full lg:w-72 shrink-0">
+                <Search className={`w-4 h-4 absolute left-3.5 top-2.5 ${textMuted}`} aria-hidden="true" />
+                <input
+                  type="search"
+                  aria-label="Filter organizations"
+                  value={orgSearchQuery}
+                  onChange={(e) => setOrgSearchQuery(e.target.value)}
+                  placeholder="Filter orgs (e.g., CCAC, DAIC, OECS, GEMS)..."
+                  className={`w-full pl-9 pr-3 py-2 rounded-2xl text-xs border ${
+                    isDark
+                      ? 'bg-[#1A1A2E] border-[#373755] text-white'
+                      : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#0F172A]'
+                  }`}
+                />
               </div>
             </div>
-          ))}
-        </div>
+
+            {/* Directory Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredOrgs.map((org: any, idx) => (
+                <div
+                  key={idx}
+                  className={`rounded-2xl p-4 border flex flex-col justify-between ${elevatedSurface}`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#5B4BCC]/15 ${accentIndigo}`}>
+                        {org.categoryLabel}
+                      </span>
+                      <span
+                        className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                          isDark
+                            ? 'bg-[#10B981]/15 text-[#34D399]'
+                            : 'bg-[#D1FAE5] text-[#047857]'
+                        }`}
+                      >
+                        {org.status}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <div>
+                        <h4 className="ansanm-heading font-extrabold text-sm sm:text-base">
+                          {org.name}
+                        </h4>
+                        <div className={`text-[11px] font-bold ${accentCoral}`}>
+                          Role: {org.dealRole}
+                        </div>
+                      </div>
+                      <div className="shrink-0 flex items-center gap-1.5">
+                        {org.partnerKey && <PartnerPill partnerKey={org.partnerKey} height={22} />}
+                        {org.secondaryPartnerKey && (
+                          <PartnerPill partnerKey={org.secondaryPartnerKey} height={20} />
+                        )}
+                        {org.isCdfa && (
+                          <div className="px-2.5 py-1.5 rounded-xl bg-white border border-[#E2E8F0]">
+                            <CdfaLogo variant="secondary" isDark={false} size={22} />
+                          </div>
+                        )}
+                        {org.isAnsanm && <AnsanmLogo isDark={isDark} size={22} />}
+                      </div>
+                    </div>
+
+                    <p className={`text-xs leading-relaxed ${textSecondary}`}>{org.summary}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

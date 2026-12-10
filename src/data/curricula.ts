@@ -11,15 +11,15 @@ export const BUILDER_CURRICULUM = [
     deliverable: 'Signed 5Ps Root-Cause & Architecture Spec for Assigned Cohort 1 Client'
   },
   {
-    weeks: 'Weeks 3–5 • Dual Engineering & FinCrime Lab',
-    hours: '110 Studio Hrs (Incl. 25-Hr Fintech Track)',
-    phase: 'Module 2: Architecture-First AI, Payments/ERP & Zero-Cost FinCrime Ops',
+    weeks: 'Weeks 3–5 • Two Repeatable Build Playbooks & RegTech Lab',
+    hours: '110 Studio Hrs (Supervised In-Person >=20 hrs/wk)',
+    phase: 'Module 2: Architecture-First AI & Cohort 1 Standardized Playbooks',
     topics: [
-      'Engineering Core (Jovan Alleyne + Tony Edwards): Living specs, Git/CI/CD, automated tests, Shop DM Pay & Stripe/stablecoin webhooks, Wave/Odoo setup, and SQL/Python ledger reconciliation (zero fragile "vibe coding").',
-      'Embedded FinCrime & Payment-Ops Track (CDFA Mentors, USD 0 software cost): KYC/CDD checklists, FATF Travel Rule / EU MiCA / U.S. GENIUS Act workflows, and validating AI fraud/AML alerts against money-mule & APP-scam typologies.',
-      'Hands-on blockchain analytics & sanctions triage using free public sandboxes (TRM Labs / Chainalysis public fundamentals & Basel Institute free AML modules).'
+      'On-Island Floor Supervision + Architecture Standards: Supervised in person >=20–25 hrs/wk in the Mahaut studio by a Resident Dominican Senior Technical Floor Lead (recruited via iT.NETWORK / senior DSC faculty) under Jovan Alleyne’s living specs, Git/CI/CD & automated test gates.',
+      'Playbook 1 (Cash-to-Digital Ledger) & Playbook 2 (Anti-OTA Direct Booking + SQL/RegTech Triage): Shop DM Pay (Tony Edwards) + Wave/Odoo automated accounting, direct booking funnels, and SQL/Python reconciliation & KYC/AML alert validation.',
+      'Zero-Cost RegTech & Payment-Ops Foundations (CDFA Mentors): Practical KYC/CDD checklists and fraud/AML alert triage using free public sandboxes (gating deeper multi-jurisdictional MiCA/GENIUS specialization into Phase 2).'
     ],
-    deliverable: 'Working Payment/SQL Sandbox + Verified KYT & Alert-Triage Case Portfolio'
+    deliverable: 'Working Playbook 1 & Playbook 2 Deployments + Verified SQL/RegTech Triage Portfolio'
   },
   {
     weeks: 'Weeks 3–10 Parallel • Venture & Contractor Hygiene',

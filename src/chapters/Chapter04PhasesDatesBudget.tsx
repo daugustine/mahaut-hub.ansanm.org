@@ -12,86 +12,28 @@ export function Chapter04PhasesDatesBudget({
   textSecondary,
   textMuted,
   currencyMode,
-  includeFix27,
-  setIncludeFix27,
   phase1Budget,
 }) {
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
+  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
+
   return (
     <div className="space-y-6">
-      {/* Optional FiX27 CDFA-Ansanm Lounge Business Development Module Card */}
-      <div
-        className={`rounded-3xl border p-6 transition-all ${
-          includeFix27
-            ? isDark
-              ? 'bg-[#1A1A2E] border-[#FF8E72]'
-              : 'bg-[#FFF7ED] border-[#FF8E72]'
-            : cardSurface
-        }`}
-      >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-2.5 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center justify-center px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] shadow-xs">
-                <CdfaLogo variant="secondary" isDark={false} size={28} />
-              </div>
-              <PartnerPill partnerKey="FIX27" height={28} />
-              <span className="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-[#FF8E72]/20 text-[#FF8E72]">
-                Optional Phase 0 BD Booster • Jan 27–29, 2027 (Barbados)
-              </span>
-            </div>
-            <h3 className="ansanm-heading text-lg sm:text-xl font-extrabold">
-              CDFA–Ansanm Headshot & Interview Lounge at FiX27 (Sponsor Fees 100% Waived)
-            </h3>
-            <p className={`text-xs sm:text-sm leading-relaxed ${textSecondary}`}>
-              Dennis Augustine (Co-Founder of non-profit <strong>CDFA</strong>,{' '}
-              <code>caribbeandigitalfinance.org</code>) and Headshot Photographer{' '}
-              <strong>Galina Chernyshova</strong> (<code>6ix.studio</code>) are attending{' '}
-              <strong>FiX27 (Jan 27–29, 2027, Sam Lord’s Castle, Barbados)</strong> regardless,
-              with lounge sponsor fees completely waived. Adding an optional{' '}
-              <strong>{formatMoney(5000, currencyMode)}</strong> allocation enables them to{' '}
-              <strong>stay on-site at the conference venue</strong> and focus full-time on
-              business development—photographing and interviewing fintech executives to lock in
-              early regional contracts (paying back 1:1 immediately via two USD 2,500 Cohort 1
-              export sprints) and recruiting compliance mentors for Mahaut youth.
-            </p>
-          </div>
-
-          <div className="shrink-0 flex flex-col items-start lg:items-end gap-2">
-            <button
-              onClick={() => setIncludeFix27(!includeFix27)}
-              className={`px-5 py-3 rounded-full text-xs font-extrabold transition-all shadow ${
-                includeFix27
-                  ? 'ansanm-grad-bg text-white'
-                  : isDark
-                  ? 'bg-[#2A2A48] text-[#E2E8F0] border border-[#4A4A6A]'
-                  : 'bg-white text-[#0F172A] border border-[#CBD5E1]'
-              }`}
-            >
-              {includeFix27
-                ? 'Included in Budget (+USD 5,000)'
-                : 'Click to Add FiX27 Module (+USD 5,000)'}
-            </button>
-            <span className={`text-[11px] ${textMuted}`}>
-              Toggle ON/OFF to inspect exact net ask impact
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Reconciled Phase 1 Budget Table */}
+      {/* Reconciled Hard-Capped On-Island Phase 1 Budget Table */}
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#10B981]">
-              Zero Double-Counting • USD 0 Founder Living Draw in Phase 1
+            <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
+              100% On-Island Pilot Cash • USD 0 Off-Island Hotel or Founder Living Draw
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
-              Reconciled Phase 1 Budget (90-Day Mahaut Pilot + Optional FiX27 BD Module)
+              Hard-Capped Phase 1 Mahaut Pilot Budget (March 15 – June 15, 2027)
             </h3>
           </div>
           <div className="text-right">
-            <div className={`text-xs ${textMuted}`}>Active Net External Capital Ask</div>
-            <div className="ansanm-heading text-2xl font-extrabold text-[#10B981]">
+            <div className={`text-xs ${textMuted}`}>Net External Catalytic Capital Ask</div>
+            <div className={`ansanm-heading text-2xl font-extrabold ${accentEmerald}`}>
               {formatMoney(phase1Budget.totalNet, currencyMode)}
             </div>
           </div>
@@ -102,22 +44,25 @@ export function Chapter04PhasesDatesBudget({
             <thead>
               <tr
                 className={`border-b ${
-                  isDark ? 'border-[#373755] text-[#94A3B8]' : 'border-[#CBD5E1] text-[#64748B]'
+                  isDark ? 'border-[#373755] text-[#94A3B8]' : 'border-[#CBD5E1] text-[#475569]'
                 }`}
               >
                 <th className="py-3 pr-4 font-bold">Budget Line Item</th>
-                <th className="py-3 px-4 font-bold">Scope & Governance Guardrail</th>
+                <th className="py-3 px-4 font-bold">Itemized Sub-Allocation &amp; Governance Guardrail</th>
                 <th className="py-3 pl-4 font-bold text-right">Amount</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-current/10">
               <tr>
                 <td className="py-3 pr-4 font-bold">
-                  1. Delivery, Fractional Tech Lead & Mahaut Hub Ops
+                  1. Resident Technical Floor Lead, Architecture, Hub Ops &amp; Warranty
                 </td>
                 <td className={`py-3 px-4 ${textSecondary}`}>
-                  Jovan Alleyne milestone fractional retainer, local coordination, listening
-                  clinics & workspace ops
+                  <strong>USD 5,000</strong> On-Island Resident Senior Technical Floor Lead (90 days,
+                  &gt;=20–25 hrs/wk in Mahaut) • <strong>USD 4,000</strong> Remote Chief Architect
+                  Milestone Gates (Jovan Alleyne + Dynamic Equity) • <strong>USD 3,500</strong>{' '}
+                  Mahaut Studio Fiber/Backup Power/Clinic Ops &amp; Local Coordination •{' '}
+                  <strong>USD 1,500</strong> ring-fenced <strong>60-Day Post-Launch SME Warranty Reserve</strong>
                 </td>
                 <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
                   {formatMoney(14000, currencyMode)}
@@ -125,11 +70,12 @@ export function Chapter04PhasesDatesBudget({
               </tr>
               <tr>
                 <td className="py-3 pr-4 font-bold">
-                  2. Youth Sprint Stipends & 4 Loaner Laptops
+                  2. Upland Youth Commute/Meal Buffer, Stipends &amp; 4 Loaner Laptops
                 </td>
                 <td className={`py-3 px-4 ${textSecondary}`}>
-                  8–10 Mahaut youth sprint stipends (XCD 1,350–1,688) + 4-laptop Community
-                  Loaner Pool alongside BYOD
+                  Need-based daily minibus &amp; midday meal buffer protecting upland commuters
+                  (Campbell, Warner, Jimmit, Tarreau) + milestone completion stipends for 8–10
+                  Mahaut youth + <strong>4-laptop Community Loaner Pool</strong> alongside BYOD
                 </td>
                 <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
                   {formatMoney(7000, currencyMode)}
@@ -137,11 +83,11 @@ export function Chapter04PhasesDatesBudget({
               </tr>
               <tr>
                 <td className="py-3 pr-4 font-bold">
-                  3. Cloud/AI Tooling & Independent Day-90 Audit
+                  3. Cloud/AI Tooling &amp; Independent Day-90 Audit
                 </td>
                 <td className={`py-3 px-4 ${textSecondary}`}>
-                  Staging infra & AI builder licenses (USD 2,200) + ring-fenced{' '}
-                  <strong>Independent Day-90 Audit (USD 1,800)</strong>
+                  Staging infra &amp; AI builder licenses (USD 2,200) + ring-fenced{' '}
+                  <strong>Independent Day-90 Financial &amp; Impact Audit (USD 1,800)</strong>
                 </td>
                 <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
                   {formatMoney(4000, currencyMode)}
@@ -150,7 +96,7 @@ export function Chapter04PhasesDatesBudget({
               <tr>
                 <td className="py-3 pr-4 font-bold">4. Ring-Fenced Pilot Contingency</td>
                 <td className={`py-3 px-4 ${textSecondary}`}>
-                  10.7% reserve for connectivity/equipment resilience (zero founder draw)
+                  10.7% reserve for connectivity/equipment resilience (zero founder living draw)
                 </td>
                 <td className="py-3 pl-4 text-right font-semibold whitespace-nowrap">
                   {formatMoney(3000, currencyMode)}
@@ -158,46 +104,34 @@ export function Chapter04PhasesDatesBudget({
               </tr>
               <tr>
                 <td className="py-3 pr-4 font-bold">
-                  5. Founder Living Draw & Orbtronics ESO Tuition
+                  5. Founder Living Draw, FiX27 Lodging &amp; Orbtronics ESO Tuition
                 </td>
                 <td className={`py-3 px-4 ${textSecondary}`}>
-                  Dennis self-funds personal living expenses; Orbtronics tracks 100% covered
-                  by CARIBEquity
+                  Dennis self-funds personal living costs; FiX27 Barbados Lounge funded 100% outside
+                  pilot grant via CDFA / DX Alliance; Orbtronics tracks 100% CARIBEquity funded
                 </td>
-                <td className="py-3 pl-4 text-right font-bold text-[#10B981] whitespace-nowrap">
+                <td className={`py-3 pl-4 text-right font-bold whitespace-nowrap ${accentEmerald}`}>
                   USD 0 (XCD 0)
                 </td>
               </tr>
-              <tr className={includeFix27 ? 'bg-[#FF8E72]/10' : 'opacity-50'}>
-                <td className="py-3 pr-4 font-bold">
-                  6. Optional FiX27 Venue Stay & CDFA–Ansanm Lounge BD
-                </td>
-                <td className={`py-3 px-4 ${textSecondary}`}>
-                  On-site venue stay & interview capture at FiX27 (Jan 27–29, 2027) for Dennis
-                  & Galina Chernyshova (sponsor fee waived)
-                </td>
-                <td className="py-3 pl-4 text-right font-bold whitespace-nowrap">
-                  {includeFix27 ? formatMoney(5000, currencyMode) : 'USD 0 (Excluded)'}
-                </td>
-              </tr>
               <tr className={isDark ? 'bg-[#1A1A2E]' : 'bg-[#F1F5F9]'}>
-                <td className="py-3 pr-4 font-extrabold">Gross Phase 0–1 Outlay</td>
+                <td className="py-3 pr-4 font-extrabold">Gross On-Island Pilot Ceiling</td>
                 <td className={`py-3 px-4 font-medium ${textMuted}`}>
-                  Core Pilot {includeFix27 ? '+ FiX27 On-Site BD Booster' : 'Only'}
+                  100% Ring-Fenced to Mahaut Youth &amp; Local SME Delivery
                 </td>
                 <td className="py-3 pl-4 text-right font-extrabold whitespace-nowrap">
                   {formatMoney(phase1Budget.totalGross, currencyMode)}
                 </td>
               </tr>
               <tr>
-                <td className="py-3 pr-4 font-bold text-[#10B981]">
+                <td className={`py-3 pr-4 font-bold ${accentEmerald}`}>
                   Less: 5 Pre-Committed Client Contracts (Locked Pre-Day 1)
                 </td>
                 <td className={`py-3 px-4 ${textSecondary}`}>
-                  3 Local Dominican MSMEs @ USD 1,000 (XCD 2,700) + 2 Export Sprints @ USD
-                  2,500 (XCD 6,750)
+                  3 Independent Mahaut SMEs @ USD 1,000 (XCD 2,700 2-Step Charter Co-Pay) + 2 Export
+                  Sprints @ USD 2,500 (XCD 6,750)
                 </td>
-                <td className="py-3 pl-4 text-right font-bold text-[#10B981] whitespace-nowrap">
+                <td className={`py-3 pl-4 text-right font-bold whitespace-nowrap ${accentEmerald}`}>
                   – {formatMoney(phase1Budget.clientOffset, currencyMode)}
                 </td>
               </tr>
@@ -208,12 +142,48 @@ export function Chapter04PhasesDatesBudget({
                 <td className={`py-3.5 px-4 font-semibold ${textSecondary}`}>
                   Recommended via Non-Dilutive Foundation + Grant Match
                 </td>
-                <td className="py-3.5 pl-4 text-right font-extrabold text-base text-[#FF8E72] whitespace-nowrap">
+                <td className={`py-3.5 pl-4 text-right font-extrabold text-base whitespace-nowrap ${accentCoral}`}>
                   {formatMoney(phase1Budget.totalNet, currencyMode)}
                 </td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      {/* Self-Funded FiX27 CDFA-Ansanm Lounge Callout (USD 0 Grant Cost) */}
+      <div className={`rounded-3xl border p-6 ${cardSurface}`}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-2.5 max-w-3xl">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center justify-center px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] shadow-xs">
+                <CdfaLogo variant="secondary" isDark={false} size={26} />
+              </div>
+              <PartnerPill partnerKey="FINTECH_ISLANDS" height={24} />
+              <PartnerPill partnerKey="STUDIO_6IX" height={24} />
+              <span
+                className={`text-[11px] font-bold uppercase px-2.5 py-1 rounded-full ${
+                  isDark
+                    ? 'bg-[#10B981]/15 text-[#34D399]'
+                    : 'bg-[#D1FAE5] text-[#047857]'
+                }`}
+              >
+                USD 0 Mahaut Grant Cost • Performance-Only BD
+              </span>
+            </div>
+            <h3 className="ansanm-heading text-lg sm:text-xl font-extrabold">
+              Self-Funded CDFA–Ansanm Headshot &amp; Interview Lounge at FiX27 (Jan 27–29, 2027)
+            </h3>
+            <p className={`text-xs sm:text-sm leading-relaxed ${textSecondary}`}>
+              Sponsor fees at <strong>FiX27 (Sam Lord’s Castle, Barbados)</strong> are 100% waived
+              for Dennis Augustine (<strong>CDFA</strong>) and Headshot Photographer{' '}
+              <strong>Galina Chernyshova</strong> (<code>6ix.studio</code>). To keep the Mahaut
+              youth pilot 100% on-island and politically bulletproof, all FiX27 venue/travel costs
+              are funded <strong>independently via CDFA and DX Alliance resources</strong>—earning a
+              standard <strong>6%–10% commercial BD referral commission strictly on cash collected</strong>{' '}
+              from export contracts brought back to the Mahaut Hub.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -223,7 +193,7 @@ export function Chapter04PhasesDatesBudget({
           <div key={idx} className={`rounded-3xl border p-6 ${cardSurface}`}>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-current/10">
               <div>
-                <span className="text-xs font-bold uppercase text-[#FF8E72]">
+                <span className={`text-xs font-bold uppercase ${accentCoral}`}>
                   {p.phase} • {p.dates}
                 </span>
                 <h4 className="ansanm-heading text-lg font-extrabold mt-0.5">
@@ -240,13 +210,13 @@ export function Chapter04PhasesDatesBudget({
             <ul className="mt-3.5 space-y-2">
               {p.milestones.map((m, i) => (
                 <li key={i} className={`text-xs sm:text-sm flex items-start gap-2.5 ${textSecondary}`}>
-                  <CheckCircle2 className="w-4 h-4 text-[#8B7FFF] shrink-0 mt-0.5" />
+                  <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${accentIndigo}`} />
                   <span>{m}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-4 pt-3 border-t border-dashed border-current/15 text-xs font-bold text-[#10B981]">
+            <div className={`mt-4 pt-3 border-t border-dashed border-current/15 text-xs font-bold ${accentEmerald}`}>
               Proof Gate: {p.gate}
             </div>
           </div>

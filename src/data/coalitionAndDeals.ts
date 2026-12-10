@@ -55,12 +55,12 @@ export const DEAL_CIRCLES = [
       'Mahaut Listening Clinics • Canefield Industrial/Commercial Park MSMEs • Shop DM / Shop DM Pay (Tony Edwards) • Dominica State College (DSC) Talent',
     logoKeys: ['DSC'],
     textPartners: ['Mahaut Corridor MSMEs', 'Canefield Park', 'Shop DM Pay'],
-    status: '3 Co-Paying Local SMEs Locked Before Day 1',
-    dealSize: 'XCD 2,700 (USD 1,000) co-pay + XCD 500–1,350/mo optional retainer',
+    status: '3 Independent Local SMEs Locked via 2-Step Charter Co-Pay',
+    dealSize: '2-Step XCD 2,700 (USD 1,000) Charter Co-Pay (XCD 700 clinic deposit + XCD 2,000 post-Week-2 ROI sign-off)',
     opportunities: [
-      'Merchant Cash-to-Digital Kit: Shop DM Pay checkout + Wave/Odoo automated invoicing & inventory for Canefield/Mahaut retailers, manufacturers, and agro-processors.',
-      'Anti-OTA Direct Booking Micro-Site: Eliminating 15%–30% foreign OTA commissions for local guides, whale-watching/dive operators, and eco-lodges.',
-      '60-Day Post-Launch Warranty + affordable monthly local SLA so local businesses are never abandoned in Month 4.'
+      '2-Step Charter Co-Pay (Honoring "No Imposed Plan"): Each SME commits XCD 700 upfront to enter the Weeks 1–2 Listening & 5Ps Diagnostic Clinic, with the remaining XCD 2,000 released only upon owner sign-off on the Week-2 ROI blueprint (otherwise refunded).',
+      'Merchant Cash-to-Digital Kit (Playbook 1) & Anti-OTA Direct Booking Kit (Playbook 2): Shop DM Pay + Wave/Odoo automated invoicing & inventory, or direct booking eliminating 15%–30% foreign OTA commissions.',
+      'Funded 60-Day Post-Launch Warranty (backed by a ring-fenced USD 1,500 reserve) + optional XCD 500–1,350/mo local SLA so local businesses are never abandoned in Month 4.'
     ]
   },
   {
@@ -76,12 +76,12 @@ export const DEAL_CIRCLES = [
       'Dominica Credit Unions',
       'Epic & Jolly’s Allies'
     ],
-    status: 'DAIC Outreach Ready • GEMS & Local Private-Sector Synergies Warm',
+    status: 'DAIC Outreach Ready • Arm’s-Length Conflict Firewall Active',
     dealSize: 'XCD 2,700–13,500 (USD 1,000–5,000) sprints + managed retainers',
     opportunities: [
-      'Digital upgrades for Phillip Nassief Entrepreneurship Challenge grant winners (XCD 10k–20k recipients), GEMS Artisan Market vendors, and Fort Young / Secret Bay island-included supply-chain SMEs.',
-      'DAIC (Dominica Chamber of Commerce) member packages: cloud accounting/ERP rollouts, hospitality vendor portals, and "Human Firewall" cyber-hygiene setups.',
-      'Credit-union & domestic financial institution member-onboarding, data-reconciliation, and regulatory audit-trail workflows.'
+      'Digital upgrades for independent Phillip Nassief Entrepreneurship Challenge grant winners (XCD 10k–20k recipients), GEMS Artisan Market vendors, and independent supply-chain SMEs.',
+      'Arm’s-Length Conflict-of-Interest Firewall: Any enterprise owned by or affiliated with GEMS Holdings or pilot sponsors participates strictly as a full-rate commercial buyer or uncompensated mentor—never occupying subsidized XCD 2,700 Mahaut SME pilot slots, which are reserved 100% for independent businesses cleared by the Independent Panel.',
+      'DAIC (Dominica Chamber of Commerce) & credit-union packages: cloud accounting/ERP rollouts, member-onboarding workflows, and "Human Firewall" cyber-hygiene setups.'
     ]
   },
   {
@@ -111,36 +111,36 @@ export const DEAL_CIRCLES = [
     geography: 'Barbados (~60 Fintechs) & Wider CARICOM / OECS',
     partners:
       'Barbados Chamber of Commerce & Industry (BCCI) • CDFA (caribbeandigitalfinance.org) • FiX27 Lounge with 6ix.studio (Jan 27–29, 2027) • CEDA (BRIDGE Grants) • CARICOM Full Free Movement • OECS CARDTP / CDB • Future Caribbean',
-    logoKeys: ['BCCI', 'FIX27', 'CEDA', 'CARICOM'],
+    logoKeys: ['BCCI', 'FIX27', 'STUDIO_6IX', 'CEDA', 'OECS', 'CARICOM'],
     includeCdfa: true,
-    textPartners: ['6ix.studio (Headshot Lounge)', 'OECS CARDTP Tenders', 'Future Caribbean', 'IFRS 17 Export IP'],
-    status: 'Initial BCCI & CDFA Talks Complete — Ready to Engage • Fee-Waived FiX27 Lounge Locked',
+    textPartners: ['CARDTP Tenders', 'Future Caribbean', 'IFRS 17 Export IP'],
+    status: 'Initial BCCI & CDFA Talks Complete — Ready to Engage • Self-Funded FiX27 Lounge Locked',
     dealSize: 'USD 2,500 Fintech Proof Sprints -> USD 6k–15k/mo Squads & CARDTP/BRIDGE Projects',
     opportunities: [
       'BCCI Corporate & Fintech Engagement: Activating ready Barbados Chamber of Commerce & Industry conversations—backed by work-permit-free Dominica–Barbados access under CARICOM Full Free Movement (Oct 2025).',
-      'FiX27 CDFA–Ansanm Headshot & Interview Lounge (Jan 27–29, 2027, Barbados): Capturing fintech, BiMPay, payment-processor, and VASP contracts + recruiting senior compliance mentors.',
+      'FiX27 CDFA–Ansanm Headshot & Interview Lounge (Jan 27–29, 2027, Barbados — USD 0 Mahaut Pilot Grant Cost): Executed independently via CDFA / DX Alliance resources, earning a 6%–10% BD commission strictly on collected export contracts.',
       'Multilateral & RegTech Wedges: Routing CEDA CDTI / EUR 50k BRIDGE grant recipients, Future Caribbean corporate challenge winners, OECS CARDTP payment-oversight subcontracts, and proven IFRS 17 RegTech exports (strictly outside Dominica & Grenada).'
     ]
   },
   {
-    shortTab: '5. NA & EU Web3 / Nearshore',
+    shortTab: '5. NA & EU Payment-Ops / RegTech',
     ring: 'Circle 5 • Target North American & European Markets (Phase 2–3 Scale)',
-    geography: 'Canada, European Union (MiCA Jurisdictions), UK & Global Borderless Web3 Firms',
+    geography: 'Canada, European Union (MiCA Jurisdictions), UK & Regulated Digital-Asset Firms',
     partners:
-      'Canadian & European Fintech Associations / Trade BSOs • EU MiCA VASPs & Stablecoin Issuers • Nearshore Payment Processors • Cloud Carib Sovereign Hosting • The DX Alliance',
+      'Canadian & European Fintech Associations / Trade BSOs • EU MiCA CASPs & Payment Processors • Cloud Carib Sovereign Hosting • The DX Alliance',
     logoKeys: ['DX_ALLIANCE', 'CLOUD_CARIB'],
     textPartners: [
       'NA & EU Trade / Fintech BSOs',
+      'Payment-Ops & RegTech Buyers',
       'EU MiCA CASPs / VASPs',
-      'Global Web3 Exchanges',
       'AI FinCrime Evaluation Vendors'
     ],
     status: 'Phase 2 Scale Engine (Unlocked by Oct 2026 EU Tax Whitelist + Day-90 Audit)',
     dealSize: 'USD 75/hr (XCD 202.50/hr) Managed 3-Person Squads (53.3% Gross Margin)',
     opportunities: [
-      'EU MiCA & U.S. GENIUS Act Compliance Squads: KYT/Travel Rule API integration, AI transaction-monitoring alert validation, and SQL multi-currency settlement reconciliation.',
+      'Fintech Payment-Ops & RegTech Compliance Squads: Payment gateway webhooks, SQL multi-currency settlement reconciliation, AI AML/fraud alert validation, and EU MiCA / U.S. GENIUS Act Travel Rule workflows.',
       'Zero-EOR "Employer-Shield" B2B Contracting: Saving North American and European fintechs USD 399–599/mo per head in EOR fees with zero EU tax-haven defensive withholding penalties.',
-      'Contract-to-Hire Remote Placement: Allowing vetted global Web3 and nearshore payment firms to convert graduates after 6 months for a 10%–12% fee reinvested into Mahaut Cohort 2+.'
+      'Contract-to-Hire Remote Placement: Allowing vetted global payment and RegTech firms to convert graduates after 6 months for a 10%–12% fee reinvested into Mahaut Cohort 2+.'
     ]
   }
 ];
@@ -178,6 +178,7 @@ export const MASTER_ORG_DIRECTORY = [
     dealRole: 'Core Delivery & COS Hub',
     status: 'Live Sovereign Stack',
     isAnsanm: true,
+    secondaryPartnerKey: 'MATRIX',
     summary:
       'Sovereign Community Operating System (Next.js 16, ZITADEL, Matrix/Synapse, LiveKit), CDTI Action Layer marketplace, and Mahaut Squads-as-a-Service delivery engine.'
   },
@@ -309,10 +310,11 @@ export const MASTER_ORG_DIRECTORY = [
     category: 'DEAL_FLOW',
     categoryLabel: 'Deal Flow & BSOs',
     dealRole: 'Circle 4 Executive Fintech Lead Capture',
-    status: 'Sponsor Fees Waived (Jan 27–29, 2027)',
+    status: 'Sponsor Fees Waived • Self-Funded via CDFA / DX Alliance',
     partnerKey: 'FIX27',
+    secondaryPartnerKey: 'STUDIO_6IX',
     summary:
-      'Hosting the fee-waived CDFA–Ansanm Headshot & Interview Lounge in Barbados (Dennis Augustine & photographer Galina Chernyshova, 6ix.studio) to close regional fintech contracts and recruit mentors.'
+      'Hosting the fee-waived CDFA–Ansanm Headshot & Interview Lounge in Barbados (Dennis Augustine & photographer Galina Chernyshova, 6ix.studio) at USD 0 Mahaut pilot grant cost—reimbursed solely via a 6%–10% BD commission on collected export contracts.'
   },
   {
     name: 'Mahaut Corridor MSMEs & Canefield Industrial Park',
@@ -470,6 +472,7 @@ export const MASTER_ORG_DIRECTORY = [
     categoryLabel: 'Policy, Mobility & Public',
     dealRole: 'Regional Literacy Complement & DPI Tenders',
     status: 'Aligned with OECS DG Dr. Didacus Jules',
+    partnerKey: 'OECS',
     summary:
       'Complements Dominica’s World Bank CARDTP literacy investments at the commercial apprenticeship layer while targeting regional payment-system oversight and DPI consulting tenders.'
   },

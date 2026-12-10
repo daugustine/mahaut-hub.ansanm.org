@@ -23,12 +23,19 @@ export function Chapter01MsmeRemoteBalance({
   setExportHoursShare,
   balanceModel,
 }) {
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#B43B1B]';
+  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
+  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
+  const accentMagenta = isDark ? 'text-[#E879C0]' : 'text-[#9D174D]';
+  const accentAmber = isDark ? 'text-[#FBBF24]' : 'text-[#B45309]';
+  const accentRed = isDark ? 'text-[#F87171]' : 'text-[#B91C1C]';
+
   return (
     <div className="space-y-6">
       {/* Why Pure Remote OR Pure Local Alone Fails */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className={`rounded-3xl border p-5 ${cardSurface}`}>
-          <span className="text-[11px] font-bold uppercase text-[#EF4444]">
+          <span className={`text-[11px] font-bold uppercase ${accentRed}`}>
             Trap 1 • 100% Remote Enclave
           </span>
           <h3 className="ansanm-heading font-bold text-lg mt-1">
@@ -43,7 +50,7 @@ export function Chapter01MsmeRemoteBalance({
         </div>
 
         <div className={`rounded-3xl border p-5 ${cardSurface}`}>
-          <span className="text-[11px] font-bold uppercase text-[#F59E0B]">
+          <span className={`text-[11px] font-bold uppercase ${accentAmber}`}>
             Trap 2 • 100% Local Micro-SMEs
           </span>
           <h3 className="ansanm-heading font-bold text-lg mt-1">
@@ -64,7 +71,7 @@ export function Chapter01MsmeRemoteBalance({
               : 'bg-[#ECFDF5]/60 border-[#10B981]'
           }`}
         >
-          <span className="text-[11px] font-bold uppercase text-[#10B981]">
+          <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
             Ansanm Solution • Shared-Core Engine
           </span>
           <h3 className="ansanm-heading font-bold text-lg mt-1">
@@ -73,8 +80,8 @@ export function Chapter01MsmeRemoteBalance({
           <p className={`text-xs mt-2 leading-relaxed ${textSecondary}`}>
             75% of the technical DNA is shared! Payment APIs, SQL accounting reconciliation,
             workflow automation, and cyber-hygiene serve <em>both</em> local Dominican SMEs
-            (via reusable templates) and high-margin USD 75/hr export Fintech Squads that
-            keep the hub profitable.
+            (via 2-Step XCD 2,700 Charter Co-Pays) and high-margin USD 75/hr Payment-Ops &amp;
+            RegTech Squads that keep the hub profitable.
           </p>
         </div>
       </div>
@@ -83,7 +90,7 @@ export function Chapter01MsmeRemoteBalance({
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#FF8E72]">
+            <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
               Empirical Proof • Our CEDA / CDTI Research (759 Completed Assessments)
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
@@ -145,20 +152,20 @@ export function Chapter01MsmeRemoteBalance({
 
           <div className="lg:col-span-6 space-y-3">
             <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
-              <h4 className="ansanm-heading font-bold text-sm text-[#FF8E72]">
-                1. Local Quick-Win Package #1: Cash-to-Digital Merchant & ERP Kit
+              <h4 className={`ansanm-heading font-bold text-sm ${accentCoral}`}>
+                1. Playbook #1: Cash-to-Digital Merchant &amp; ERP Kit
               </h4>
               <p className={`text-xs mt-1 leading-relaxed ${textSecondary}`}>
                 Integrates <strong>Shop DM Pay</strong> (with local fintech mentor Tony
-                Edwards) + <strong>Wave / Odoo</strong> accounting & inventory for Canefield
+                Edwards) + <strong>Wave / Odoo</strong> accounting &amp; inventory for Canefield
                 manufacturers, agro-processors, and Mahaut retailers—directly closing the 80%
                 payment gap and 65%–70% manual ledger gap.
               </p>
             </div>
 
             <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
-              <h4 className="ansanm-heading font-bold text-sm text-[#C955A5]">
-                2. Local Quick-Win Package #2: Direct-Booking & Anti-OTA Export Kit
+              <h4 className={`ansanm-heading font-bold text-sm ${accentMagenta}`}>
+                2. Playbook #2: Direct-Booking &amp; Anti-OTA Export Kit
               </h4>
               <p className={`text-xs mt-1 leading-relaxed ${textSecondary}`}>
                 Replaces passive social media ("broadcasting, not transacting") with instant
@@ -169,13 +176,13 @@ export function Chapter01MsmeRemoteBalance({
             </div>
 
             <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
-              <h4 className="ansanm-heading font-bold text-sm text-[#8B7FFF]">
-                3. Shared Bridge to Remote USD 75/hr Fintech & RegTech Squads
+              <h4 className={`ansanm-heading font-bold text-sm ${accentIndigo}`}>
+                3. Shared Bridge to Remote USD 75/hr Payment-Ops &amp; RegTech Squads
               </h4>
               <p className={`text-xs mt-1 leading-relaxed ${textSecondary}`}>
                 Once a Mahaut builder masters payment webhooks, SQL ledger reconciliation,
                 and customer data security locally, they apply the <em>exact same rigor</em>{' '}
-                to remote North American/European payment-ops, KYT compliance, and AI QA
+                to remote North American/European payment-ops, AML/KYT compliance, and AI QA
                 contracts!
               </p>
             </div>
@@ -187,54 +194,55 @@ export function Chapter01MsmeRemoteBalance({
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#10B981]">
+            <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
               Interactive Cross-Subsidy Model (333 Squad Hrs / ~1,000 Builder Hrs per Month • Phase 2+ Baseline)
             </span>
             <h3 className="ansanm-heading text-lg font-extrabold mt-0.5">
               Adjust Export vs. Local MSME Pod Allocation
             </h3>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#5B4BCC]/20 text-[#8B7FFF]">
+          <span className={`text-xs font-bold px-3 py-1 rounded-full bg-[#5B4BCC]/15 ${accentIndigo}`}>
             Target Split: 65%–70% Export FX / 30%–35% Local MSMEs (~8–10/qtr)
           </span>
         </div>
 
         <div className="mb-5">
           <div className="flex justify-between text-xs font-bold mb-2">
-            <span className="text-[#8B7FFF]">
+            <span className={accentIndigo}>
               Export &amp; Regional Fintech Squads: {exportHoursShare}% ({balanceModel.exportHrs}{' '}
               Squad hrs @ USD 75/hr)
             </span>
-            <span className="text-[#FF8E72]">
+            <span className={accentCoral}>
               Dominica MSME Upgrades: {100 - exportHoursShare}% ({balanceModel.localHrs} Squad hrs /{' '}
               {balanceModel.localBuilderHrs} builder hrs)
             </span>
           </div>
           <input
             type="range"
+            aria-label="Export versus local MSME pod hour share"
             min={30}
             max={85}
             step={5}
             value={exportHoursShare}
             onChange={(e) => setExportHoursShare(Number(e.target.value))}
-            className="w-full accent-[#FF8E72] cursor-pointer"
+            className="w-full accent-[#5B4BCC] cursor-pointer"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className={`text-xs ${textMuted}`}>Monthly Foreign-Exchange Inflow</div>
-            <div className="ansanm-heading text-lg font-extrabold mt-1 text-[#8B7FFF]">
+            <div className={`ansanm-heading text-lg font-extrabold mt-1 ${accentIndigo}`}>
               {formatMoney(balanceModel.exportRev, currencyMode)}
             </div>
             <div className={`text-[11px] mt-1 ${textMuted}`}>
-              Non-CBI FX earned from NA/EU & regional buyers
+              Non-CBI FX earned from NA/EU &amp; regional buyers
             </div>
           </div>
 
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className={`text-xs ${textMuted}`}>Local Dominican SME Billing</div>
-            <div className="ansanm-heading text-lg font-extrabold mt-1 text-[#FF8E72]">
+            <div className={`ansanm-heading text-lg font-extrabold mt-1 ${accentCoral}`}>
               {formatMoney(balanceModel.localRev, currencyMode)}
             </div>
             <div className={`text-[11px] mt-1 ${textMuted}`}>
@@ -244,11 +252,11 @@ export function Chapter01MsmeRemoteBalance({
 
           <div className={`rounded-2xl p-4 border ${elevatedSurface}`}>
             <div className={`text-xs ${textMuted}`}>Dominican MSMEs Upgraded / Qtr</div>
-            <div className="ansanm-heading text-lg font-extrabold mt-1 text-[#10B981]">
+            <div className={`ansanm-heading text-lg font-extrabold mt-1 ${accentEmerald}`}>
               ~{balanceModel.localSprintsPerQuarter} Local Businesses
             </div>
             <div className={`text-[11px] mt-1 ${textMuted}`}>
-              Mahaut, Roseau & DAIC members modernized per quarter
+              Mahaut, Roseau &amp; DAIC members modernized per quarter
             </div>
           </div>
 

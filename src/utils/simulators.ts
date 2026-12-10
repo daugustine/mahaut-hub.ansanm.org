@@ -6,13 +6,12 @@ import { TAX_JURISDICTIONS } from '../data/phasesAndTax';
 // Extracted from App() in ansanm_interactive_proposal_dossier.tsx
 // ============================================================================
 
-export function calculatePhase1Budget(includeFix27: boolean) {
+export function calculatePhase1Budget() {
   const coreGross = 28000;
-  const clientOffset = 8000; // 3 local SMEs @ $1k + 2 export sprints @ $2.5k
-  const fix27Addon = includeFix27 ? 5000 : 0;
-  const totalGross = coreGross + fix27Addon;
+  const clientOffset = 8000; // 3 local SMEs @ $1k (2-Step Charter Co-Pay) + 2 export sprints @ $2.5k
+  const totalGross = coreGross;
   const totalNet = totalGross - clientOffset;
-  return { coreGross, clientOffset, fix27Addon, totalGross, totalNet };
+  return { coreGross, clientOffset, totalGross, totalNet };
 }
 
 export function calculateBalanceModel(exportHoursShare: number) {
