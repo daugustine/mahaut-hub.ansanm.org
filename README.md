@@ -7,11 +7,18 @@ This folder houses the modular, Master-Dossier-aligned Vite + React + TypeScript
 ```sh
 cd website
 npm install
+cp .env.example .env.local  # First-time setup only; set SITE_PASSWORD before starting
 npm run dev      # Starts Vite dev server
 npm run build    # Type-checks and builds production bundle into dist/
 ```
 
 In Vercel, set the project root directory to `website` (or deploy directly from the `website` Git repository). Vite is detected automatically and the build output is `dist`.
+
+### Shared site password
+
+Sign in at the browser prompt with username `viewer` and the shared password. For local development and `npm run preview`, set `SITE_PASSWORD` in the ignored `.env.local` file or the shell environment, then restart the server. An empty or missing password keeps the site locked.
+
+On Vercel, add `SITE_PASSWORD` as a sensitive environment variable for **Production and Preview**, then redeploy each environment. Use HTTPS for shared access. The routing middleware protects every request, including direct links to images and JavaScript. Do not prefix the secret with `VITE_` or publish `dist` on its own: a static-only host needs its own server-side access control.
 
 ---
 
