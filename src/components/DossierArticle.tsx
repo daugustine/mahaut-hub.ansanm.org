@@ -1,16 +1,14 @@
-import { memo, type ReactNode } from 'react';
-import { ExternalLink, FileDown, PlayCircle, Presentation } from 'lucide-react';
+import { Fragment, memo, type ReactNode } from 'react';
+import { FileDown, PlayCircle } from 'lucide-react';
 import { astToJSX, RuleType, type MarkdownToJSX } from 'markdown-to-jsx/react';
 import type { DossierNode } from '../data/dossier';
 import {
   PITCH_VIDEO_DOWNLOAD_URL,
   PITCH_VIDEO_FILENAME,
   PITCH_VIDEO_URL,
-  PRESENTATION_PDF_DOWNLOAD_URL,
-  PRESENTATION_PDF_FILENAME,
-  PRESENTATION_PDF_URL,
 } from '../data/mediaAssets';
 import { withGlossaryTerms } from './GlossaryText';
+import { PresentationDeckViewer } from './PresentationDeckViewer';
 
 const ACCENT_VARIANTS = ['indigo', 'coral', 'emerald', 'magenta'] as const;
 
@@ -33,7 +31,7 @@ function plainText(nodes: DossierNode[] | undefined): string {
 }
 
 function renderInline(nodes: DossierNode[]): ReactNode {
-  return withGlossaryTerms(astToJSX(nodes));
+  return withGlossaryTerms(astToJSX(nodes, { wrapper: Fragment }));
 }
 
 function trimLeadingSeparator(nodes: DossierNode[]): DossierNode[] {
@@ -509,7 +507,7 @@ export const DossierArticle = memo(function DossierArticle({
                 {eyebrow}
               </div>
             )}
-            <h3>{astToJSX(node.children)}</h3>
+            <h3>{astToJSX(node.children, { wrapper: Fragment })}</h3>
           </div>
         );
       }
@@ -600,51 +598,7 @@ export const DossierArticle = memo(function DossierArticle({
 
   // Append Embedded Presentation Deck + Download right after the Executive Summary
   if (inExecSummarySection) {
-    sheets.push([
-      <div key="exec-summary-presentation" className="space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-[#2A2E4D]">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#5B4BCC] dark:text-[#A59BFF]">
-              <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Executive Presentation Deck</span>
-            </div>
-            <h3 className="mt-1">Partner Slide Deck — Read Inline or Download</h3>
-            <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
-              Full visual presentation companion to the Executive Summary ({PRESENTATION_PDF_FILENAME}).
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a
-              href={PRESENTATION_PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-[#2A2E4D] bg-[#F8FAFC] dark:bg-[#101324] text-[#1E293B] dark:text-[#E2E8F0] hover:border-[#5B4BCC] transition-all"
-            >
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Open Fullscreen</span>
-            </a>
-            <a
-              href={PRESENTATION_PDF_DOWNLOAD_URL}
-              download={PRESENTATION_PDF_FILENAME}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all"
-            >
-              <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Download Presentation</span>
-            </a>
-          </div>
-        </div>
-
-        <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#2A2E4D] bg-[#0F172A] shadow-sm">
-          <iframe
-            src={`${PRESENTATION_PDF_URL}#view=FitH`}
-            title="Ansanm Mahaut — Partner Presentation Deck"
-            className="w-full h-[460px] sm:h-[580px] lg:h-[640px] border-0 block bg-[#0F172A]"
-            loading="lazy"
-          />
-        </div>
-      </div>,
-    ]);
+    sheets.push([<PresentationDeckViewer key="exec-summary-presentation" />]);
   }
 
   return (

@@ -76,11 +76,11 @@ export function TopExecutiveBar({
             download={DOSSIER_PDF_FILENAME}
             aria-label={`Download Dossier PDF (${DOSSIER_PDF_FILENAME})`}
             title={`Download ${DOSSIER_PDF_FILENAME}`}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all shrink-0"
+            className="inline-flex items-center gap-1.5 p-2 min-[440px]:px-3 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all shrink-0"
           >
             <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Download Dossier</span>
-            <span className="sm:hidden">Dossier</span>
+            <span className="hidden min-[440px]:inline sm:hidden">Dossier</span>
           </a>
 
           <div
@@ -144,17 +144,17 @@ export function TopExecutiveBar({
               onClick={onSignOut}
               title={`Signed in as ${authSession.displayName || authSession.username} — Click to sign out`}
               aria-label={`Signed in as ${authSession.displayName || authSession.username}. Sign out`}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+              className={`inline-flex items-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-semibold border transition-all shrink-0 ${
                 isDark
-                  ? 'bg-[#1E1E36] border-[#373755] text-[#CBD5E1] hover:border-[#FF8E72]'
+                  ? 'bg-[#15182C] border-[#373755] text-[#CBD5E1] hover:border-[#FF8E72]'
                   : 'bg-white border-[#CBD5E1] text-[#334155] hover:border-[#5B4BCC]'
               }`}
             >
-              <UserCheck className={`w-3.5 h-3.5 ${isDark ? 'text-[#34D399]' : 'text-[#047857]'}`} />
+              <UserCheck className={`hidden sm:block w-3.5 h-3.5 ${isDark ? 'text-[#34D399]' : 'text-[#047857]'}`} />
               <span className="hidden md:inline max-w-24 truncate">
                 {authSession.username}
               </span>
-              <LogOut className="w-3.5 h-3.5 opacity-75" />
+              <LogOut className="w-3.5 h-3.5 opacity-80" />
             </button>
           )}
         </div>

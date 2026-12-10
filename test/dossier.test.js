@@ -31,7 +31,7 @@ test('the reading view includes the new pitch, embedded video, presentation deck
   const videoPos = intro.indexOf('https://go43vszkjaz3ltnz.public.blob.vercel-storage.com/Ansanm%20Mahaut%20-%20MVP%20-%20Video.mp4');
   const execPos = intro.indexOf('0. Executive Summary:');
   const guardrailsPos = intro.indexOf('Four Guardrails That Make This Safe');
-  const deckEmbedPos = intro.indexOf('https://go43vszkjaz3ltnz.public.blob.vercel-storage.com/Ansanm%20Mahaut%20-%20MVP%20-%20Presentation.pdf#view=FitH');
+  const deckEmbedPos = intro.indexOf('data-presentation-deck="true"');
   const deckDownloadPos = intro.indexOf('https://go43vszkjaz3ltnz.public.blob.vercel-storage.com/Ansanm%20Mahaut%20-%20MVP%20-%20Presentation.pdf?download=1');
 
   assert.ok(pitchPos > -1 && videoPos > pitchPos && videoPos < execPos, 'Video must appear right after Elevator Pitch and before Executive Summary');
