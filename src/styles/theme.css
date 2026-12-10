@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * Ansanm Design System & Accessibility Layer
+ * - Headings (.ansanm-heading): Nunito (600, 700, 800)
+ * - Body / UI: Inter (300, 400, 500, 600, 700)
+ * - Primary Sunset Gradient (.ansanm-grad-bg): Reserved for primary nav/CTAs & closing Covenant
+ * - Ambient Backdrop: 20s/25s floating radial orbs + 8s pulsing dot-grid overlay
+ * - Accessibility: Skip-link, high-contrast keyboard focus rings & reduced-motion support
+ * ============================================================================ */
+
+.ansanm-heading {
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.ansanm-grad-bg {
+  background: linear-gradient(135deg, #FF8E72 0%, #C955A5 50%, #5B4BCC 100%);
+}
+
+.ansanm-grad-text {
+  background: linear-gradient(135deg, #FF8E72 0%, #C955A5 50%, #8B7FFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #5B4BCC;
+  color: #FFFFFF;
+  box-shadow: 0 10px 25px rgba(15, 15, 26, 0.35);
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #FF8E72;
+  outline-offset: 2px;
+}
+
+@keyframes slowFloatA {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(28px, -22px) scale(1.05);
+  }
+}
+
+@keyframes slowFloatB {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-24px, 24px) scale(1.06);
+  }
+}
+
+@keyframes pulseDotGrid {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.58;
+  }
+}
+
+.blob-a {
+  animation: slowFloatA 20s ease-in-out infinite;
+}
+
+.blob-b {
+  animation: slowFloatB 25s ease-in-out infinite;
+}
+
+.ansanm-dot-grid {
+  background-image: radial-gradient(currentColor 0.85px, transparent 0.85px);
+  background-size: 24px 24px;
+  animation: pulseDotGrid 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

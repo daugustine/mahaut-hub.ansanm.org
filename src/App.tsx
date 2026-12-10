@@ -1,0 +1,308 @@
+import React, { useMemo, useState } from 'react';
+import { CHAPTERS } from './data/chapters';
+import { MASTER_ORG_DIRECTORY } from './data/coalitionAndDeals';
+import { GLOSSARY_ITEMS } from './data/glossary';
+import { getSurfaceTheme } from './styles/surfaceTokens';
+import {
+  calculateBalanceModel,
+  calculateEconSim,
+  calculatePhase1Budget,
+  calculateTaxSim,
+} from './utils/simulators';
+
+import { AmbientBackdrop } from './components/layout/AmbientBackdrop';
+import { TopExecutiveBar } from './components/layout/TopExecutiveBar';
+import { ChapterSidebar } from './components/layout/ChapterSidebar';
+import { ChapterHeroHeader } from './components/layout/ChapterHeroHeader';
+import { ChapterStepper } from './components/layout/ChapterStepper';
+import { GlossaryDrawer } from './components/layout/GlossaryDrawer';
+
+import { Chapter00ExecSummary } from './chapters/Chapter00ExecSummary';
+import { Chapter01MsmeRemoteBalance } from './chapters/Chapter01MsmeRemoteBalance';
+import { Chapter02CoalitionEsoDeals } from './chapters/Chapter02CoalitionEsoDeals';
+import { Chapter03DualCurriculum } from './chapters/Chapter03DualCurriculum';
+import { Chapter04PhasesDatesBudget } from './chapters/Chapter04PhasesDatesBudget';
+import { Chapter05FintechTaxMentors } from './chapters/Chapter05FintechTaxMentors';
+import { Chapter06UnitEconomics } from './chapters/Chapter06UnitEconomics';
+import { Chapter07TeamGovernance } from './chapters/Chapter07TeamGovernance';
+import { Chapter08ExecutiveGlossary } from './chapters/Chapter08ExecutiveGlossary';
+
+export default function App() {
+  const [activeChapterId, setActiveChapterId] = useState('exec-summary');
+  const [isDark, setIsDark] = useState(true);
+  const [currencyMode, setCurrencyMode] = useState('DUAL'); // 'DUAL' | 'USD' | 'XCD'
+  const [includeFix27, setIncludeFix27] = useState(true);
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [glossaryQuery, setGlossaryQuery] = useState('');
+  const [glossaryCategory, setGlossaryCategory] = useState('ALL');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  // Chapter 01 Interactive Balance Slider (% of steady-state pod hours on Export vs Local MSMEs)
+  const [exportHoursShare, setExportHoursShare] = useState(65);
+
+  // Chapter 02 Concentric Deal Circle selector ('ALL' shows all 5 circles upfront)
+  const [selectedCircleIdx, setSelectedCircleIdx] = useState<string | number>('ALL');
+  const [orgCategoryFilter, setOrgCategoryFilter] = useState('ALL');
+  const [orgSearchQuery, setOrgSearchQuery] = useState('');
+
+  // Chapter 03 Dual Curriculum Tab ('BOTH' | 'BUILDERS' | 'CLIENTS')
+  const [curriculumView, setCurriculumView] = useState('BOTH');
+
+  // Chapter 05 Tax & Relocation Simulator state
+  const [selectedJurisdiction, setSelectedJurisdiction] = useState('CANADA');
+  const [mentorCompUsd, setMentorCompUsd] = useState(115000);
+  const [visaMode, setVisaMode] = useState('WORK_PERMIT');
+
+  // Chapter 06 Unit Economics Simulator state
+  const [activeExportPods, setActiveExportPods] = useState(2);
+  const [podUtilization, setPodUtilization] = useState(68);
+  const [localRetainerCount, setLocalRetainerCount] = useState(10);
+
+  const activeIndex = CHAPTERS.findIndex((c) => c.id === activeChapterId);
+  const currentChapter = CHAPTERS[activeIndex] || CHAPTERS[0];
+
+  const goToChapter = (id: string) => {
+    setActiveChapterId(id);
+    setMobileNavOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Memoized Simulators & Search Filters
+  const phase1Budget = useMemo(() => calculatePhase1Budget(includeFix27), [includeFix27]);
+  const balanceModel = useMemo(() => calculateBalanceModel(exportHoursShare), [exportHoursShare]);
+  const taxSim = useMemo(
+    () => calculateTaxSim(selectedJurisdiction, mentorCompUsd),
+    [selectedJurisdiction, mentorCompUsd]
+  );
+  const econSim = useMemo(
+    () => calculateEconSim(activeExportPods, podUtilization, localRetainerCount),
+    [activeExportPods, podUtilization, localRetainerCount]
+  );
+
+  const filteredGlossary = useMemo(() => {
+    const q = glossaryQuery.trim().toLowerCase();
+    return GLOSSARY_ITEMS.filter((g) => {
+      const catMatch = glossaryCategory === 'ALL' || g.category === glossaryCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+      return (
+        g.term.toLowerCase().includes(q) ||
+        g.def.toLowerCase().includes(q) ||
+        g.category.toLowerCase().includes(q)
+      );
+    });
+  }, [glossaryQuery, glossaryCategory]);
+
+  const filteredOrgs = useMemo(() => {
+    const q = orgSearchQuery.trim().toLowerCase();
+    return MASTER_ORG_DIRECTORY.filter((org) => {
+      const catMatch = orgCategoryFilter === 'ALL' || org.category === orgCategoryFilter;
+      if (!catMatch) return false;
+      if (!q) return true;
+      return (
+        org.name.toLowerCase().includes(q) ||
+        org.summary.toLowerCase().includes(q) ||
+        org.dealRole.toLowerCase().includes(q) ||
+        org.status.toLowerCase().includes(q)
+      );
+    });
+  }, [orgCategoryFilter, orgSearchQuery]);
+
+  // Surface styling variables
+  const { bgMain, cardSurface, elevatedSurface, textSecondary, textMuted } =
+    getSurfaceTheme(isDark);
+
+  return (
+    <div
+      className={`min-h-screen relative overflow-x-hidden transition-colors duration-300 ${bgMain}`}
+      style={{ fontFamily: "'Inter', system-ui, -apple-system, sans-serif" }}
+    >
+      <AmbientBackdrop isDark={isDark} />
+
+      <TopExecutiveBar
+        isDark={isDark}
+        setIsDark={setIsDark}
+        currencyMode={currencyMode}
+        setCurrencyMode={setCurrencyMode}
+        mobileNavOpen={mobileNavOpen}
+        setMobileNavOpen={setMobileNavOpen}
+        setGlossaryOpen={setGlossaryOpen}
+        goToChapter={goToChapter}
+      />
+
+      {/* Main Layout: Left Chapter Sidebar + Right Interactive Stage */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:py-8 flex flex-col lg:flex-row gap-6 lg:gap-8">
+        <ChapterSidebar
+          isDark={isDark}
+          cardSurface={cardSurface}
+          textMuted={textMuted}
+          mobileNavOpen={mobileNavOpen}
+          activeIndex={activeIndex}
+          activeChapterId={activeChapterId}
+          goToChapter={goToChapter}
+          currencyMode={currencyMode}
+          includeFix27={includeFix27}
+          setIncludeFix27={setIncludeFix27}
+          phase1Budget={phase1Budget}
+        />
+
+        <main className="flex-1 min-w-0 space-y-6">
+          <ChapterHeroHeader
+            currentChapter={currentChapter}
+            cardSurface={cardSurface}
+            textSecondary={textSecondary}
+            textMuted={textMuted}
+          />
+
+          {activeChapterId === 'exec-summary' && (
+            <Chapter00ExecSummary
+              isDark={isDark}
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              currencyMode={currencyMode}
+              goToChapter={goToChapter}
+            />
+          )}
+
+          {activeChapterId === 'msme-remote-balance' && (
+            <Chapter01MsmeRemoteBalance
+              isDark={isDark}
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              currencyMode={currencyMode}
+              exportHoursShare={exportHoursShare}
+              setExportHoursShare={setExportHoursShare}
+              balanceModel={balanceModel}
+            />
+          )}
+
+          {activeChapterId === 'coalition-eso-deals' && (
+            <Chapter02CoalitionEsoDeals
+              isDark={isDark}
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              selectedCircleIdx={selectedCircleIdx}
+              setSelectedCircleIdx={setSelectedCircleIdx}
+              orgCategoryFilter={orgCategoryFilter}
+              setOrgCategoryFilter={setOrgCategoryFilter}
+              orgSearchQuery={orgSearchQuery}
+              setOrgSearchQuery={setOrgSearchQuery}
+              filteredOrgs={filteredOrgs}
+            />
+          )}
+
+          {activeChapterId === 'dual-curriculum' && (
+            <Chapter03DualCurriculum
+              isDark={isDark}
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              curriculumView={curriculumView}
+              setCurriculumView={setCurriculumView}
+            />
+          )}
+
+          {activeChapterId === 'phases-dates-budget' && (
+            <Chapter04PhasesDatesBudget
+              isDark={isDark}
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              currencyMode={currencyMode}
+              includeFix27={includeFix27}
+              setIncludeFix27={setIncludeFix27}
+              phase1Budget={phase1Budget}
+            />
+          )}
+
+          {activeChapterId === 'fintech-tax-mentors' && (
+            <Chapter05FintechTaxMentors
+              isDark={isDark}
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              currencyMode={currencyMode}
+              visaMode={visaMode}
+              setVisaMode={setVisaMode}
+              selectedJurisdiction={selectedJurisdiction}
+              setSelectedJurisdiction={setSelectedJurisdiction}
+              mentorCompUsd={mentorCompUsd}
+              setMentorCompUsd={setMentorCompUsd}
+              taxSim={taxSim}
+            />
+          )}
+
+          {activeChapterId === 'unit-economics' && (
+            <Chapter06UnitEconomics
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              currencyMode={currencyMode}
+              activeExportPods={activeExportPods}
+              setActiveExportPods={setActiveExportPods}
+              podUtilization={podUtilization}
+              setPodUtilization={setPodUtilization}
+              localRetainerCount={localRetainerCount}
+              setLocalRetainerCount={setLocalRetainerCount}
+              econSim={econSim}
+            />
+          )}
+
+          {activeChapterId === 'team-governance' && (
+            <Chapter07TeamGovernance
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+            />
+          )}
+
+          {activeChapterId === 'executive-glossary' && (
+            <Chapter08ExecutiveGlossary
+              isDark={isDark}
+              cardSurface={cardSurface}
+              elevatedSurface={elevatedSurface}
+              textSecondary={textSecondary}
+              textMuted={textMuted}
+              glossaryQuery={glossaryQuery}
+              setGlossaryQuery={setGlossaryQuery}
+              glossaryCategory={glossaryCategory}
+              setGlossaryCategory={setGlossaryCategory}
+              filteredGlossary={filteredGlossary}
+            />
+          )}
+
+          <ChapterStepper
+            isDark={isDark}
+            cardSurface={cardSurface}
+            activeIndex={activeIndex}
+            goToChapter={goToChapter}
+          />
+        </main>
+      </div>
+
+      <GlossaryDrawer
+        glossaryOpen={glossaryOpen}
+        setGlossaryOpen={setGlossaryOpen}
+        isDark={isDark}
+        elevatedSurface={elevatedSurface}
+        textSecondary={textSecondary}
+        textMuted={textMuted}
+        glossaryQuery={glossaryQuery}
+        setGlossaryQuery={setGlossaryQuery}
+        glossaryCategory={glossaryCategory}
+        setGlossaryCategory={setGlossaryCategory}
+        filteredGlossary={filteredGlossary}
+      />
+    </div>
+  );
+}
