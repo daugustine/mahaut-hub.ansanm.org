@@ -33,6 +33,24 @@ Visiting the site opens an Ansanm-branded **Modal Login Page** (no browser Basic
 - **Local Development & Preview (`npm run dev` / `npm run preview`):** Edit `website/users.json` directly—changes take effect immediately on the next login without restarting Vite. An empty, missing, or invalid credentials configuration keeps the site locked (`503`).
 - **Vercel / Cloud Deployment:** Either include `users.json` in your deployment bundle or set `SITE_USERS_JSON` (a JSON string matching `users.example.json`) as a sensitive environment variable for **Production and Preview** (`SITE_PASSWORD` is also supported as a single-account `viewer` fallback). Authenticated sessions use a signed `HttpOnly` cookie, and the routing middleware protects both HTML routes and direct links to compiled JavaScript and dossier assets.
 
+### Uploading the Master White Paper PDF to Vercel Blob Storage
+
+Persistent **Download PDF** buttons in the sticky top bar and left chapter sidebar stream the PDF from `/api/dossier-pdf` (gated behind partner modal login). Once a Vercel Blob store is connected to your remote Vercel project (`BLOB_READ_WRITE_TOKEN` is injected automatically on Vercel), upload `docs/From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf` using **either** method:
+
+1. **Method 1 — Upload in Browser via Vercel Dashboard (No CLI Needed):**
+   - Open your project in the [Vercel Dashboard](https://vercel.com/dashboard) → **Storage** → click your connected **Blob** store.
+   - Click **Upload** (top-right) and select `docs/From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf`.
+   - Done! `/api/dossier-pdf` automatically discovers the PDF in your Blob store (whether your store was created as **Private** or **Public**) and streams it to signed-in partners.
+
+2. **Method 2 — Upload from Terminal (`npm run upload:pdf`):**
+   - Copy `BLOB_READ_WRITE_TOKEN=...` from **Vercel Dashboard → Storage → your Blob store → `.env.local` snippet** into `website/.env.local` *(or run `npx vercel login`, `npx vercel link`, and `npx vercel env pull .env.local` inside `website/`)*.
+   - Run:
+     ```sh
+     cd website
+     npm run upload:pdf
+     ```
+   - Locally (`npm run dev` / `npm run preview`), if `BLOB_READ_WRITE_TOKEN` is not set yet, `/api/dossier-pdf` automatically serves `../docs/From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf` from disk.
+
 ---
 
 ## Folder Map

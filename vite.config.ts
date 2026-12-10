@@ -47,6 +47,8 @@ export default defineConfig(({ mode }) => {
         siteUsersJson: env.SITE_USERS_JSON,
         sitePassword: env.SITE_PASSWORD,
         sessionSecret: env.SESSION_SECRET,
+        blobToken: env.BLOB_READ_WRITE_TOKEN,
+        dossierBlobUrl: env.DOSSIER_PDF_BLOB_URL,
       });
 
       if (!response) {

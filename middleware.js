@@ -1,12 +1,25 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
+import { Readable } from 'node:stream';
+import { get as getBlob, list as listBlobs } from '@vercel/blob';
 import { next } from '@vercel/functions';
 
 export const config = { runtime: 'nodejs' };
 
 export const SESSION_COOKIE_NAME = 'mahaut_dossier_session';
+export const DOSSIER_PDF_FILENAME =
+  'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf';
+export const DOSSIER_PDF_ASCII_FILENAME =
+  'From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf';
+export const DOSSIER_PDF_BLOB_PATHNAME =
+  'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf';
+
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 const DEFAULT_USERS_FILE = new URL('./users.json', import.meta.url);
+const DEFAULT_LOCAL_PDF_FILE = new URL(
+  `../docs/${encodeURIComponent(DOSSIER_PDF_FILENAME)}`,
+  import.meta.url
+);
 const PUBLIC_LOGIN_BRAND_PATHS = new Set([
   '/images/ansanm-logo-full.svg',
   '/images/ansanm-logo-full-white-text.svg',
@@ -831,6 +844,7 @@ export function renderLoginModalPage(errorMessage = '', prefillUsername = '') {
 function isHtmlDocumentRequest(pathname, acceptHeader) {
   if (pathname === '/' || pathname === '/index.html') return true;
   if (
+    pathname.startsWith('/api/') ||
     pathname.startsWith('/assets/') ||
     pathname.startsWith('/images/') ||
     pathname.startsWith('/src/') ||
@@ -842,6 +856,135 @@ function isHtmlDocumentRequest(pathname, acceptHeader) {
   const lastSegment = pathname.split('/').pop() ?? '';
   if (lastSegment.includes('.')) return false;
   return !acceptHeader || acceptHeader.includes('text/html') || acceptHeader.includes('*/*');
+}
+
+/**
+ * @param {number | null | undefined} [size]
+ */
+function buildPdfDownloadHeaders(size) {
+  /** @type {Record<string, string>} */
+  const headers = {
+    ...privateHeaders,
+    'Content-Type': 'application/pdf',
+    'Content-Disposition': `attachment; filename="${DOSSIER_PDF_ASCII_FILENAME}"; filename*=UTF-8''${encodeURIComponent(DOSSIER_PDF_FILENAME)}`,
+  };
+  if (typeof size === 'number' && size > 0) {
+    headers['Content-Length'] = String(size);
+  }
+  return headers;
+}
+
+/**
+ * Selects the canonical or best matching PDF blob from `list()` results.
+ * @param {Array<{ url: string; pathname: string; uploadedAt?: Date | string }>} blobs
+ */
+export function pickBestPdfBlob(blobs) {
+  if (!Array.isArray(blobs) || blobs.length === 0) return null;
+  const pdfs = blobs.filter(
+    (b) => b && typeof b.pathname === 'string' && b.pathname.toLowerCase().endsWith('.pdf')
+  );
+  if (pdfs.length === 0) return null;
+
+  const exact = pdfs.find((b) => b.pathname === DOSSIER_PDF_BLOB_PATHNAME);
+  if (exact) return exact;
+
+  const byNewest = [...pdfs].sort((a, b) => {
+    const tA = a.uploadedAt ? new Date(a.uploadedAt).getTime() : 0;
+    const tB = b.uploadedAt ? new Date(b.uploadedAt).getTime() : 0;
+    return tB - tA;
+  });
+
+  const named = byNewest.find((b) =>
+    /mahaut|white[\s_-]*paper|dossier/i.test(b.pathname)
+  );
+  return named || byNewest[0];
+}
+
+/**
+ * Streams the Master White Paper PDF from Vercel Blob Storage (supporting both
+ * private and public Blob stores), with local `../docs/*.pdf` fallback in dev.
+ * @param {Request} request
+ * @param {{
+ *   blobToken?: string;
+ *   dossierBlobUrl?: string;
+ *   localPdfPath?: string | URL | null;
+ *   blobClient?: {
+ *     list: typeof listBlobs;
+ *     get: typeof getBlob;
+ *   };
+ * }} [options]
+ */
+export async function serveDossierPdf(request, options = {}) {
+  const blobToken = (options.blobToken ?? process.env.BLOB_READ_WRITE_TOKEN ?? '').trim();
+  const explicitBlobUrl = (options.dossierBlobUrl ?? process.env.DOSSIER_PDF_BLOB_URL ?? '').trim();
+  const hasVercelOidcStore = Boolean(
+    process.env.VERCEL_OIDC_TOKEN && process.env.BLOB_STORE_ID
+  );
+  const client = options.blobClient ?? { list: listBlobs, get: getBlob };
+
+  if (explicitBlobUrl || blobToken || hasVercelOidcStore || options.blobClient) {
+    try {
+      let targetUrl = explicitBlobUrl;
+      if (!targetUrl) {
+        const listed = await client.list(blobToken ? { token: blobToken } : undefined);
+        const best = pickBestPdfBlob(listed?.blobs ?? []);
+        if (best?.url) targetUrl = best.url;
+      }
+
+      if (targetUrl) {
+        /** @type {Array<'private' | 'public'>} */
+        const accessOrder = targetUrl.includes('.public.blob.vercel-storage.com')
+          ? ['public', 'private']
+          : ['private', 'public'];
+
+        for (const access of accessOrder) {
+          try {
+            const blobRes = await client.get(targetUrl, {
+              access,
+              ...(blobToken ? { token: blobToken } : {}),
+            });
+            if (blobRes && blobRes.statusCode === 200 && blobRes.stream) {
+              return new Response(request.method === 'HEAD' ? null : blobRes.stream, {
+                status: 200,
+                headers: buildPdfDownloadHeaders(blobRes.blob?.size),
+              });
+            }
+          } catch {
+            // Try fallback access mode if store access differs
+          }
+        }
+      }
+    } catch {
+      // Fall through to local file fallback (dev) or 404 message
+    }
+  }
+
+  const localPdfPath =
+    options.localPdfPath === undefined ? DEFAULT_LOCAL_PDF_FILE : options.localPdfPath;
+  if (localPdfPath && fs.existsSync(localPdfPath)) {
+    const stat = fs.statSync(localPdfPath);
+    if (request.method === 'HEAD') {
+      return new Response(null, {
+        status: 200,
+        headers: buildPdfDownloadHeaders(stat.size),
+      });
+    }
+    const webStream = /** @type {ReadableStream<Uint8Array>} */ (
+      Readable.toWeb(fs.createReadStream(localPdfPath))
+    );
+    return new Response(webStream, {
+      status: 200,
+      headers: buildPdfDownloadHeaders(stat.size),
+    });
+  }
+
+  return new Response(
+    'Dossier PDF has not been uploaded to Vercel Blob Storage yet. Upload it in Vercel Dashboard -> Storage -> Blob or run "npm run upload:pdf".',
+    {
+      status: 404,
+      headers: privateHeaders,
+    }
+  );
 }
 
 /**
@@ -1012,6 +1155,12 @@ export async function handleSiteRequest(request, options = {}) {
   }
 
   if (session) {
+    if (
+      pathname === '/api/dossier-pdf' &&
+      (request.method === 'GET' || request.method === 'HEAD')
+    ) {
+      return serveDossierPdf(request, options);
+    }
     return null;
   }
 

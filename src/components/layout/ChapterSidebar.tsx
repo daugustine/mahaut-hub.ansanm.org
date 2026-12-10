@@ -1,4 +1,5 @@
 import React from 'react';
+import { FileDown } from 'lucide-react';
 import { CHAPTERS } from '../../data/chapters';
 import { formatMoney } from '../../utils/currency';
 
@@ -112,6 +113,26 @@ export function ChapterSidebar({
               {formatMoney(phase1Budget.totalNet, currencyMode)}
             </div>
           </div>
+
+          <a
+            href="/api/dossier-pdf"
+            download="From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf"
+            className={`mt-3 w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl border text-left transition-all ${
+              isDark
+                ? 'bg-[#5B4BCC]/20 border-[#8B7FFF]/50 text-white hover:bg-[#5B4BCC]/30'
+                : 'bg-[#EEF2FF] border-[#5B4BCC]/40 text-[#0F172A] hover:border-[#5B4BCC]'
+            }`}
+          >
+            <div className="min-w-0">
+              <div className="text-xs font-extrabold">Download PDF Dossier</div>
+              <div className={`text-[10px] truncate ${textMuted}`}>
+                Master White Paper (2027–2028)
+              </div>
+            </div>
+            <span className="w-7 h-7 rounded-xl bg-[#5B4BCC] text-white flex items-center justify-center shrink-0">
+              <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+          </a>
         </div>
       </div>
     </aside>

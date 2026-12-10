@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, LogOut, Menu, Moon, Sun, UserCheck } from 'lucide-react';
+import { BookOpen, FileDown, LogOut, Menu, Moon, Sun, UserCheck } from 'lucide-react';
 import { AnsanmLogo } from '../logos/AnsanmLogo';
 import { GLOSSARY_ITEMS } from '../../data/glossary';
 import type { AuthSession } from './LoginModal';
@@ -68,8 +68,19 @@ export function TopExecutiveBar({
           </span>
         </div>
 
-        {/* Right Controls: Currency, Glossary, Light/Dark & Partner Session */}
+        {/* Right Controls: Persistent PDF Download, Currency, Glossary, Light/Dark & Partner Session */}
         <div className="flex items-center gap-2">
+          <a
+            href="/api/dossier-pdf"
+            download="From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf"
+            aria-label="Download Master White Paper PDF"
+            title="Download Master White Paper (PDF)"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all shrink-0"
+          >
+            <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Download PDF</span>
+          </a>
+
           <div
             role="group"
             aria-label="Currency display mode"

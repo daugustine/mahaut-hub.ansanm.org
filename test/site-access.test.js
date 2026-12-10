@@ -170,7 +170,7 @@ test('modal login gate reads users from JSON file, protects page and assets, and
 });
 
 test('default Vercel middleware entrypoint falls back to SITE_USERS_JSON and calls next() when authenticated', async () => {
-  const prevUsersJson = process.env.SITE_USERS_JSON;
+    const prevUsersJson = process.env.SITE_USERS_JSON;
   const tempPass = randomBytes(16).toString('base64url');
   process.env.SITE_USERS_JSON = JSON.stringify({
     users: [{ username: 'ci-viewer', password: tempPass, displayName: 'CI Partner' }],
@@ -186,6 +186,150 @@ test('default Vercel middleware entrypoint falls back to SITE_USERS_JSON and cal
   } finally {
     if (prevUsersJson === undefined) delete process.env.SITE_USERS_JSON;
     else process.env.SITE_USERS_JSON = prevUsersJson;
+  }
+});
+
+test('authenticated /api/dossier-pdf streams from Vercel Blob (private & public) or local fallback, while blocking unauthenticated requests', async () => {
+  const password = randomBytes(16).toString('base64url');
+  const users = [{ username: 'partner', password, displayName: 'Partner' }];
+
+  // 1. Unauthenticated request to /api/dossier-pdf is blocked (401)
+  const deniedPdf = await handleSiteRequest(new Request('https://example.test/api/dossier-pdf'), {
+    users,
+  });
+  assert.ok(deniedPdf);
+  assert.equal(deniedPdf.status, 401);
+  assert.match(deniedPdf.headers.get('cache-control') ?? '', /no-store/);
+
+  // Sign in to obtain valid session cookie
+  const loginRes = await handleSiteRequest(
+    new Request('https://example.test/api/auth/login', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ username: 'partner', password }),
+    }),
+    { users }
+  );
+  assert.ok(loginRes);
+  const cookiePair = extractCookiePair(loginRes.headers.get('set-cookie'));
+
+  // 2. Private Vercel Blob store discovery & streaming
+  const samplePdfBytes = Buffer.from('%PDF-1.7 mock mahaut white paper');
+  /** @type {string[]} */
+  const observedAccessCalls = [];
+  const mockPrivateBlobClient = {
+    async list() {
+      return {
+        blobs: [
+          {
+            url: 'https://store123.private.blob.vercel-storage.com/From%20Mahaut%20White%20Paper.pdf',
+            downloadUrl: 'https://store123.private.blob.vercel-storage.com/From%20Mahaut%20White%20Paper.pdf?download=1',
+            pathname: 'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf',
+            size: samplePdfBytes.byteLength,
+            uploadedAt: new Date('2026-12-10T17:30:00Z'),
+            etag: 'etag-1',
+          },
+        ],
+        hasMore: false,
+      };
+    },
+    async get(_url, opts) {
+      observedAccessCalls.push(opts.access);
+      return {
+        statusCode: 200,
+        stream: new Response(samplePdfBytes).body,
+        headers: new Headers(),
+        blob: {
+          url: _url,
+          downloadUrl: _url,
+          pathname: 'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf',
+          contentType: 'application/pdf',
+          contentDisposition: 'attachment',
+          cacheControl: 'private',
+          uploadedAt: new Date(),
+          etag: 'etag-1',
+          size: samplePdfBytes.byteLength,
+        },
+      };
+    },
+  };
+
+  const blobPdfRes = await handleSiteRequest(
+    new Request('https://example.test/api/dossier-pdf', { headers: { cookie: cookiePair } }),
+    { users, blobToken: 'vercel_blob_rw_mock', blobClient: mockPrivateBlobClient, localPdfPath: null }
+  );
+  assert.ok(blobPdfRes);
+  assert.equal(blobPdfRes.status, 200);
+  assert.deepEqual(observedAccessCalls, ['private']);
+  assert.equal(blobPdfRes.headers.get('content-type'), 'application/pdf');
+  assert.match(blobPdfRes.headers.get('content-disposition') ?? '', /^attachment;/);
+  assert.match(blobPdfRes.headers.get('cache-control') ?? '', /no-store/);
+  const downloadedBytes = Buffer.from(await blobPdfRes.arrayBuffer());
+  assert.deepEqual(downloadedBytes, samplePdfBytes);
+
+  // 3. Public Vercel Blob store discovery & streaming
+  /** @type {string[]} */
+  const publicAccessCalls = [];
+  const mockPublicBlobClient = {
+    async list() {
+      return {
+        blobs: [
+          {
+            url: 'https://store456.public.blob.vercel-storage.com/dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf',
+            downloadUrl: 'https://store456.public.blob.vercel-storage.com/dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf?download=1',
+            pathname: 'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf',
+            size: samplePdfBytes.byteLength,
+            uploadedAt: new Date('2026-12-10T17:35:00Z'),
+            etag: 'etag-2',
+          },
+        ],
+        hasMore: false,
+      };
+    },
+    async get(_url, opts) {
+      publicAccessCalls.push(opts.access);
+      return {
+        statusCode: 200,
+        stream: new Response(samplePdfBytes).body,
+        headers: new Headers(),
+        blob: {
+          url: _url,
+          downloadUrl: _url,
+          pathname: 'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf',
+          contentType: 'application/pdf',
+          contentDisposition: 'attachment',
+          cacheControl: 'public',
+          uploadedAt: new Date(),
+          etag: 'etag-2',
+          size: samplePdfBytes.byteLength,
+        },
+      };
+    },
+  };
+
+  const publicBlobRes = await handleSiteRequest(
+    new Request('https://example.test/api/dossier-pdf', { headers: { cookie: cookiePair } }),
+    { users, blobToken: 'vercel_blob_rw_mock', blobClient: mockPublicBlobClient, localPdfPath: null }
+  );
+  assert.ok(publicBlobRes);
+  assert.equal(publicBlobRes.status, 200);
+  assert.deepEqual(publicAccessCalls, ['public']);
+
+  // 4. Local docs/ PDF fallback when Blob is not configured locally
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mahaut-pdf-fallback-'));
+  const tempPdf = path.join(tempDir, 'local-dossier.pdf');
+  fs.writeFileSync(tempPdf, samplePdfBytes);
+  try {
+    const fallbackRes = await handleSiteRequest(
+      new Request('https://example.test/api/dossier-pdf', { headers: { cookie: cookiePair } }),
+      { users, blobToken: '', dossierBlobUrl: '', localPdfPath: tempPdf }
+    );
+    assert.ok(fallbackRes);
+    assert.equal(fallbackRes.status, 200);
+    assert.equal(fallbackRes.headers.get('content-type'), 'application/pdf');
+    assert.deepEqual(Buffer.from(await fallbackRes.arrayBuffer()), samplePdfBytes);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
   }
 });
 
