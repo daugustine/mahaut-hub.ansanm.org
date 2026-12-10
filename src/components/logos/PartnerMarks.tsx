@@ -110,8 +110,9 @@ const PARTNER_ASSETS: Record<string, PartnerAssetMeta> = {
     scale: 0.9,
   },
   CCAC: {
-    alt: 'CCAC',
-    surface: 'placeholder',
+    src: '/images/ccac-logo.svg',
+    alt: 'Council of Caribbean Associations – Canada (CCAC)',
+    surface: 'light',
   },
 };
 

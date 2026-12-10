@@ -332,7 +332,7 @@ export function Chapter02CoalitionEsoDeals({
             : [DEAL_CIRCLES[selectedCircleIdx]]
           ).map((activeCircle, cIdx) => (
             <div key={cIdx} className={`rounded-2xl p-5 sm:p-6 border ${elevatedSurface}`}>
-              <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 pb-4 border-b border-current/10">
+              <div className="space-y-4 pb-4 border-b border-current/10">
                 <div>
                   <div className={`text-xs font-bold uppercase ${accentCoral}`}>
                     {activeCircle.ring}
@@ -367,7 +367,7 @@ export function Chapter02CoalitionEsoDeals({
                     ))}
                   </div>
                 </div>
-                <div className="shrink-0 text-left md:text-right">
+                <div>
                   <span
                     className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
                       isDark

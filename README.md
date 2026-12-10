@@ -72,7 +72,7 @@ src/
 4. **Ambient Motion, Accessibility & Official Logo Hygiene**
    - Two fixed blurred `55vw` radial orbs (`.blob-a`, `.blob-b`) + a subtle `8s` pulsing dot-grid (`.ansanm-dot-grid`) sit behind the frosted cards, automatically pausing under `@media (prefers-reduced-motion: reduce)`.
    - Includes a `.skip-link` (`Skip to main content`), `aria-current="page"`, `aria-pressed`, keyboard `Escape` + backdrop-click modal dismissal, and visible `:focus-visible` outlines.
-   - Uses all 23 official assets in `public/images/` (20 verified brand/partner logos on light or dark high-contrast pills + 3 real portraits for Ross Cadastre, Niel Harper & John West), plus a clean WCAG AA `[LOGO PLACEHOLDER: CCAC]` badge with zero synthetic `<svg>` approximations.
+   - Partner logos use high-contrast pills. The CCAC wordmark is black sans-serif text on white in both themes.
 
 ## Interactive Mechanics
 
