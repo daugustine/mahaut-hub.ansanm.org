@@ -66,20 +66,22 @@ src/
 2. **Typography Pairing**
    - **Headings (`.ansanm-heading`):** `Nunito` (`font-bold` / `font-extrabold`, tight tracking) for warmth and executive clarity.
    - **Body & Controls:** `Inter` for dense tables, financial KPIs, and filter controls.
-3. **"Functional Sunset" Brand Gradients & Semantic Accents**
-   - Primary active states, CTAs, and the closing Covenant banner use `.ansanm-grad-bg` (`135deg`: `#FF8E72` Sunset Coral → `#C955A5` Bougainvillea Magenta → `#5B4BCC` Deep Twilight Purple).
-   - Semantic highlights: `#FF8E72` (coral callouts/sliders), `#10B981` (emerald verified gates/savings/positive margin), `#8B7FFF` (soft indigo tags/export metrics), `#C955A5` (magenta comparison accents), `#EF4444` / `#F59E0B` (risk/trap callouts).
-4. **Ambient Motion & Logo Contrast Hygiene**
-   - Two fixed blurred `55vw` radial orbs (`.blob-a`, `.blob-b`) float slowly (`20s`/`25s`) behind the glass cards.
-   - Instead of external raster images (which cannot be bundled inside a single-file Gemini Canvas `.tsx` artifact), all 15 brand and partner marks (`Ansanm`, `CDFA`, `CEDA`, `IDB`, `CTU`, `Cloud Carib`, `DX Alliance`, `FiX27`, `BCCI`, `DAIC`, `DSC`, `CARICOM`, `Orbtronics`, `UWI`, `CCAC`) were hand-authored as inline `<svg>` components wrapped in solid white WCAG AA `PartnerPill` containers (`bg-white border-[#E2E8F0] rounded-xl`).
+3. **"Functional Sunset" Brand Gradients & WCAG 2.1 AA Semantic Accents**
+   - Primary navigation, primary conversion CTAs, and the closing Covenant banner use `.ansanm-grad-bg` (`135deg`: `#FF8E72` → `#C955A5` → `#5B4BCC`), while secondary filter/tab pills use crisp Deep Twilight Purple (`#5B4BCC`) for strict gradient restraint.
+   - Theme-aware semantic tokens in `surfaceTokens.ts` guarantee WCAG 2.1 AA (`>= 4.8:1`) contrast across both Dark Mode (`#FF8E72`, `#34D399`, `#A59BFF`) and Light Mode (`#B43B1B`, `#047857`, `#4338CA`).
+4. **Ambient Motion, Accessibility & Official Logo Hygiene**
+   - Two fixed blurred `55vw` radial orbs (`.blob-a`, `.blob-b`) + a subtle `8s` pulsing dot-grid (`.ansanm-dot-grid`) sit behind the frosted cards, automatically pausing under `@media (prefers-reduced-motion: reduce)`.
+   - Includes a `.skip-link` (`Skip to main content`), `aria-current="page"`, `aria-pressed`, keyboard `Escape` + backdrop-click modal dismissal, and visible `:focus-visible` outlines.
+   - Uses all 23 official assets in `public/images/` (20 verified brand/partner logos on light or dark high-contrast pills + 3 real portraits for Ross Cadastre, Niel Harper & John West), plus a clean WCAG AA `[LOGO PLACEHOLDER: CCAC]` badge with zero synthetic `<svg>` approximations.
 
-## How It Worked (Interactive Mechanics)
+## Interactive Mechanics
 
 - **Global Tri-Mode Currency (`DUAL` | `USD` | `XCD`):** Controlled from the sticky top bar; `formatMoney()` converts every budget figure, simulator output, and tooltip at the fixed `XCD 2.70 = USD 1.00` peg.
-- **Synchronized FiX27 Budget Toggle:** Toggling the optional `+USD 5,000` FiX27 venue module in either the left sidebar snapshot or Chapter 04 updates both the sidebar summary and the full reconciled budget table (`USD 20,000` vs. `USD 25,000` net ask).
-- **4 Live Interactive Simulators:**
+- **Hard-Capped On-Island Phase 1 Budget:** Fixed `USD 28,000` gross minus `USD 8,000` pre-committed client contracts = `USD 20,000 (XCD 54,000)` net ask (`USD 0` founder draw, `USD 0` off-island conference hotel grant cost).
+- **Interactive Simulators & Controls:**
   - *Chapter 01 Cross-Subsidy Slider:* Allocates 333 monthly Squad hours (~1,000 builder hours across 3 pods; `30%–85%` export at `USD 75/hr` Squad rate vs. local Dominican SMEs) and computes quarterly local MSME upgrades (`~8–10/qtr` at `65%–70%` export) and gross margin against `USD 11,300/mo` lean fixed hub overhead.
-  - *Chapter 04 Phase 1 Budget Toggle:* Reconciles gross outlay minus `USD 8,000` pre-committed client contracts.
-  - *Chapter 05 2027 10% Flat-Tax & Relocation Simulator:* Compares Specialist Work Permit (`~USD 295/yr`) vs. WIN 18-month visa and charts onshore tax vs. Dominica's Jan 1, 2027 `10%` flat PIT (+ U.S. `$137,300` FEIE cap) across 5 origins (`Canada`, `UK`, `EU`, `US`, `Local Dominican`).
+  - *Chapter 02 Concentric Deal Filter & Collapsible 34-Org Appendix:* Filters across 5 Deal Circles and expands/searches all 34 ecosystem entities on demand.
+  - *Chapter 03 Dual Curriculum Switcher:* Toggles Side-by-Side, Builders Only, or MSME Clients Only tracks.
+  - *Chapter 05 2027 10% Flat-Tax & 1:3 Understudy Simulator:* Compares Specialist Work Permit (`~USD 295/yr`, paired with a mandatory `1:3` Dominican Youth Understudy Plan) vs. WIN 18-month visa across 5 origins (`Canada`, `UK`, `EU`, `US`, `Local Dominican`).
   - *Chapter 06 Unit Economics Stress-Tester:* Varies export pod count (`1–6`, `160` Squad-hrs/mo each at `USD 75/hr`), utilization (`45%–85%`), and local SME retainers (`3–30`) plus `~8` local SME sprints/quarter against `USD 11,300/mo` lean fixed hub overhead—hitting the Master Dossier's exact `~USD 21,940/mo (XCD 59,238/mo)` break-even at `2` export pods, `68%` utilization, and `10` local SLAs.
 - **Two-Way Glossary Access:** Accessible both as Chapter 08 and from anywhere via the top-bar slide-over `GlossaryDrawer` (`57` terms across 5 categories, synced verbatim with the Master Dossier).

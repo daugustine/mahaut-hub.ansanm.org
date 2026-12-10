@@ -105,8 +105,8 @@ export function Chapter02CoalitionEsoDeals({
         {/* Local Academic & Regional Free-Movement Enablers */}
         <div className={`mt-4 rounded-2xl p-4 border flex flex-col md:flex-row md:items-center justify-between gap-4 ${elevatedSurface}`}>
           <div className="space-y-1 max-w-2xl">
-            <span className="text-[11px] font-bold uppercase text-[#10B981]">
-              Zero Local Duplication & Friction-Free Regional Mobility
+            <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
+              Zero Local Duplication &amp; Friction-Free Regional Mobility
             </span>
             <p className={`text-xs leading-relaxed ${textSecondary}`}>
               <strong>Dominica State College (DSC)</strong> graduates feed directly into the
@@ -126,11 +126,11 @@ export function Chapter02CoalitionEsoDeals({
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#10B981]">
-              Zero Administrative Overhead • IDB Lab & EU Global Gateway CARIBEquity
+            <span className={`text-[11px] font-bold uppercase ${accentEmerald}`}>
+              Zero Administrative Overhead • IDB Lab &amp; EU Global Gateway CARIBEquity
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
-              How Orbtronics’ Three ESO Tracks Empower Both Mahaut Builders & MSME Clients
+              How Orbtronics’ Three ESO Tracks Empower Both Mahaut Builders &amp; MSME Clients
             </h3>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -152,11 +152,11 @@ export function Chapter02CoalitionEsoDeals({
               className={`rounded-2xl p-5 border flex flex-col justify-between ${elevatedSurface}`}
             >
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#5B4BCC]/20 text-[#8B7FFF]">
+                <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#5B4BCC]/15 ${accentIndigo}`}>
                   {t.stage}
                 </span>
                 <h4 className="ansanm-heading text-lg font-extrabold mt-2">{t.name}</h4>
-                <div className="text-[11px] font-medium text-[#FF8E72] mt-0.5">
+                <div className={`text-[11px] font-medium mt-0.5 ${accentCoral}`}>
                   {t.duration}
                 </div>
                 <p className={`text-xs mt-2.5 leading-relaxed ${textMuted}`}>
@@ -165,7 +165,7 @@ export function Chapter02CoalitionEsoDeals({
 
                 <div className="mt-4 space-y-2.5 pt-3 border-t border-current/10">
                   <div>
-                    <span className="text-[11px] font-bold text-[#10B981] block">
+                    <span className={`text-[11px] font-bold block ${accentEmerald}`}>
                       For Mahaut Youth Builders:
                     </span>
                     <p className={`text-xs leading-relaxed ${textSecondary}`}>
@@ -173,8 +173,8 @@ export function Chapter02CoalitionEsoDeals({
                     </p>
                   </div>
                   <div>
-                    <span className="text-[11px] font-bold text-[#FF8E72] block">
-                      For Dominican & Diaspora Clients:
+                    <span className={`text-[11px] font-bold block ${accentCoral}`}>
+                      For Dominican &amp; Diaspora Clients:
                     </span>
                     <p className={`text-xs leading-relaxed ${textSecondary}`}>
                       {t.forClients}
@@ -192,8 +192,8 @@ export function Chapter02CoalitionEsoDeals({
       <div className={`rounded-3xl border p-6 ${cardSurface}`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
           <div>
-            <span className="text-[11px] font-bold uppercase text-[#FF8E72]">
-              Demand-Side Deal Engine • Starting Hyper-Local & Expanding Outward
+            <span className={`text-[11px] font-bold uppercase ${accentCoral}`}>
+              Demand-Side Deal Engine • Starting Hyper-Local &amp; Expanding Outward
             </span>
             <h3 className="ansanm-heading text-xl font-extrabold mt-0.5">
               Five Concentric Circles of Deal Flow (Mahaut &rarr; DAIC &rarr; CCAC &rarr; BCCI &amp; CDFA/FiX27 &rarr; NA/EU)
@@ -206,19 +206,23 @@ export function Chapter02CoalitionEsoDeals({
               <strong>DRA</strong>, and outreach to the <strong>Dominica Chamber (DAIC)</strong>.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#10B981]/20 text-[#10B981] shrink-0 self-start">
+          <span
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 self-start ${
+              isDark ? 'bg-[#10B981]/20 text-[#34D399]' : 'bg-[#D1FAE5] text-[#047857]'
+            }`}
+          >
             <CheckCircle2 className="w-3.5 h-3.5" />5 Pre-Committed Clients Locked Pre-Day 1
           </span>
         </div>
 
         {/* Upfront Warm Demand-Side BSO & Diaspora Logo Strip (Always Visible!) */}
         <div className={`rounded-2xl p-4 border mb-5 ${elevatedSurface}`}>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#10B981] mb-3">
+          <div className={`text-[11px] font-bold uppercase tracking-wider mb-3 ${accentEmerald}`}>
             Active &amp; Approached Demand-Side Deal Channels Across All 5 Circles
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div className={`rounded-xl p-3 border ${isDark ? 'bg-[#1E1E36] border-[#373755]' : 'bg-white border-[#E2E8F0]'}`}>
-              <div className="text-[10px] font-bold uppercase text-[#FF8E72] mb-1.5">
+              <div className={`text-[10px] font-bold uppercase mb-1.5 ${accentCoral}`}>
                 Circle 1 • Hyper-Local
               </div>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
@@ -226,12 +230,12 @@ export function Chapter02CoalitionEsoDeals({
               </div>
               <div className="text-xs font-bold">Mahaut SMEs &amp; Shop DM Pay</div>
               <div className={`text-[11px] mt-0.5 ${textMuted}`}>
-                15 Mahaut communities, Canefield Park &amp; local tour/agro SMEs
+                2-Step XCD 2,700 Charter Co-Pays across 15 Mahaut communities
               </div>
             </div>
 
             <div className={`rounded-xl p-3 border ${isDark ? 'bg-[#1E1E36] border-[#373755]' : 'bg-white border-[#E2E8F0]'}`}>
-              <div className="text-[10px] font-bold uppercase text-[#FF8E72] mb-1.5">
+              <div className={`text-[10px] font-bold uppercase mb-1.5 ${accentCoral}`}>
                 Circle 2 • All-Dominica
               </div>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
@@ -239,12 +243,12 @@ export function Chapter02CoalitionEsoDeals({
               </div>
               <div className="text-xs font-bold">DAIC, GEMS &amp; Credit Unions</div>
               <div className={`text-[11px] mt-0.5 ${textMuted}`}>
-                Dominica Chamber, GEMS supply chain, Epic &amp; Jolly’s allies
+                Dominica Chamber, independent SMEs &amp; strict GEMS conflict firewall
               </div>
             </div>
 
             <div className={`rounded-xl p-3 border ${isDark ? 'bg-[#1E1E36] border-[#10B981]/50' : 'bg-white border-[#10B981]'}`}>
-              <div className="text-[10px] font-bold uppercase text-[#10B981] mb-1.5">
+              <div className={`text-[10px] font-bold uppercase mb-1.5 ${accentEmerald}`}>
                 Circle 3 • Diaspora (Warm)
               </div>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
@@ -257,30 +261,30 @@ export function Chapter02CoalitionEsoDeals({
             </div>
 
             <div className={`rounded-xl p-3 border ${isDark ? 'bg-[#1E1E36] border-[#10B981]/50' : 'bg-white border-[#10B981]'}`}>
-              <div className="text-[10px] font-bold uppercase text-[#10B981] mb-1.5">
+              <div className={`text-[10px] font-bold uppercase mb-1.5 ${accentEmerald}`}>
                 Circle 4 • Regional (Warm)
               </div>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
                 <PartnerPill partnerKey="BCCI" height={20} />
                 <PartnerPill partnerKey="FIX27" height={20} />
               </div>
-              <div className="text-xs font-bold">BCCI, CDFA, FiX27 &amp; CEDA</div>
+              <div className="text-xs font-bold">BCCI, CDFA, FiX27 &amp; OECS</div>
               <div className={`text-[11px] mt-0.5 ${textMuted}`}>
-                BCCI ready to engage + FiX27 Lounge, BRIDGE grants &amp; CARDTP
+                BCCI ready to engage + self-funded FiX27 Lounge, BRIDGE &amp; CARDTP
               </div>
             </div>
 
             <div className={`rounded-xl p-3 border ${isDark ? 'bg-[#1E1E36] border-[#373755]' : 'bg-white border-[#E2E8F0]'}`}>
-              <div className="text-[10px] font-bold uppercase text-[#8B7FFF] mb-1.5">
+              <div className={`text-[10px] font-bold uppercase mb-1.5 ${accentIndigo}`}>
                 Circle 5 • NA &amp; EU Export
               </div>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
                 <PartnerPill partnerKey="DX_ALLIANCE" height={20} />
                 <PartnerPill partnerKey="CLOUD_CARIB" height={20} />
               </div>
-              <div className="text-xs font-bold">NA/EU BSOs &amp; MiCA Web3</div>
+              <div className="text-xs font-bold">NA/EU Payment-Ops &amp; RegTech</div>
               <div className={`text-[11px] mt-0.5 ${textMuted}`}>
-                Nearshore payment ops, EU MiCA VASPs &amp; global crypto exchanges
+                Nearshore payment ops, EU MiCA CASPs &amp; AI compliance buyers
               </div>
             </div>
           </div>
