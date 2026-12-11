@@ -2,7 +2,7 @@ import { Compass, Scale, Handshake, GraduationCap, Calendar, TrendingUp, ShieldC
 import { DOSSIER_TITLE, GLOSSARY_ITEMS, sections } from './dossier';
 
 const navigation = [
-  { id: 'exec-summary', shortTitle: 'Pitch & Executive Summary', icon: Compass, tool: 'Pilot at a glance' },
+  { id: 'exec-summary', shortTitle: 'Pitch & Executive Summary', icon: Compass, tool: 'Pilot at a Glance' },
   { id: 'msme-remote-balance', shortTitle: 'The Business Case', icon: Scale, tool: 'Explore the business model' },
   { id: 'coalition-eso-deals', shortTitle: 'Partners & Customers', icon: Handshake, tool: 'Explore the partner directory' },
   { id: 'dual-curriculum', shortTitle: 'Training Builders & Owners', icon: GraduationCap },

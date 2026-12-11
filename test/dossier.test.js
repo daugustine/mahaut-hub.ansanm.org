@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
-let server, glossary, chapters, article;
+let server, glossary, chapters, article, app, videoSection, deckSection;
 before(async () => {
   server = await createServer({
     configFile: false,
@@ -15,10 +15,13 @@ before(async () => {
   ({ CHAPTERS: chapters } = await server.ssrLoadModule('/src/data/chapters.ts'));
   glossary = await server.ssrLoadModule('/src/data/glossary.ts');
   ({ DossierArticle: article } = await server.ssrLoadModule('/src/components/DossierArticle.tsx'));
+  ({ OverviewVideoSection: videoSection } = await server.ssrLoadModule('/src/components/OverviewVideoSection.tsx'));
+  ({ PresentationDeckViewer: deckSection } = await server.ssrLoadModule('/src/components/PresentationDeckViewer.tsx'));
+  ({ default: app } = await server.ssrLoadModule('/src/App.tsx'));
 });
 after(() => server?.close());
 
-test('the reading view includes the new pitch, embedded video, presentation deck, and complete budget table with readable notation', () => {
+test('the reading view stays clean of embedded media while radio buttons switch between video, slide deck, dossier, and pilot at a glance', () => {
   const render = (id) => renderToStaticMarkup(createElement(article, {
     nodes: chapters.find((c) => c.id === id).nodes, surface: '',
   }));
@@ -26,17 +29,25 @@ test('the reading view includes the new pitch, embedded video, presentation deck
   assert.match(intro, /The 60-Second Business Pitch/);
   assert.match(intro, /54\.1%/);
   assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>CEDA<\/button>/);
+  assert.doesNotMatch(intro, /data-overview-video|data-presentation-deck|<video/);
 
-  const videoPos = intro.indexOf('https://go43vszkjaz3ltnz.public.blob.vercel-storage.com/Ansanm%20Mahaut%20-%20MVP%20-%20Video.mp4');
-  const elevatorHeadingPos = intro.indexOf('<h2>The Elevator Pitch</h2>');
-  const pitchPos = intro.indexOf('The 60-Second Business Pitch');
-  const execPos = intro.indexOf('0. Executive Summary:');
-  const guardrailsPos = intro.indexOf('Four Guardrails That Make This Safe');
-  const deckEmbedPos = intro.indexOf('data-presentation-deck="true"');
-  const deckDownloadPos = intro.indexOf('https://go43vszkjaz3ltnz.public.blob.vercel-storage.com/Ansanm%20Mahaut%20-%20MVP%20-%20Presentation.pdf?download=1');
+  const appHtml = renderToStaticMarkup(createElement(app));
+  assert.match(appHtml, /role="radiogroup"/);
+  const radioValues = [...appHtml.matchAll(/<input type="radio"[^>]*name="chapter-view-exec-summary"[^>]*value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(radioValues, ['video', 'deck', 'read', 'tool']);
+  const videoLabelPos = appHtml.indexOf('Overview Video');
+  const deckLabelPos = appHtml.indexOf('Slide Deck');
+  const readLabelPos = appHtml.indexOf('Read Dossier');
+  const toolLabelPos = appHtml.indexOf('Pilot at a Glance');
+  assert.ok(videoLabelPos > -1 && deckLabelPos > videoLabelPos && readLabelPos > deckLabelPos && toolLabelPos > readLabelPos);
+  assert.match(appHtml, /data-overview-video="true"/);
 
-  assert.ok(videoPos > -1 && elevatorHeadingPos > videoPos && pitchPos > elevatorHeadingPos && pitchPos < execPos, 'Video must appear right before The Elevator Pitch');
-  assert.ok(guardrailsPos > execPos && deckEmbedPos > guardrailsPos && deckDownloadPos > guardrailsPos, 'Presentation deck embed and download must appear after Executive Summary');
+  const videoMarkup = renderToStaticMarkup(createElement(videoSection));
+  assert.match(videoMarkup, /https:\/\/go43vszkjaz3ltnz\.public\.blob\.vercel-storage\.com\/Ansanm%20Mahaut%20-%20MVP%20-%20Video\.mp4/);
+
+  const deckMarkup = renderToStaticMarkup(createElement(deckSection));
+  assert.match(deckMarkup, /data-presentation-deck="true"/);
+  assert.match(deckMarkup, /https:\/\/go43vszkjaz3ltnz\.public\.blob\.vercel-storage\.com\/Ansanm%20Mahaut%20-%20MVP%20-%20Presentation\.pdf\?download=1/);
 
   const budget = render('phases-dates-budget');
   assert.equal((budget.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) ?? []).length, 9);

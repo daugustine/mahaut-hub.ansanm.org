@@ -15,7 +15,7 @@ import {
   PRESENTATION_PDF_URL,
 } from '../data/mediaAssets';
 
-export function PresentationDeckViewer() {
+export function PresentationDeckViewer({ surface = '' }: { surface?: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasWrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -155,14 +155,17 @@ export function PresentationDeckViewer() {
   }, []);
 
   return (
-    <div className="space-y-4" data-presentation-deck="true">
+    <section
+      className={`dossier-prose dossier-sheet space-y-5 ${surface}`}
+      data-presentation-deck="true"
+    >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-[#2A2E4D]">
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#5B4BCC] dark:text-[#A59BFF]">
             <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Executive Presentation Deck</span>
           </div>
-          <h3 className="mt-1">Partner Slide Deck — Flip Through Slides or Download</h3>
+          <h2 className="mt-1">Partner Slide Deck — Flip Through Slides or Download</h2>
           <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
             Interactive slide briefing companion to the Executive Summary ({PRESENTATION_PDF_FILENAME}).
           </p>
@@ -340,6 +343,6 @@ export function PresentationDeckViewer() {
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }

@@ -19,6 +19,8 @@ import { GlossaryDrawer } from './components/layout/GlossaryDrawer';
 import { LoginModal, type AuthSession } from './components/layout/LoginModal';
 
 import { DossierArticle } from './components/DossierArticle';
+import { OverviewVideoSection } from './components/OverviewVideoSection';
+import { PresentationDeckViewer } from './components/PresentationDeckViewer';
 import { Chapter00ExecSummary } from './chapters/Chapter00ExecSummary';
 import { Chapter01MsmeRemoteBalance } from './chapters/Chapter01MsmeRemoteBalance';
 import { Chapter02CoalitionEsoDeals } from './chapters/Chapter02CoalitionEsoDeals';
@@ -29,9 +31,11 @@ import { Chapter06UnitEconomics } from './chapters/Chapter06UnitEconomics';
 import { Chapter07TeamGovernance } from './chapters/Chapter07TeamGovernance';
 import { Chapter08ExecutiveGlossary } from './chapters/Chapter08ExecutiveGlossary';
 
+export type ChapterViewMode = 'video' | 'deck' | 'read' | 'tool' | 'economics';
+
 export default function App() {
   const [activeChapterId, setActiveChapterId] = useState('exec-summary');
-  const [chapterView, setChapterView] = useState<'read' | 'tool' | 'economics'>('read');
+  const [chapterView, setChapterView] = useState<ChapterViewMode>('video');
   const [isDark, setIsDark] = useState(() => {
     try {
       return localStorage.getItem('ansanm-theme') === 'dark';
@@ -131,7 +135,7 @@ export default function App() {
 
   const goToChapter = (id: string) => {
     setActiveChapterId(id);
-    setChapterView('read');
+    setChapterView(id === 'exec-summary' ? 'video' : 'read');
     setMobileNavOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -248,34 +252,70 @@ export default function App() {
 
               {currentChapter.tool && (
                 <div
-                  role="group"
+                  role="radiogroup"
                   aria-label="Chapter view"
-                  className={`inline-flex flex-wrap items-center gap-1.5 rounded-2xl border p-1.5 ${cardSurface}`}
+                  className={`inline-flex flex-wrap items-center gap-2 rounded-2xl border p-2 ${cardSurface}`}
                 >
-                  {([
-                    ['read', 'Read Dossier'],
-                    ['tool', currentChapter.tool],
-                    ...(activeChapterId === 'phases-dates-budget'
-                      ? [['economics', 'Unit Economics Lab'] as const]
-                      : []),
-                  ] as const).map(([view, label]) => (
-                    <button
-                      key={view}
-                      type="button"
-                      aria-pressed={chapterView === view}
-                      className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${
-                        chapterView === view
-                          ? 'bg-[#5B4BCC] text-white shadow-sm'
-                          : isDark
-                          ? 'text-[#CBD5E1] hover:bg-white/8 hover:text-white'
-                          : 'text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
-                      }`}
-                      onClick={() => setChapterView(view)}
-                    >
-                      {label}
-                    </button>
-                  ))}
+                  {(activeChapterId === 'exec-summary'
+                    ? ([
+                        ['video', 'Overview Video'],
+                        ['deck', 'Slide Deck'],
+                        ['read', 'Read Dossier'],
+                        ['tool', currentChapter.tool],
+                      ] as const)
+                    : ([
+                        ['read', 'Read Dossier'],
+                        ['tool', currentChapter.tool],
+                        ...(activeChapterId === 'phases-dates-budget'
+                          ? [['economics', 'Unit Economics Lab'] as const]
+                          : []),
+                      ] as const)
+                  ).map(([view, label]) => {
+                    const selected = chapterView === view;
+                    return (
+                      <label
+                        key={view}
+                        className={`inline-flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-bold cursor-pointer select-none border transition-all has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-[#FF8E72] has-[:focus-visible]:outline-offset-2 ${
+                          selected
+                            ? 'bg-[#5B4BCC] border-[#5B4BCC] text-white shadow-sm'
+                            : isDark
+                            ? 'bg-[#101324]/70 border-[#2A2E4D] text-[#CBD5E1] hover:border-[#8B7FFF] hover:text-white'
+                            : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#1E293B] hover:border-[#5B4BCC] hover:bg-white'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name={`chapter-view-${activeChapterId}`}
+                          value={view}
+                          checked={selected}
+                          onChange={() => setChapterView(view)}
+                          className="sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                            selected
+                              ? 'border-white'
+                              : isDark
+                              ? 'border-[#64748B]'
+                              : 'border-[#94A3B8]'
+                          }`}
+                        >
+                          {selected && <span className="w-2 h-2 rounded-full bg-white" />}
+                        </span>
+                        <span>{label}</span>
+                      </label>
+                    );
+                  })}
                 </div>
+              )}
+
+              {activeChapterId === 'exec-summary' && chapterView === 'video' && (
+                <OverviewVideoSection surface={cardSurface} />
+              )}
+
+              {activeChapterId === 'exec-summary' && chapterView === 'deck' && (
+                <PresentationDeckViewer surface={cardSurface} />
               )}
 
               {chapterView === 'read' && activeChapterId !== 'executive-glossary' && activeChapterId !== 'dual-curriculum' && (
