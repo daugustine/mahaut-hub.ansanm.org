@@ -286,6 +286,13 @@ function parseHeadingEyebrow(rawTitle: string): { eyebrow?: string; cleanTitle: 
       cleanTitle: subsectionMatch[2],
     };
   }
+  const appendixSubMatch = /^([A-Z]\.\d+)\s+(.+)$/.exec(rawTitle);
+  if (appendixSubMatch) {
+    return {
+      eyebrow: `Appendix ${appendixSubMatch[1]}`,
+      cleanTitle: appendixSubMatch[2],
+    };
+  }
   const appendixMatch = /^(Appendix\s+[A-Z]):\s+(.+)$/i.exec(rawTitle);
   if (appendixMatch) {
     return {
@@ -305,13 +312,13 @@ function parseHeadingEyebrow(rawTitle: string): { eyebrow?: string; cleanTitle: 
 const EXEC_KPI_HIGHLIGHTS = [
   {
     tone: 'coral',
-    value: 'USD 15,000',
-    label: 'Phase 0 Discovery Ceiling (USD 12k Fixed Fee + USD 3k Capped Expenses)',
+    value: 'USD 16,500',
+    label: 'Phase 0 Discovery Ceiling (USD 12k Fixed Fee + USD 4.5k Capped Expenses)',
   },
   {
     tone: 'indigo',
     value: '120 Days',
-    label: 'Launch Window: Concierge MVP, Dual Storytelling, ≥50 Operators & DXP v1',
+    label: 'Launch Window: 3-Audience Comms, Concierge MVP, ≥50 Operators & DXP v1',
   },
   {
     tone: 'emerald',
@@ -320,8 +327,8 @@ const EXEC_KPI_HIGHLIGHTS = [
   },
   {
     tone: 'magenta',
-    value: '53.3%',
-    label: 'Export Squad Gross Margin (@ USD 75/hr) + 3 Audited Day-120 Gates',
+    value: '53.3%–62.5%',
+    label: 'Export Squad Gross Margin (@ USD 75/hr; NEP Upside) + 3 Day-120 Gates',
   },
 ] as const;
 
@@ -337,7 +344,7 @@ function DxmArchitectureFlowCard() {
           Integrated Operating &amp; Product Architecture
         </span>
         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-slate-200 border border-white/15">
-          Visitors + Diaspora + 365-Day Local Residents
+          Visitors + Travel Trade + Diaspora + 365-Day Residents
         </span>
       </div>
 
@@ -346,23 +353,23 @@ function DxmArchitectureFlowCard() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl bg-[#0F1326]/90 border border-white/12 p-3.5">
               <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#FF8E72]">
-                Step 01
+                Step 01 • Force Four
               </div>
               <div className="ansanm-heading text-sm font-extrabold text-white mt-1 leading-snug">
-                Destination Strategy &amp; Consulting
+                Destination Strategy &amp; Capacity Building
               </div>
             </div>
             <div className="rounded-xl bg-[#0F1326]/90 border border-white/12 p-3.5">
               <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#E879C0]">
-                Step 02
+                Step 02 • Immedia PR + Ayo
               </div>
               <div className="ansanm-heading text-sm font-extrabold text-white mt-1 leading-snug">
-                Foreign &amp; Year-Round Local Storytelling
+                Travel-Trade &amp; Local Storytelling
               </div>
             </div>
             <div className="rounded-xl bg-[#0F1326]/90 border border-white/12 p-3.5">
               <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#34D399]">
-                Step 03
+                Step 03 • Mahaut Hub
               </div>
               <div className="ansanm-heading text-sm font-extrabold text-white mt-1 leading-snug">
                 Lean Concierge Operations
@@ -383,7 +390,8 @@ function DxmArchitectureFlowCard() {
               Progressive Proprietary DXP Platform
             </div>
             <p className="text-xs text-slate-200 mt-1.5 leading-relaxed">
-              First live iterations shipped by Day 120; full progressive automation in Phase 2.
+              First live iterations shipped by Day 120; full booking &amp; modification engine in
+              Phase 2.
             </p>
           </div>
           <div className="mt-3.5 pt-3 border-t border-white/15 text-xs font-extrabold tracking-wide text-[#A7F3D0]">
@@ -465,7 +473,10 @@ export const DossierArticle = memo(function DossierArticle({
     if (node.type === RuleType.heading) {
       const rawTitle = plainText(node.children).trim();
 
-      const isMajorBreak = node.level === 2 || /^\d+\.\d+\s/.test(rawTitle);
+      const isMajorBreak =
+        node.level === 2 ||
+        ((/^\d+\.\d+\s/.test(rawTitle) || /^[A-Z]\.\d+\s/.test(rawTitle)) &&
+          currentSheet.length > 1);
       if (isMajorBreak) {
         flushSheet();
       }

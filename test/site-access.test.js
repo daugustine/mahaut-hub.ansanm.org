@@ -328,6 +328,45 @@ test('authenticated /api/dossier-pdf streams from Vercel Blob (private & public)
     assert.equal(fallbackRes.status, 200);
     assert.equal(fallbackRes.headers.get('content-type'), 'application/pdf');
     assert.deepEqual(Buffer.from(await fallbackRes.arrayBuffer()), samplePdfBytes);
+
+    // 5. Protected /api/overview-video supports HTTP Range (206 Partial Content) & /api/presentation-pdf streams inline/download
+    const deniedVideo = await handleSiteRequest(
+      new Request('https://example.test/api/overview-video'),
+      { users }
+    );
+    assert.equal(deniedVideo?.status, 401);
+
+    const sampleVideoBytes = Buffer.from('0123456789ABCDEF-mock-mp4-stream');
+    const tempVideo = path.join(tempDir, 'Master.mp4');
+    fs.writeFileSync(tempVideo, sampleVideoBytes);
+
+    const rangeVideoRes = await handleSiteRequest(
+      new Request('https://example.test/api/overview-video', {
+        headers: { cookie: cookiePair, range: 'bytes=4-11' },
+      }),
+      { users, blobToken: '', overviewVideoBlobUrl: '', localVideoPath: tempVideo }
+    );
+    assert.ok(rangeVideoRes);
+    assert.equal(rangeVideoRes.status, 206);
+    assert.equal(rangeVideoRes.headers.get('content-type'), 'video/mp4');
+    assert.equal(
+      rangeVideoRes.headers.get('content-range'),
+      `bytes 4-11/${sampleVideoBytes.byteLength}`
+    );
+    assert.deepEqual(
+      Buffer.from(await rangeVideoRes.arrayBuffer()),
+      sampleVideoBytes.subarray(4, 12)
+    );
+
+    const deckInlineRes = await handleSiteRequest(
+      new Request('https://example.test/api/presentation-pdf', {
+        headers: { cookie: cookiePair },
+      }),
+      { users, blobToken: '', presentationBlobUrl: '', localPresentationPath: tempPdf }
+    );
+    assert.ok(deckInlineRes);
+    assert.equal(deckInlineRes.status, 200);
+    assert.match(deckInlineRes.headers.get('content-disposition') ?? '', /^inline;/);
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }

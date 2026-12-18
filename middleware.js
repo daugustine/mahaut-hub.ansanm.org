@@ -14,10 +14,24 @@ export const DOSSIER_PDF_ASCII_FILENAME =
 export const DOSSIER_PDF_BLOB_PATHNAME =
   'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf';
 
+export const OVERVIEW_VIDEO_FILENAME = 'Ansanm_DXM_Overview_Video.mp4';
+export const OVERVIEW_VIDEO_BLOB_PATHNAME = 'media/Ansanm_DXM_Overview_Video.mp4';
+
+export const PRESENTATION_PDF_FILENAME = 'Ansanm_DXM_Strategic_Roadmap.pdf';
+export const PRESENTATION_PDF_BLOB_PATHNAME = 'media/Ansanm_DXM_Strategic_Roadmap.pdf';
+
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 const DEFAULT_USERS_FILE = new URL('./users.json', import.meta.url);
 const DEFAULT_LOCAL_PDF_FILE = new URL(
   `../docs/${encodeURIComponent(DOSSIER_PDF_FILENAME)}`,
+  import.meta.url
+);
+const DEFAULT_LOCAL_VIDEO_FILE = new URL(
+  '../docs/interactive-dossier-digital-assets/Master.mp4',
+  import.meta.url
+);
+const DEFAULT_LOCAL_PRESENTATION_FILE = new URL(
+  '../docs/interactive-dossier-digital-assets/Ansanm_DXM_Strategic_Roadmap.pdf',
   import.meta.url
 );
 const PUBLIC_LOGIN_BRAND_PATHS = new Set([
@@ -988,6 +1002,242 @@ export async function serveDossierPdf(request, options = {}) {
 }
 
 /**
+ * Streams a local media file with HTTP Range (206 Partial Content) support for smooth MP4 playback and PDF viewing.
+ * @param {Request} request
+ * @param {string | URL} filePath
+ * @param {string} contentType
+ * @param {string} asciiFilename
+ * @param {boolean} asAttachment
+ */
+export function streamLocalMediaFile(
+  request,
+  filePath,
+  contentType,
+  asciiFilename,
+  asAttachment = false
+) {
+  const stat = fs.statSync(filePath);
+  const totalSize = stat.size;
+  const disposition = `${asAttachment ? 'attachment' : 'inline'}; filename="${asciiFilename}"`;
+  const rangeHeader = request.headers.get('range');
+
+  if (rangeHeader && request.method === 'GET') {
+    const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+    if (!match) {
+      return new Response(null, {
+        status: 416,
+        headers: {
+          ...privateHeaders,
+          'Content-Range': `bytes */${totalSize}`,
+        },
+      });
+    }
+    const startStr = match[1];
+    const endStr = match[2];
+    let start = startStr ? Number.parseInt(startStr, 10) : 0;
+    let end = endStr ? Number.parseInt(endStr, 10) : totalSize - 1;
+    if (!startStr && endStr) {
+      const suffixLen = Number.parseInt(endStr, 10);
+      start = Math.max(0, totalSize - suffixLen);
+      end = totalSize - 1;
+    }
+    if (
+      Number.isNaN(start) ||
+      Number.isNaN(end) ||
+      start < 0 ||
+      start >= totalSize ||
+      end < start
+    ) {
+      return new Response(null, {
+        status: 416,
+        headers: {
+          ...privateHeaders,
+          'Content-Range': `bytes */${totalSize}`,
+        },
+      });
+    }
+    end = Math.min(end, totalSize - 1);
+    const chunkSize = end - start + 1;
+    const nodeStream = fs.createReadStream(filePath, { start, end });
+    const webStream = /** @type {ReadableStream<Uint8Array>} */ (Readable.toWeb(nodeStream));
+    return new Response(webStream, {
+      status: 206,
+      headers: {
+        ...privateHeaders,
+        'Content-Type': contentType,
+        'Content-Disposition': disposition,
+        'Accept-Ranges': 'bytes',
+        'Content-Range': `bytes ${start}-${end}/${totalSize}`,
+        'Content-Length': String(chunkSize),
+      },
+    });
+  }
+
+  /** @type {Record<string, string>} */
+  const headers = {
+    ...privateHeaders,
+    'Content-Type': contentType,
+    'Content-Disposition': disposition,
+    'Accept-Ranges': 'bytes',
+    'Content-Length': String(totalSize),
+  };
+
+  if (request.method === 'HEAD') {
+    return new Response(null, { status: 200, headers });
+  }
+  const webStream = /** @type {ReadableStream<Uint8Array>} */ (
+    Readable.toWeb(fs.createReadStream(filePath))
+  );
+  return new Response(webStream, { status: 200, headers });
+}
+
+/**
+ * @param {Array<{ url: string; downloadUrl?: string; pathname: string; uploadedAt?: Date | string }>} blobs
+ * @param {string} canonicalPathname
+ * @param {string} extension
+ * @param {RegExp} preferredPattern
+ */
+export function pickBestMediaBlob(blobs, canonicalPathname, extension, preferredPattern) {
+  if (!Array.isArray(blobs) || blobs.length === 0) return null;
+  const matchingExt = blobs.filter(
+    (b) => b && typeof b.pathname === 'string' && b.pathname.toLowerCase().endsWith(extension)
+  );
+  if (matchingExt.length === 0) return null;
+
+  const exact = matchingExt.find((b) => b.pathname === canonicalPathname);
+  if (exact) return exact;
+
+  const byNewest = [...matchingExt].sort((a, b) => {
+    const tA = a.uploadedAt ? new Date(a.uploadedAt).getTime() : 0;
+    const tB = b.uploadedAt ? new Date(b.uploadedAt).getTime() : 0;
+    return tB - tA;
+  });
+
+  return byNewest.find((b) => preferredPattern.test(b.pathname)) || null;
+}
+
+/**
+ * Serves Overview Video or Slide Deck PDF from Vercel Blob (redirecting to CDN for public stores,
+ * streaming for private stores) or local `../docs/interactive-dossier-digital-assets/*` fallback.
+ * @param {Request} request
+ * @param {{
+ *   kind: 'video' | 'presentation';
+ *   explicitBlobUrl?: string;
+ *   localFilePath?: string | URL | null;
+ *   blobToken?: string;
+ *   blobClient?: {
+ *     list: typeof listBlobs;
+ *     get: typeof getBlob;
+ *   };
+ * }} cfg
+ */
+export async function serveProtectedMediaAsset(request, cfg) {
+  const reqUrl = new URL(request.url);
+  const asAttachment = reqUrl.searchParams.get('download') === '1';
+  const isVideo = cfg.kind === 'video';
+  const contentType = isVideo ? 'video/mp4' : 'application/pdf';
+  const asciiFilename = isVideo ? OVERVIEW_VIDEO_FILENAME : PRESENTATION_PDF_FILENAME;
+  const canonicalPathname = isVideo
+    ? OVERVIEW_VIDEO_BLOB_PATHNAME
+    : PRESENTATION_PDF_BLOB_PATHNAME;
+  const ext = isVideo ? '.mp4' : '.pdf';
+  const preferredPattern = isVideo
+    ? /dxm|master|overview[\s_-]*video/i
+    : /strategic[\s_-]*roadmap|dxm.*presentation|ansanm[\s_-]*dxm/i;
+
+  const blobToken = (cfg.blobToken ?? process.env.BLOB_READ_WRITE_TOKEN ?? '').trim();
+  const explicitUrl = (cfg.explicitBlobUrl ?? '').trim();
+  const hasVercelOidcStore = Boolean(
+    process.env.VERCEL_OIDC_TOKEN && process.env.BLOB_STORE_ID
+  );
+  const client = cfg.blobClient ?? { list: listBlobs, get: getBlob };
+
+  if (explicitUrl || blobToken || hasVercelOidcStore || cfg.blobClient) {
+    try {
+      let targetUrl = explicitUrl;
+      let targetDownloadUrl = '';
+      if (!targetUrl) {
+        const listed = await client.list(blobToken ? { token: blobToken } : undefined);
+        const best = pickBestMediaBlob(
+          listed?.blobs ?? [],
+          canonicalPathname,
+          ext,
+          preferredPattern
+        );
+        if (best?.url) {
+          targetUrl = best.url;
+          targetDownloadUrl = best.downloadUrl || '';
+        }
+      }
+
+      if (targetUrl) {
+        if (targetUrl.includes('.public.blob.vercel-storage.com')) {
+          const redirectTarget = asAttachment
+            ? targetDownloadUrl ||
+              `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}download=1`
+            : targetUrl;
+          return new Response(null, {
+            status: 307,
+            headers: {
+              ...privateHeaders,
+              Location: redirectTarget,
+            },
+          });
+        }
+
+        for (const access of /** @type {const} */ (['private', 'public'])) {
+          try {
+            const blobRes = await client.get(targetUrl, {
+              access,
+              ...(blobToken ? { token: blobToken } : {}),
+            });
+            if (blobRes && blobRes.statusCode === 200 && blobRes.stream) {
+              /** @type {Record<string, string>} */
+              const headers = {
+                ...privateHeaders,
+                'Content-Type': contentType,
+                'Content-Disposition': `${
+                  asAttachment ? 'attachment' : 'inline'
+                }; filename="${asciiFilename}"`,
+              };
+              if (typeof blobRes.blob?.size === 'number' && blobRes.blob.size > 0) {
+                headers['Content-Length'] = String(blobRes.blob.size);
+              }
+              return new Response(request.method === 'HEAD' ? null : blobRes.stream, {
+                status: 200,
+                headers,
+              });
+            }
+          } catch {
+            // Try fallback access mode
+          }
+        }
+      }
+    } catch {
+      // Fall through to local file fallback
+    }
+  }
+
+  const localPath =
+    cfg.localFilePath === undefined
+      ? isVideo
+        ? DEFAULT_LOCAL_VIDEO_FILE
+        : DEFAULT_LOCAL_PRESENTATION_FILE
+      : cfg.localFilePath;
+  if (localPath && fs.existsSync(localPath)) {
+    return streamLocalMediaFile(request, localPath, contentType, asciiFilename, asAttachment);
+  }
+
+  return new Response(
+    `${asciiFilename} has not been uploaded to Vercel Blob Storage yet. Upload it in Vercel Dashboard -> Storage -> Blob or run "npm run upload:assets".`,
+    {
+      status: 404,
+      headers: privateHeaders,
+    }
+  );
+}
+
+/**
  * @param {Request} request
  */
 async function parseCredentialsBody(request) {
@@ -1155,11 +1405,30 @@ export async function handleSiteRequest(request, options = {}) {
   }
 
   if (session) {
-    if (
-      pathname === '/api/dossier-pdf' &&
-      (request.method === 'GET' || request.method === 'HEAD')
-    ) {
-      return serveDossierPdf(request, options);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      if (pathname === '/api/dossier-pdf') {
+        return serveDossierPdf(request, options);
+      }
+      if (pathname === '/api/overview-video') {
+        return serveProtectedMediaAsset(request, {
+          kind: 'video',
+          explicitBlobUrl:
+            options.overviewVideoBlobUrl ?? process.env.OVERVIEW_VIDEO_BLOB_URL,
+          localFilePath: options.localVideoPath,
+          blobToken: options.blobToken,
+          blobClient: options.blobClient,
+        });
+      }
+      if (pathname === '/api/presentation-pdf') {
+        return serveProtectedMediaAsset(request, {
+          kind: 'presentation',
+          explicitBlobUrl:
+            options.presentationBlobUrl ?? process.env.PRESENTATION_PDF_BLOB_URL,
+          localFilePath: options.localPresentationPath,
+          blobToken: options.blobToken,
+          blobClient: options.blobClient,
+        });
+      }
     }
     return null;
   }

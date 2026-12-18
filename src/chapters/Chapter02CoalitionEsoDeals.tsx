@@ -81,12 +81,65 @@ export function Chapter02DxmExplorer({
               Months 5–10 &amp; Year 2+ • Scale
             </div>
             <h4 className="ansanm-heading font-extrabold text-base sm:text-lg mt-1">
-              Full Progressive DXP &amp; Replication
+              Full DXP + Modification Engine &amp; Replication
             </h4>
             <p className={`text-sm mt-2 leading-[1.7] ${textSecondary}`}>
-              AI itinerary &amp; local weekend-discovery builder, PMS/ticketing connectors
-              (Showpass, AdmitONE, Eventbrite), compliant PayFac settlement, and replication across
-              Barbados, St. Lucia, Sun Peaks, Bar Harbor &amp; Sintra.
+              AI itinerary &amp; weekend-discovery builder, rules-based modification/cancellation/refund
+              engine, PMS/ticketing connectors (Showpass, AdmitONE, Eventbrite, Ticketmaster),
+              PayFac settlement, and replication across Barbados, St. Lucia, Sun Peaks &amp;
+              boutique NA/EU destinations.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Why Generic AI Chatbots Cannot Replace Ansanm DXM */}
+      <div className={`rounded-3xl border p-6 sm:p-9 ${cardSurface}`}>
+        <div className="pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
+          <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentMagenta}`}>
+            Competitive Moat • &ldquo;Why Not Just Use ChatGPT?&rdquo;
+          </span>
+          <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
+            Four Things Ansanm DXM Delivers That Static AI Chatbots Never Can
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="dossier-item-card dossier-item-card--emerald">
+            <h4 className="ansanm-heading font-extrabold text-base">
+              1. Live 365-Day Locally Verified Ground Truth
+            </h4>
+            <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
+              Kept fresh year-round through continuous local resident usage, Concierge field walks,
+              and 10-second WhatsApp operator updates—never outdated scraped blogs.
+            </p>
+          </div>
+          <div className="dossier-item-card dossier-item-card--coral">
+            <h4 className="ansanm-heading font-extrabold text-base">
+              2. Curated Experiences Packaged for the Travel Trade
+            </h4>
+            <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
+              Shaped on the ground by Force Four Management and taken directly into tour operators,
+              travel advisors, airlines, cruise lines, and hotel groups by Immedia PR.
+            </p>
+          </div>
+          <div className="dossier-item-card dossier-item-card--indigo">
+            <h4 className="ansanm-heading font-extrabold text-base">
+              3. Human Accountability on Real-World Trip Changes
+            </h4>
+            <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
+              Phase 1 direct P2P/B2C settlement eliminates pooled refund liability while observing
+              real schedule changes—informing Phase 2’s rules-based modification &amp; refund engine.
+            </p>
+          </div>
+          <div className="dossier-item-card dossier-item-card--magenta">
+            <h4 className="ansanm-heading font-extrabold text-base">
+              4. Non-Extractive Local Economic Circulation
+            </h4>
+            <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
+              Replaces 15.5%–30% foreign OTA commissions with a fair revenue mix: transparent
+              consumer concierge value fees, DMO/event retainers, MSME retainers &amp; blended
+              NGO/dev-bank co-funding.
             </p>
           </div>
         </div>
@@ -243,12 +296,13 @@ export function Chapter02CoalitionEsoDeals({
               Appendix B • Inside-Out Demand Pipeline &amp; Institutional Backing
             </span>
             <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
-              Five Concentric Circles (Mahaut &rarr; DAIC &rarr; CCAC &rarr; Barbados/St. Lucia &rarr; NA/EU &amp; Boutique Towns)
+              Five Concentric Circles (Mahaut &rarr; DAIC &rarr; CCAC &rarr; Barbados BTMI/St. Lucia &rarr; Sun Peaks &amp; NA/EU)
             </h3>
             <p className={`text-sm sm:text-[0.95rem] leading-[1.72] mt-2 max-w-3xl ${textSecondary}`}>
               Initial conversations are <strong>already complete with CCAC
               (<code>caribbeancouncilcanada.org</code>) and BCCI (Barbados Chamber)</strong>,
-              paired with Greg Albrecht’s active late-January Barbados tourism-experience work,{' '}
+              paired with Force Four’s newly appointed <strong>BTMI</strong> Barbados consortium
+              mandate, <strong>Immedia PR’s</strong> global travel-trade network,{' '}
               <strong>CDFA / FiX27</strong>, <strong>DRA</strong>, <strong>DAIC</strong>, and
               foundational <strong>CEDA, IDB, UWI &amp; CTU</strong> champions.
             </p>
@@ -323,17 +377,17 @@ export function Chapter02CoalitionEsoDeals({
 
             <div className="dossier-item-card dossier-item-card--indigo md:col-span-2 xl:col-span-2">
               <div className={`text-[11px] font-extrabold uppercase tracking-wider mb-2 ${accentIndigo}`}>
-                Circle 5 • NA/EU Squads &amp; Boutique Destinations
+                Circle 5 • NA/EU Squads, Sun Peaks &amp; Boutique Destinations
               </div>
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
                 <PartnerPill partnerKey="DX_ALLIANCE" height={22} />
                 <PartnerPill partnerKey="CLOUD_CARIB" height={22} />
               </div>
               <div className="ansanm-heading text-sm font-extrabold">
-                Zero-EOR Fintech Squads + Sun Peaks, Bar Harbor &amp; Sintra
+                Zero-EOR Fintech Squads + Sun Peaks &amp; Boutique NA/EU Destinations
               </div>
               <div className={`text-xs leading-relaxed mt-1 ${textMuted}`}>
-                USD 75/hr Payment-Ops &amp; RegTech Squads + boutique small-town Ansanm DXM replication
+                USD 75/hr Payment-Ops &amp; RegTech Squads + Ansanm DXM replication amplified by Immedia PR
               </div>
             </div>
           </div>

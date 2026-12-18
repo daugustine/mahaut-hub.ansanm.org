@@ -7,31 +7,31 @@ import { formatMoney } from '../utils/currency';
 
 const DXM_FOUR_PILLARS = [
   {
-    step: '01 • Strategy Core',
-    title: 'Destination & Experience Consulting',
+    step: '01 • Strategy & Capacity (Force Four)',
+    title: 'Destination Strategy & Commercial Programming',
     detail:
-      'Force Four Management (Greg Albrecht) + local cultural specialists audit grassroots-to-hotel assets and design experiences for visitors and weekend local explorers.',
+      'Greg Albrecht (Force Four Management) aligns government, DDA, hotels, and communities; tests market readiness; shapes bookable experiences; and builds lasting local destination capacity.',
     tone: 'coral',
   },
   {
-    step: '02 • Dual Storytelling',
-    title: 'Foreign, Diaspora & 365-Day Local Comms',
+    step: '02 • Three-Audience Comms (Immedia PR + Ayo)',
+    title: 'Travel-Trade, Industry & 365-Day Local Storytelling',
     detail:
-      'Heather’s travel-trade PR team drives overseas stay-over demand while Ayodele "Ayo" Andrew inspires Dominicans to discover their own parish and island year-round.',
+      'Heather Kirk (Immedia PR) reaches global tour operators, travel advisors, airlines, cruise lines & media while Ayodele "Ayo" Andrew inspires Dominicans to explore year-round—strictly separate from political streams.',
     tone: 'magenta',
   },
   {
-    step: '03 • Human Facilitation',
+    step: '03 • Human Facilitation (Mahaut Hub)',
     title: 'Lean Concierge Operations ("Eyes & Ears")',
     detail:
-      '8–10 vetted Mahaut young adults verify ≥ 50 local hosts, farmers, fishers, cooks, and guides across 15 communities and fulfill inquiries hands-on from Day 31.',
+      '8–10 vetted Mahaut young adults verify ≥ 50 local hosts, farmers, fishers, cooks, and guides across 15 communities—fulfilling inquiries on direct P2P/B2C settlement with zero refund liability drag.',
     tone: 'emerald',
   },
   {
     step: '04 • Sovereign Tech Enabler',
     title: 'Progressive Proprietary DXP (Atop Ansanm COS)',
     detail:
-      'Built pragmatically atop live sovereign Ansanm COS (auth, identity, community & Matrix Ansanm Chat; end-of-Q1-2027 CDTI launch)—shipping v1 inside 120 days.',
+      'Built pragmatically atop live sovereign Ansanm COS (auth, identity, community & Matrix Ansanm Chat; end-of-Q1-2027 CDTI launch)—shipping v1 by Day 120 and rules-based modification/PayFac flows in Phase 2.',
     tone: 'indigo',
   },
 ] as const;
@@ -108,7 +108,7 @@ export function Chapter00ExecSummary({
             </div>
             <p className={`text-sm leading-relaxed mt-2 ${textMuted}`}>
               {formatMoney(12000, currencyMode, true)} fixed consulting fee (Greg Albrecht + Dennis
-              Augustine) + up to {formatMoney(3000, currencyMode, true)} capped receipted expenses •
+              Augustine) + up to {formatMoney(4500, currencyMode, true)} capped receipted expenses •
               Private/commercial wall &amp; No-Obligation Go/Pivot/Stop Gate.
             </p>
           </div>
@@ -152,14 +152,14 @@ export function Chapter00ExecSummary({
 
           <div className="dossier-kpi-card dossier-kpi-card--indigo p-5 sm:p-6">
             <div className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentIndigo}`}>
-              Clean Ownership &amp; Export Cross-Subsidy
+              Clean Ownership, NEP Upside &amp; Export Cross-Subsidy
             </div>
             <div className="ansanm-heading text-2xl sm:text-[1.65rem] font-extrabold mt-1.5">
-              53.3% Squads Margin • 3 Gates
+              53.3%–62.5% Margin • 3 Gates
             </div>
             <p className={`text-sm leading-relaxed mt-2 ${textMuted}`}>
-              100% royalty-free MSME ownership of direct upgrades; proprietary Ansanm DXM / DXP IP
-              on Dynamic Equity (12%–15% youth pool) gated by Day-120 Independent Audit.
+              100% royalty-free MSME ownership; Dynamic Equity (12%–15% youth pool); optional NEP
+              productive-sector co-funding lowers Phase 2 break-even utilization from 68% to ~56%.
             </p>
           </div>
         </div>
@@ -211,7 +211,7 @@ export function Chapter00ExecSummary({
 
           <div className={`rounded-2xl p-5 border ${elevatedSurface}`}>
             <div className={`text-xs font-extrabold uppercase tracking-wider mb-3 ${accentIndigo}`}>
-              Layer 1 • Core Ansanm COS, Force Four Alliance, CDFA Rails &amp; Foundational Institutions
+              Layer 1 • Four-Pillar Consortium, CDFA Rails &amp; Foundational Institutions
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white dark:bg-[#181C2A] border border-[#E2E8F0] dark:border-[#373755] shadow-xs">
@@ -219,6 +219,9 @@ export function Chapter00ExecSummary({
               </div>
               <span className="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-[#5B4BCC]/12 text-[#4338CA] dark:text-[#C4B5FD] border border-[#5B4BCC]/30">
                 Force Four Management
+              </span>
+              <span className="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-[#C955A5]/12 text-[#9D174D] dark:text-[#F5D0FE] border border-[#C955A5]/30">
+                Immedia PR
               </span>
               <div className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] shadow-xs">
                 <CdfaLogo variant="secondary" isDark={false} size={24} />

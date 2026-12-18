@@ -20,7 +20,7 @@ export function ChapterHeroHeader({
             Multi-Stakeholder Strategic Dossier
           </span>
           <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.08em] bg-white/8 text-slate-200 border border-white/15">
-            Ansanm × Force Four Management
+            Ansanm × Force Four × Immedia PR
           </span>
           <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.08em] bg-white/8 text-slate-200 border border-white/15">
             120-Day Launch Window • Mahaut, Dominica
@@ -36,7 +36,7 @@ export function ChapterHeroHeader({
           </p>
         )}
         <p className="mt-3.5 text-sm sm:text-[0.98rem] leading-relaxed max-w-3xl text-slate-300">
-          December 17, 2026 Edition • Hover over, focus, or tap any underlined term to read its
+          December 18, 2026 Edition • Hover over, focus, or tap any underlined term to read its
           plain-English glossary definition.
         </p>
       </section>

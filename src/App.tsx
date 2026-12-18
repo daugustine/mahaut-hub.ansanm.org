@@ -20,6 +20,8 @@ import { GlossaryDrawer } from './components/layout/GlossaryDrawer';
 import { LoginModal, type AuthSession } from './components/layout/LoginModal';
 
 import { DossierArticle } from './components/DossierArticle';
+import { OverviewVideoSection } from './components/OverviewVideoSection';
+import { PresentationDeckViewer } from './components/PresentationDeckViewer';
 import { Chapter00ExecSummary } from './chapters/Chapter00ExecSummary';
 import { Chapter01MsmeRemoteBalance } from './chapters/Chapter01MsmeRemoteBalance';
 import {
@@ -32,12 +34,13 @@ import { Chapter05FintechTaxMentors } from './chapters/Chapter05FintechTaxMentor
 import { Chapter06UnitEconomics } from './chapters/Chapter06UnitEconomics';
 import { Chapter07TeamGovernance } from './chapters/Chapter07TeamGovernance';
 import { Chapter08ExecutiveGlossary } from './chapters/Chapter08ExecutiveGlossary';
+import type { NepMode } from './utils/simulators';
 
-export type ChapterViewMode = 'read' | 'tool' | 'pipeline' | 'tax';
+export type ChapterViewMode = 'video' | 'deck' | 'read' | 'tool' | 'pipeline' | 'tax';
 
 export default function App() {
   const [activeChapterId, setActiveChapterId] = useState('exec-summary');
-  const [chapterView, setChapterView] = useState<ChapterViewMode>('read');
+  const [chapterView, setChapterView] = useState<ChapterViewMode>('video');
   const [isDark, setIsDark] = useState(() => {
     try {
       return localStorage.getItem('ansanm-theme') === 'dark';
@@ -113,9 +116,9 @@ export default function App() {
   const [glossaryCategory, setGlossaryCategory] = useState('ALL');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  // Part 4 Phase 0 Discovery & Design Fee Modeler state
+  // Part 4 Phase 0 Discovery & Design Fee Modeler state (USD 16,500 ceiling: USD 12k fee + up to USD 4.5k expenses)
   const [convertDennisFee, setConvertDennisFee] = useState(false);
-  const [phase0ExpensesUsd, setPhase0ExpensesUsd] = useState(3000);
+  const [phase0ExpensesUsd, setPhase0ExpensesUsd] = useState(4500);
 
   // Part 1 Interactive Balance Slider (% of steady-state pod hours on Export vs Local MSMEs)
   const [exportHoursShare, setExportHoursShare] = useState(65);
@@ -130,17 +133,18 @@ export default function App() {
   const [mentorCompUsd, setMentorCompUsd] = useState(115000);
   const [visaMode, setVisaMode] = useState('WORK_PERMIT');
 
-  // Appendix A Unit Economics Simulator state
+  // Appendix A Unit Economics & NEP Productive-Sector Simulator state
   const [activeExportPods, setActiveExportPods] = useState(2);
   const [podUtilization, setPodUtilization] = useState(68);
   const [localRetainerCount, setLocalRetainerCount] = useState(10);
+  const [nepMode, setNepMode] = useState<NepMode>('NONE');
 
   const activeIndex = CHAPTERS.findIndex((c) => c.id === activeChapterId);
   const currentChapter = CHAPTERS[activeIndex] || CHAPTERS[0];
 
   const goToChapter = (id: string) => {
     setActiveChapterId(id);
-    setChapterView('read');
+    setChapterView(id === 'exec-summary' ? 'video' : 'read');
     setMobileNavOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -163,8 +167,9 @@ export default function App() {
     [selectedJurisdiction, mentorCompUsd]
   );
   const econSim = useMemo(
-    () => calculateEconSim(activeExportPods, podUtilization, localRetainerCount),
-    [activeExportPods, podUtilization, localRetainerCount]
+    () =>
+      calculateEconSim(activeExportPods, podUtilization, localRetainerCount, nepMode),
+    [activeExportPods, podUtilization, localRetainerCount, nepMode]
   );
 
   const filteredGlossary = useMemo(() => {
@@ -201,10 +206,17 @@ export default function App() {
     getSurfaceTheme(isDark);
 
   const viewOptions: readonly (readonly [ChapterViewMode, string])[] = currentChapter.tool
-    ? activeChapterId === 'appendices-underwriting'
+    ? activeChapterId === 'exec-summary'
+      ? [
+          ['video', 'Overview Video'],
+          ['deck', 'Slide Deck'],
+          ['read', 'Read Dossier'],
+          ['tool', currentChapter.tool],
+        ]
+      : activeChapterId === 'appendices-underwriting'
       ? [
           ['read', 'Read Dossier'],
-          ['tool', 'Unit Economics Lab'],
+          ['tool', 'Unit Economics & NEP Lab'],
           ['pipeline', '5-Circle Deal Pipeline'],
           ['tax', '2027 10% Tax Simulator'],
         ]
@@ -323,6 +335,14 @@ export default function App() {
                 </div>
               )}
 
+              {activeChapterId === 'exec-summary' && chapterView === 'video' && (
+                <OverviewVideoSection surface={cardSurface} />
+              )}
+
+              {activeChapterId === 'exec-summary' && chapterView === 'deck' && (
+                <PresentationDeckViewer surface={cardSurface} />
+              )}
+
               {chapterView === 'read' && activeChapterId !== 'executive-glossary' && (
                 <DossierArticle nodes={currentChapter.nodes} surface={cardSurface} />
               )}
@@ -420,6 +440,8 @@ export default function App() {
                   setPodUtilization={setPodUtilization}
                   localRetainerCount={localRetainerCount}
                   setLocalRetainerCount={setLocalRetainerCount}
+                  nepMode={nepMode}
+                  setNepMode={setNepMode}
                   econSim={econSim}
                 />
               )}

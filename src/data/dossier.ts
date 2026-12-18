@@ -30,10 +30,10 @@ function inferGlossaryCategory(term: string, def: string): string {
   if (/DXM|DXP|COS|Architecture-First|Concierge MVP|Human Firewall/i.test(term)) {
     return 'DXM, Platform & AI';
   }
-  if (/BCCI|CCAC|DAIC|BRIDGE|CDTI|CARIBEquity|Orbtronics|CDFA/i.test(term)) {
-    return 'Coalition, Chambers & ESO';
+  if (/Force Four|Immedia|BCCI|CCAC|DAIC|BRIDGE|CDTI|CARIBEquity|Orbtronics|CDFA/i.test(term)) {
+    return 'Consortium, Chambers & ESO';
   }
-  if (/CARICOM|Employer-Shield|Whitelist|PayFac|Shop DM|PowerTranz|Squads/i.test(term)) {
+  if (/NEP|Employment Tax Rebate|CARICOM|Employer-Shield|Whitelist|PayFac|Shop DM|PowerTranz|Squads/i.test(term)) {
     return 'Payments, Squads & Tax';
   }
   if (/5Ps|Dynamic Equity|Panel|Audit|Firewall/i.test(term) || /governance/i.test(def)) {
@@ -106,7 +106,8 @@ for (const node of body) {
       currentNodes = [];
       sections.push({
         partLabel: 'Appendices A–C',
-        title: 'Underwriting Drill-Down: Unit Economics, Demand Pipeline & 2027 Tax Advantage',
+        title:
+          'Underwriting Drill-Down: Unit Economics, NEP Sensitivity, Demand Pipeline & 2027 Tax Advantage',
         nodes: currentNodes,
       });
       continue;

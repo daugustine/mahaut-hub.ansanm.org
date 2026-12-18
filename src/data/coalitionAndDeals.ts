@@ -69,71 +69,71 @@ export const DXM_READINESS_TIERS = [
     payments: 'Direct Shop DM Pay checkout links, MoPay / local bank rails, or direct host links.',
   },
   {
-    tier: 'Tier 3 • Digitally Integrated Systems (Upgraded MSMEs & Hotels)',
+    tier: 'Tier 3 • Digitally Integrated Systems (Upgraded MSMEs, Hotels & Ticketing)',
     who: 'Hub-Upgraded MSMEs, Established Hotels, Eco-Resorts & Event Venues',
-    how: 'MSMEs running Shop DM Pay, Wave/Odoo inventory & bookkeeping, and direct-booking links operate on an equal footing alongside hotel PMS and ticketing systems (Showpass, AdmitONE, Eventbrite).',
-    payments: 'Direct merchant checkout in Phase 1 -> compliant multi-vendor PayFac settlement in Phase 2.',
+    how: 'MSMEs running Shop DM Pay, Wave/Odoo inventory & bookkeeping, and direct-booking links operate on an equal footing alongside hotel PMS and ticketing systems (Showpass, AdmitONE, Eventbrite, Ticketmaster).',
+    payments: 'Direct merchant checkout in Phase 1 (zero refund liability drag) -> policy-governed multi-vendor PayFac settlement & rules-based modification engine in Phase 2.',
   },
 ];
 
 export const ALLIANCE_BENCH = [
   {
-    name: 'Greg Albrecht & Travel-Trade PR Team (incl. Heather)',
-    org: 'Force Four Management ("Momentum, Clarity, Hospitality, Community")',
+    name: 'Greg Albrecht — President & CEO, Force Four Management',
+    org: 'Pillar 1 • Destination Strategy, Commercial Programming & Local Capacity Building',
     initials: 'GA',
-    pillar: 'CONSULTING_PR',
-    pillarLabel: 'Destination Strategy & Foreign PR',
-    role: 'Destination Consulting, Experience Design & Foreign-Market Storytelling Lead',
-    bio: 'Active tourism-experience consulting in Barbados (late-Jan BTMI consortium onboarding, regenerative rail-to-trail, Carib Padel), Sun Peaks (year-round resort experience strategy removing seasonality), and Anguilla (CTO Sports Tourism), paired with Heather’s luxury travel & international PR team.',
+    pillar: 'STRATEGY',
+    pillarLabel: 'Pillar 1 • Destination Strategy',
+    role: 'President & CEO, Force Four Management (forcefourmgmt.com)',
+    bio: '25+ years across tourism, sport, entertainment & commercial development (Travel Alberta, Destination BC, CFL/Grey Cup, NFL, Olympic Games, SailGP, Live Nation). Scaled Sun Peaks Centre Stage into Canada’s 2nd-largest covered outdoor venue; newly appointed to BTMI Barbados consortium alongside Anguilla sports tourism & Carib Padel.',
   },
   {
-    name: 'Ayodele "Ayo" Andrew (Resident in Dominica)',
-    org: 'Dominican Cultural & Community Activation Lead',
+    name: 'Heather Kirk — President, Immedia PR',
+    org: 'Pillar 2 • Strategic Communications, Travel Trade & International Industry Reach',
+    initials: 'HK',
+    pillar: 'TRAVEL_TRADE',
+    pillarLabel: 'Pillar 2 • Travel Trade & PR',
+    role: 'President, Immedia PR (Nearly 30 Years International Destination PR)',
+    bio: 'Longtime partner of Force Four Management with direct reach into tour operators, travel advisors, airlines, cruise lines & hotel groups. Global roster includes Destination Canada, Four Seasons, Shangri-La, Marriott, Air New Zealand, Princess Cruises & Calgary Stampede; proven fluency alongside DDA, ministries & local leaders.',
+  },
+  {
+    name: 'Ayodele "Ayo" Andrew & Ansanm Community Allies',
+    org: 'Pillar 3 • Local Knowledge, Cultural Trust & Year-Round Community Engagement',
     initials: 'AA',
     pillar: 'CULTURE_LOCAL',
-    pillarLabel: '365-Day Local Resident Discovery',
-    role: 'Local Cultural Messaging & Year-Round Resident Discovery Lead',
-    bio: '25+ years of national Dominican cultural, UN/GIZ project, and World Creole Music Festival leadership; fluent Kwéyòl; active iT.NETWORK contributor inspiring Dominicans to discover their own parish and island year-round.',
+    pillarLabel: 'Pillar 3 • Local Culture & Trust',
+    role: 'Grassroots Stakeholder Alignment & 365-Day Resident Discovery Lead',
+    bio: '25+ years of national Dominican cultural, UN/GIZ project, and World Creole Music Festival leadership; fluent Kwéyòl; active iT.NETWORK contributor & live dominica.ansanm.org listening circles anchor—working hand-in-hand with Immedia PR on authentic 365-day resident discovery.',
   },
   {
     name: 'Dennis Augustine (Mahaut Roots • Dominica & Canada)',
-    org: 'Ansanm Founder & CDFA Co-Founder',
+    org: 'Pillar 4 • Sovereign Tech, CDFA Rails & Blended Institutional Capital',
     initials: 'DA',
     pillar: 'TECH_FINTECH',
-    pillarLabel: 'DXP Architecture & Fintech Rails',
+    pillarLabel: 'Pillar 4 • Sovereign Tech & Rails',
     role: 'Ansanm Founder, CDFA Co-Founder & Local Hub Lead',
-    bio: '~30 yrs enterprise software & regional digital policy; anchors institutional champions across CEDA, IDB, UWI, and CTU for blended private + NGO/development-bank capital; USD 125/hr notional Dynamic Equity parity (USD 0 draw in Phase 1 Lean Core).',
+    bio: '~30 yrs enterprise software & regional digital policy; anchors institutional champions across CEDA, IDB, UWI, and CTU for blended private + NGO/development-bank & NEP co-funding; USD 125/hr notional Dynamic Equity parity (USD 0 draw in Phase 1 Lean Core).',
   },
   {
-    name: 'Jovan Alleyne & Tye Bernard',
-    org: 'Core DXP Engineering & Travel/Tourism Program Delivery',
+    name: 'Jovan Alleyne, Tye Bernard & Anthony "Tony" Edwards',
+    org: 'Pillar 4 • Ansanm COS / DXP Engineering, Program Delivery & Shop DM Pay',
     initials: 'JA',
     pillar: 'TECH_FINTECH',
-    pillarLabel: 'DXP Architecture & Fintech Rails',
-    role: 'Lead Architect (Ansanm COS / DXP) & Enterprise Delivery Lead',
-    bio: 'Jovan Alleyne (former VP/Head of Engineering, Flashfood; architect of sovereign Ansanm COS & Matrix-powered Ansanm Chat) & Tye Bernard (19-yr travel/tourism & enterprise Agile delivery veteran managing programs up to GBP 41M), paired with an On-Island Resident Senior Technical Floor Lead.',
-  },
-  {
-    name: 'Anthony "Tony" Edwards & Regional Fintech Rails',
-    org: 'Shop DM Pay • PowerTranz • CDFA Payment Network',
-    initials: 'TE',
-    pillar: 'TECH_FINTECH',
-    pillarLabel: 'DXP Architecture & Fintech Rails',
-    role: 'Domestic Payment Rail Mentor & Direct-to-PayFac Integration',
-    bio: 'Leads Shop DM Pay for everyday domestic Dominican B2C/P2P merchant acceptance, paired via CDFA (caribbeandigitalfinance.org) with PowerTranz multi-currency acquiring and regional instant-payment networks (IIPS / BimPay).',
+    pillarLabel: 'Pillar 4 • Sovereign Tech & Rails',
+    role: 'Lead Architect, Enterprise Delivery Lead (GBP 41M) & Domestic Payment Rail Mentor',
+    bio: 'Jovan Alleyne (former VP/Head of Engineering, Flashfood; architect of live sovereign Ansanm COS & Matrix Ansanm Chat), Tye Bernard (19-yr travel/tourism & Agile delivery veteran), and Tony Edwards (Shop DM Pay), paired with PowerTranz, CDFA instant-payment networks, and an On-Island Resident Senior Technical Floor Lead.',
   },
   {
     name: 'Ross Cadastre, David Mathurin, Peter L. Thompson, Niel Harper & John West',
-    org: 'Pan-Caribbean Diaspora, Security & Global Platform Advisory Bench',
+    org: 'Pan-Caribbean Diaspora, Cloud Security & Global Platform Advisory Bench',
     initials: 'NH',
     photos: [
       { src: '/images/ross-cadastre.jpg', alt: 'Ross Cadastre' },
       { src: '/images/niel-harper.png', alt: 'Niel Harper' },
       { src: '/images/john-west.jpg', alt: 'John West' },
     ],
-    pillar: 'HOSPITALITY_GOV',
-    pillarLabel: 'Ecosystem, Security & Hospitality',
-    role: 'Diaspora Chambers, Cloud Security, Welcome Stamp & Global Architecture',
+    pillar: 'TECH_FINTECH',
+    pillarLabel: 'Pillar 4 • Advisory & Security Bench',
+    role: 'Diaspora Chambers (CCAC), Cloud Security, Welcome Stamp & Global Architecture',
     bio: 'Ross Cadastre (past CCAC President), David Mathurin (20+ yrs financial cloud security), Peter L. Thompson (creator of Barbados Welcome Stamp), Niel Harper (ICANN Board; former Global CISO INTERPOL/UNOPS), and John West (co-founder/former CTO, Sitecore)—collaborating with DHTA & Discover Dominica Authority (DDA).',
   },
 ];
@@ -237,40 +237,40 @@ export const DEAL_CIRCLES = [
     ]
   },
   {
-    shortTab: '4. Regional (Barbados, St. Lucia & Dev Banks)',
+    shortTab: '4. Regional (Barbados BTMI, St. Lucia & Dev Banks)',
     ring: 'Circle 4 • Regional Caribbean Chambers, Fintech, Dev Banks & Tourism Allies (Phase 1 -> 2)',
     geography: 'Barbados, St. Lucia & Wider CARICOM / OECS',
     partners:
-      'Barbados (BCCI, BTMI Tourism-Experience Work, CDFA & Self-Funded FiX27 Lounge with 6ix.studio) • St. Lucia (Orbtronics ESO & Phase 3 Node) • CARICOM Full Free Movement • CEDA/IDB 15,000-MSME Campaign & EUR 50k BRIDGE • OECS CARDTP & CDB / National Dev Banks',
+      'Barbados (BCCI, Force Four’s Newly Appointed BTMI Consortium Mandate, Carib Padel, CDFA & Self-Funded FiX27 Lounge with 6ix.studio) • St. Lucia (Orbtronics ESO & Phase 3 Node) • CARICOM Full Free Movement • CEDA/IDB 15,000-MSME Campaign & EUR 50k BRIDGE • OECS CARDTP & CDB / National Dev Banks',
     logoKeys: ['BCCI', 'FIX27', 'STUDIO_6IX', 'CEDA', 'ORBTRONICS', 'OECS', 'CARICOM'],
     includeCdfa: true,
-    textPartners: ['Barbados BTMI / Rail-to-Trail', 'CDB & Regional Dev Banks', 'CARDTP'],
-    status: 'BCCI & CDFA Ready • Greg Albrecht Late-Jan Barbados Tourism Work Active',
+    textPartners: ['Barbados BTMI & Carib Padel', 'CDB & Regional Dev Banks', 'CARDTP'],
+    status: 'BCCI & CDFA Ready • Force Four Newly Appointed to BTMI Consortium',
     dealSize: 'USD 2,500 Proof Sprints -> USD 6,000–12,000/mo Squads, BRIDGE Grants & Regional DXM',
     opportunities: [
-      'Barbados & St. Lucia DXM + Fintech Pathway: Building on BCCI chamber alignment, Greg Albrecht’s active late-January Barbados tourism-experience consulting (BTMI consortium, rail-to-trail, Carib Padel), CARICOM Full Free Movement, and Orbtronics in St. Lucia.',
+      'Barbados & St. Lucia DXM + Fintech Pathway: Building directly on BCCI chamber alignment, Force Four’s newly appointed BTMI consortium mandate & Carib Padel, CARICOM Full Free Movement, and Orbtronics in St. Lucia.',
       'Self-Funded FiX27 CDFA–Ansanm Lounge (Barbados — USD 0 Mahaut Grant Cost): Executed independently with 6ix.studio outside the Mahaut Hub grant.',
       'Blended Institutional & Development-Bank Co-Funding: Leveraging Ansanm’s CEDA, IDB, CTU, and UWI champions for EUR 50,000 BRIDGE grants, OECS CARDTP, NGOs, and national/regional development bank facilities (CDB).'
     ]
   },
   {
-    shortTab: '5. NA/EU Squads & Boutique Destinations',
+    shortTab: '5. NA/EU Squads, Sun Peaks & Boutique Towns',
     ring: 'Circle 5 • North American & European Fintech, RegTech & Boutique Destinations (Phases 2–3)',
-    geography: 'Sun Peaks (Canada), Bar Harbor (Maine, U.S.), Sintra (Portugal) & NA/EU Fintech Buyers',
+    geography: 'Sun Peaks (Canada), Boutique North American & European Destinations & NA/EU Fintech Buyers',
     partners:
-      'North American & European Payment-Ops / RegTech Buyers • Sun Peaks (Canada) • Boutique Small-Town U.S. & European Destinations (Bar Harbor, Maine; Sintra, Portugal) • Cloud Carib Sovereign Hosting',
+      'North American & European Payment-Ops / RegTech Buyers • Sun Peaks, Canada (Active Relationship & Opportunity) • Immedia PR Global Travel-Trade Network • Cloud Carib Sovereign Hosting',
     logoKeys: ['DX_ALLIANCE', 'CLOUD_CARIB'],
     textPartners: [
-      'Sun Peaks (Canada)',
-      'Bar Harbor, Maine (U.S.)',
-      'Sintra, Portugal (Europe)',
+      'Sun Peaks, Canada',
+      'Immedia PR Travel-Trade Network',
+      'Boutique NA & EU Destinations',
       'Zero-EOR Fintech / RegTech Squads'
     ],
     status: 'Phase 2–3 Scale Engine (Oct 2026 EU Tax Whitelist + Day-120 Audit Gate)',
-    dealSize: 'USD 75/hr (XCD 202.50/hr) Retained Squads (53.3% Margin) + Ansanm DXM Licensing',
+    dealSize: 'USD 75/hr (XCD 202.50/hr) Retained Squads (53.3%–62.5% Margin) + Ansanm DXM Licensing',
     opportunities: [
       'Bank-Clean Fintech Payment-Ops, SQL Reconciliation & RegTech Squads: Delivered under Ansanm’s zero-EOR Employer-Shield B2B Contract (saving foreign buyers USD 399–599/mo/head in EOR fees; zero EU tax-haven withholding via Dominica’s Oct 9, 2026 EU Whitelist).',
-      'Boutique Global Destination Replication: Extending the proven Ansanm DXM dual visitor + year-round local resident model and proprietary DXP platform to Sun Peaks (Canada), Bar Harbor, Maine (U.S.), and Sintra, Portugal.',
+      'North American & European Destination Replication: Extending the proven Ansanm DXM dual visitor + year-round local resident model and proprietary DXP platform to Sun Peaks, Canada and other boutique North American and European destinations amplified by Immedia PR’s global travel-trade reach.',
       'Merit-Based Career & Ownership Upside: Standout Mahaut builders graduate onto core DXP engineering alongside senior architects while sharing in the 12%–15% Youth Builder ownership pool.'
     ]
   }
@@ -484,13 +484,13 @@ export const MASTER_ORG_DIRECTORY = [
       'Dominican e-commerce and digital payment platform integrated into local SME Cash-to-Digital kits to cure the 80% regional digital-payment acceptance gap.'
   },
   {
-    name: 'Force Four Management / Tourism Sun Peaks',
+    name: 'Force Four Management (Greg Albrecht) & Immedia PR (Heather Kirk)',
     category: 'DEAL_FLOW',
     categoryLabel: 'Deal Flow & BSOs',
-    dealRole: 'Circle 3–5 Canadian Export Anchor',
-    status: '2027 Implementation Partner',
+    dealRole: 'Consortium Strategy, Sun Peaks & Global Travel Trade',
+    status: 'Active Consortium Partners (BTMI Barbados & Sun Peaks)',
     summary:
-      'Canadian Destination Experience Management (DEM) commercial partner providing export sprint demand and reusable eco-tourism itinerary/direct-booking architecture for Dominica.'
+      'Greg Albrecht (Force Four: Travel Alberta, Destination BC, Sun Peaks Centre Stage, BTMI Barbados, Carib Padel) & Heather Kirk (Immedia PR: Destination Canada, Four Seasons, Marriott, Air New Zealand, Princess Cruises) driving destination strategy and global travel-trade demand.'
   },
   {
     name: 'TalentBank Caribbean / BIPOC Jobs & Brydon Gama',
@@ -626,12 +626,12 @@ export const MASTER_ORG_DIRECTORY = [
       'CaribNOG network operator ties for regionally redundant green compute, paired with Phase 2 margin-funded CASS, ACAMS (CCAS/CAMS), PMP, and PCI-DSS QSA certifications.'
   },
   {
-    name: 'Government of Dominica (Non-Partisan PPP, Labour Division & IRD)',
+    name: 'Government of Dominica (NEP, 2026–2028 Tax Rebate, Labour Division & IRD)',
     category: 'POLICY_TECH',
     categoryLabel: 'Policy, Mobility & Public',
-    dealRole: '10% Flat PIT, Work Permits & Phase 2 PPP',
-    status: 'PM Invited Proposal ("We Will Await Your Proposal")',
+    dealRole: '10% Flat PIT, NEP Apprenticeships & Employment Tax Rebate',
+    status: 'Jan 1, 2027 10% PIT + Active NEP & 2% Salary Rebate',
     summary:
-      'Enacted Dominica’s flat 10% Personal Income Tax effective Jan 1, 2027 (with Oct 9, 2026 EU tax-whitelist green status), administers USD 295/yr Specialist Work Permits & WIN visas, and invited a non-partisan Phase 2 public-private proposal backed by audited Mahaut pilot results.'
+      'Enacted Dominica’s flat 10% Personal Income Tax effective Jan 1, 2027 (with Oct 9, 2026 EU tax-whitelist green status), administers National Employment Programme (NEP) 6–12 mo private-sector apprenticeships, reintroduced the 2026–2028 Employment Tax Rebate (up to XCD 10,000/yr), and issues USD 295/yr Specialist Work Permits & WIN visas.'
   }
 ];

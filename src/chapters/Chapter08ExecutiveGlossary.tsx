@@ -4,7 +4,7 @@ import { GLOSSARY_CATEGORIES, GLOSSARY_ITEMS } from '../data/glossary';
 
 function getCategoryCardTone(category: string): 'indigo' | 'coral' | 'magenta' | 'emerald' {
   if (/DXM|Platform/i.test(category)) return 'indigo';
-  if (/Coalition|Chamber/i.test(category)) return 'coral';
+  if (/Consortium|Coalition|Chamber/i.test(category)) return 'coral';
   if (/Payments|Squads/i.test(category)) return 'magenta';
   if (/Governance/i.test(category)) return 'emerald';
   return 'indigo';

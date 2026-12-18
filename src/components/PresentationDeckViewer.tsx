@@ -163,11 +163,13 @@ export function PresentationDeckViewer({ surface = '' }: { surface?: string }) {
         <div>
           <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#5B4BCC] dark:text-[#A59BFF]">
             <Presentation className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Executive Presentation Deck</span>
+            <span>Ansanm DXM Strategic Roadmap Deck</span>
           </div>
           <h2 className="mt-1">Partner Slide Deck — Flip Through Slides or Download</h2>
           <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
-            Interactive slide briefing companion to the Executive Summary ({PRESENTATION_PDF_FILENAME}).
+            24-slide executive presentation companion covering the Four-Pillar Consortium, 120-Day
+            Launch Window, Sovereign DXP Architecture, and Phase 0 Discovery Proposal (
+            {PRESENTATION_PDF_FILENAME}).
           </p>
         </div>
 

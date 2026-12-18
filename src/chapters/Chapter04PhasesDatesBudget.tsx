@@ -1,7 +1,11 @@
 import { CheckCircle2 } from 'lucide-react';
 import { withGlossaryTerms } from '../components/GlossaryText';
 import { PartnerPill } from '../components/logos/PartnerMarks';
-import { DAY_120_GATE_KPIS, FOUR_PHASE_ROADMAP } from '../data/phasesAndTax';
+import {
+  DAY_120_GATE_KPIS,
+  FOUR_PHASE_ROADMAP,
+  PARALLEL_COMMS_CADENCE,
+} from '../data/phasesAndTax';
 import { formatMoney } from '../utils/currency';
 
 export function Chapter04PhasesDatesBudget({
@@ -233,47 +237,51 @@ export function Chapter04PhasesDatesBudget({
           </table>
         </div>
 
-        {/* Modular Comms Pool + Two-Column Blended Capital Architecture */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
-          <div className="dossier-item-card dossier-item-card--magenta">
-            <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentMagenta}`}>
-              Modular Pool (Scoped in Phase 0)
-            </div>
-            <h4 className="ansanm-heading font-extrabold text-base mt-1">
-              Rapid-Learning Storytelling &amp; Comms
-            </h4>
-            <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
-              Funded separately from youth stipends via commercial destination sponsors, diaspora
-              co-investment, or DDA co-marketing—covering Force Four/Heather foreign PR + Ayo Andrew
-              365-day local discovery.
-            </p>
+        {/* Parallel 120-Day Communications Cadence (Immedia PR + Ayo Andrew) */}
+        <div className="mt-7 pt-6 border-t border-slate-200/80 dark:border-[#2A2E4D]">
+          <div className={`text-xs font-extrabold uppercase tracking-[0.08em] mb-3.5 ${accentMagenta}`}>
+            Parallel 120-Day Communications Cadence (Immedia PR + Ayo Andrew • Strictly Non-Partisan)
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 mb-5">
+            {PARALLEL_COMMS_CADENCE.map((stage) => (
+              <div key={stage.window} className="dossier-subcard">
+                <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentCoral}`}>
+                  {stage.window}
+                </div>
+                <div className="ansanm-heading font-extrabold text-sm mt-1">{stage.title}</div>
+                <p className={`text-xs leading-relaxed mt-1.5 ${textSecondary}`}>{stage.detail}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="dossier-item-card dossier-item-card--emerald">
-            <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentEmerald}`}>
-              Column A • Stewardship &amp; Blended Grants
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="dossier-item-card dossier-item-card--emerald">
+              <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentEmerald}`}>
+                Column A • Stewardship, NGOs, Dev Banks &amp; Optional NEP
+              </div>
+              <h4 className="ansanm-heading font-extrabold text-base mt-1">
+                Local Hub, Concierge &amp; MSME Support
+              </h4>
+              <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
+                Sustained by 2-Step Charter Co-Pays, XCD 500–1,350/mo retainers, DDA co-marketing,
+                CEDA EUR 50,000 BRIDGE grants, NGOs, national/regional dev banks (CDB), and optional
+                NEP productive-sector apprenticeships + 2026–2028 Employment Tax Rebate.
+              </p>
             </div>
-            <h4 className="ansanm-heading font-extrabold text-base mt-1">
-              Local Hub, Concierge &amp; MSME Support
-            </h4>
-            <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
-              Sustained by 2-Step Charter Co-Pays, XCD 500–1,350/mo retainers, DDA co-marketing,
-              CEDA EUR 50,000 BRIDGE grants, NGOs, and national/regional development banks (CDB).
-            </p>
-          </div>
 
-          <div className="dossier-item-card dossier-item-card--indigo">
-            <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentIndigo}`}>
-              Column B • Commercial &amp; Equity Capital
+            <div className="dossier-item-card dossier-item-card--indigo">
+              <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentIndigo}`}>
+                Column B • Private &amp; Commercial Capital Only
+              </div>
+              <h4 className="ansanm-heading font-extrabold text-base mt-1">
+                Ansanm DXM Commercial R&amp;D
+              </h4>
+              <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
+                Phase 2 full DXP automation and PayFac enablement funded strictly by USD 75/hr Export
+                Squads (53.3% baseline margin), commercial destination clients, and private
+                equity—never civic, NGO, NEP, or youth grants.
+              </p>
             </div>
-            <h4 className="ansanm-heading font-extrabold text-base mt-1">
-              Ansanm DXM Commercial R&amp;D
-            </h4>
-            <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>
-              Phase 2 full DXP automation and PayFac enablement funded strictly by USD 75/hr Export
-              Squads (53.3% margin), commercial destination clients, and private equity—never youth
-              grants.
-            </p>
           </div>
         </div>
       </div>

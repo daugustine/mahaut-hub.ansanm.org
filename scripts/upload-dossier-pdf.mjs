@@ -5,14 +5,38 @@ import { put } from '@vercel/blob';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEBSITE_DIR = path.resolve(__dirname, '..');
-const DEFAULT_PDF_PATH = path.resolve(
-  WEBSITE_DIR,
-  '..',
-  'docs',
-  'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf'
-);
-const CANONICAL_BLOB_PATHNAME =
-  'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf';
+const DOCS_DIR = path.resolve(WEBSITE_DIR, '..', 'docs');
+
+const DEFAULT_ASSETS = [
+  {
+    label: 'Ansanm DXM Strategic Roadmap Deck (24 Slides)',
+    localPath: path.join(
+      DOCS_DIR,
+      'interactive-dossier-digital-assets',
+      'Ansanm_DXM_Strategic_Roadmap.pdf'
+    ),
+    blobPathname: 'media/Ansanm_DXM_Strategic_Roadmap.pdf',
+    contentType: 'application/pdf',
+    route: '/api/presentation-pdf',
+  },
+  {
+    label: 'Ansanm DXM Overview Video (MP4)',
+    localPath: path.join(DOCS_DIR, 'interactive-dossier-digital-assets', 'Master.mp4'),
+    blobPathname: 'media/Ansanm_DXM_Overview_Video.mp4',
+    contentType: 'video/mp4',
+    route: '/api/overview-video',
+  },
+  {
+    label: 'Master White Paper PDF',
+    localPath: path.join(
+      DOCS_DIR,
+      'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf'
+    ),
+    blobPathname: 'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf',
+    contentType: 'application/pdf',
+    route: '/api/dossier-pdf',
+  },
+];
 
 function loadEnvToken() {
   if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
@@ -34,12 +58,67 @@ function loadEnvToken() {
   return '';
 }
 
+async function uploadSingleAsset(token, item) {
+  const stat = fs.statSync(item.localPath);
+  const sizeMb = (stat.size / (1024 * 1024)).toFixed(2);
+  console.log(`Uploading "${path.basename(item.localPath)}" (${sizeMb} MB) -> ${item.blobPathname}...`);
+
+  const useMultipart = stat.size > 4.5 * 1024 * 1024;
+  /** @type {'private' | 'public'} */
+  let usedAccess = 'private';
+  let result;
+
+  try {
+    result = await put(item.blobPathname, fs.createReadStream(item.localPath), {
+      access: 'private',
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: item.contentType,
+      multipart: useMultipart,
+      token,
+    });
+  } catch (err) {
+    const msg = String(err?.message ?? err);
+    if (/public|access|forbidden/i.test(msg)) {
+      usedAccess = 'public';
+      result = await put(item.blobPathname, fs.createReadStream(item.localPath), {
+        access: 'public',
+        addRandomSuffix: false,
+        allowOverwrite: true,
+        contentType: item.contentType,
+        multipart: useMultipart,
+        token,
+      });
+    } else {
+      throw err;
+    }
+  }
+
+  console.log(`  Uploaded (${usedAccess}) -> ${result.pathname} (served at ${item.route})`);
+}
+
 async function main() {
   const customArg = process.argv[2];
-  const pdfPath = customArg ? path.resolve(process.cwd(), customArg) : DEFAULT_PDF_PATH;
+  const assetsToUpload = customArg
+    ? [
+        {
+          label: path.basename(customArg),
+          localPath: path.resolve(process.cwd(), customArg),
+          blobPathname: customArg.toLowerCase().endsWith('.mp4')
+            ? 'media/Ansanm_DXM_Overview_Video.mp4'
+            : 'media/Ansanm_DXM_Strategic_Roadmap.pdf',
+          contentType: customArg.toLowerCase().endsWith('.mp4')
+            ? 'video/mp4'
+            : 'application/pdf',
+          route: customArg.toLowerCase().endsWith('.mp4')
+            ? '/api/overview-video'
+            : '/api/presentation-pdf',
+        },
+      ]
+    : DEFAULT_ASSETS.filter((item) => fs.existsSync(item.localPath));
 
-  if (!fs.existsSync(pdfPath)) {
-    console.error(`PDF file not found at:\n  ${pdfPath}`);
+  if (assetsToUpload.length === 0) {
+    console.error('No matching local digital assets found to upload.');
     process.exit(1);
   }
 
@@ -49,63 +128,28 @@ async function main() {
       [
         'Missing BLOB_READ_WRITE_TOKEN.',
         '',
-        'Two easy ways to upload the PDF to your Vercel Blob store:',
+        'Two easy ways to upload digital assets to your Vercel Blob store:',
         '',
         'Option A — Browser Upload in Vercel Dashboard (No CLI needed):',
         '  1. Open your project in https://vercel.com/dashboard -> Storage -> click your Blob store.',
-        '  2. Click "Upload" and select:',
-        `     ${pdfPath}`,
-        '  3. Done! The app automatically detects and serves the PDF at /api/dossier-pdf.',
+        '  2. Click "Upload" and select the files in docs/interactive-dossier-digital-assets/:',
+        ...assetsToUpload.map((a) => `     - ${a.localPath}`),
         '',
         'Option B — Upload from this terminal:',
-        '  1. In Vercel Dashboard -> Storage -> your Blob store, copy BLOB_READ_WRITE_TOKEN',
-        '     into website/.env.local (or run: npx vercel login && npx vercel link && npx vercel env pull .env.local).',
-        '  2. Run: npm run upload:pdf',
+        '  1. Copy BLOB_READ_WRITE_TOKEN into website/.env.local (or run: npx vercel env pull .env.local).',
+        '  2. Run: npm run upload:assets',
       ].join('\n')
     );
     process.exit(1);
   }
 
-  const fileBuffer = fs.readFileSync(pdfPath);
-  const sizeMb = (fileBuffer.byteLength / (1024 * 1024)).toFixed(2);
-  console.log(`Uploading "${path.basename(pdfPath)}" (${sizeMb} MB) to Vercel Blob...`);
-
-  /** @type {'private' | 'public'} */
-  let usedAccess = 'private';
-  let result;
-
-  try {
-    result = await put(CANONICAL_BLOB_PATHNAME, fileBuffer, {
-      access: 'private',
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      contentType: 'application/pdf',
-      token,
-    });
-  } catch (err) {
-    const msg = String(err?.message ?? err);
-    if (/public|access|forbidden/i.test(msg)) {
-      usedAccess = 'public';
-      result = await put(CANONICAL_BLOB_PATHNAME, fileBuffer, {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/pdf',
-        token,
-      });
-    } else {
-      throw err;
-    }
+  for (const item of assetsToUpload) {
+    await uploadSingleAsset(token, item);
   }
-
-  console.log('');
-  console.log('Upload complete!');
-  console.log(`  Store Access Mode : ${usedAccess}`);
-  console.log(`  Blob Pathname     : ${result.pathname}`);
-  console.log(`  App Download Route: /api/dossier-pdf (protected by partner modal login)`);
+  console.log('\nAll digital assets uploaded and ready!');
 }
 
 main().catch((err) => {
-  console.error('Failed to upload PDF to Vercel Blob:', err?.message || err);
+  console.error('Failed to upload digital assets to Vercel Blob:', err?.message || err);
   process.exit(1);
 });

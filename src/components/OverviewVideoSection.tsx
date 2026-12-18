@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ExternalLink, FileDown, PlayCircle } from 'lucide-react';
 import {
   PITCH_VIDEO_DOWNLOAD_URL,
@@ -6,6 +7,8 @@ import {
 } from '../data/mediaAssets';
 
 export function OverviewVideoSection({ surface = '' }: { surface?: string }) {
+  const [videoError, setVideoError] = useState(false);
+
   return (
     <section
       className={`dossier-prose dossier-sheet space-y-5 ${surface}`}
@@ -17,10 +20,11 @@ export function OverviewVideoSection({ surface = '' }: { surface?: string }) {
             <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Executive Video Briefing</span>
           </div>
-          <h2 className="mt-1">Watch the Mahaut Hub Overview</h2>
+          <h2 className="mt-1">Watch the Ansanm DXM &amp; Mahaut Experience Overview</h2>
           <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
-            Concise video walkthrough of the post-CBI fiscal context, dual-market cross-subsidy,
-            and 90-day Mahaut pilot ({PITCH_VIDEO_FILENAME}).
+            Executive walkthrough of the four-pillar consortium, 120-day launch window, dual
+            visitor + year-round resident engine, and Phase 0 discovery proposal (
+            {PITCH_VIDEO_FILENAME}).
           </p>
         </div>
 
@@ -46,20 +50,46 @@ export function OverviewVideoSection({ surface = '' }: { surface?: string }) {
       </div>
 
       <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-[#2A2E4D] bg-[#0B0E1E] shadow-md">
-        <video
-          controls
-          preload="metadata"
-          playsInline
-          aria-label="Ansanm Mahaut Executive Overview Video"
-          className="w-full aspect-video block bg-[#0B0E1E]"
-        >
-          <source src={PITCH_VIDEO_URL} type="video/mp4" />
-          Your browser does not support embedded MP4 playback.{' '}
-          <a href={PITCH_VIDEO_URL} target="_blank" rel="noopener noreferrer">
-            Open video directly
-          </a>
-          .
-        </video>
+        {videoError ? (
+          <div className="aspect-video w-full flex flex-col items-center justify-center gap-3 text-center text-slate-200 p-8">
+            <p className="text-sm font-semibold">
+              Unable to stream the overview video inline in this browser context.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <a
+                href={PITCH_VIDEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20"
+              >
+                Open Video in New Tab
+              </a>
+              <a
+                href={PITCH_VIDEO_DOWNLOAD_URL}
+                download={PITCH_VIDEO_FILENAME}
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-[#5B4BCC] text-white"
+              >
+                Download Video MP4
+              </a>
+            </div>
+          </div>
+        ) : (
+          <video
+            controls
+            preload="metadata"
+            playsInline
+            onError={() => setVideoError(true)}
+            aria-label="Ansanm DXM & The Mahaut Experience Executive Overview Video"
+            className="w-full aspect-video block bg-[#0B0E1E]"
+          >
+            <source src={PITCH_VIDEO_URL} type="video/mp4" />
+            Your browser does not support embedded MP4 playback.{' '}
+            <a href={PITCH_VIDEO_URL} target="_blank" rel="noopener noreferrer">
+              Open video directly
+            </a>
+            .
+          </video>
+        )}
       </div>
     </section>
   );

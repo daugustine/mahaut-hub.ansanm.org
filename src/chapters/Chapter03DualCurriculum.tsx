@@ -49,7 +49,7 @@ export function Chapter03DualCurriculum({
             <p className={`text-sm sm:text-[0.95rem] leading-[1.72] mt-2 max-w-3xl ${textSecondary}`}>
               Funded strictly by <strong>private, commercial, investor, or anchor-sponsor
               capital</strong> (never Mahaut youth training grants), capped at{' '}
-              <strong>{formatMoney(15000, currencyMode)}</strong> all-in with a clean{' '}
+              <strong>{formatMoney(16500, currencyMode)}</strong> all-in with a clean{' '}
               <strong>No-Obligation Go / Pivot / Stop Gate</strong> at Day 15.
             </p>
           </div>
@@ -76,18 +76,19 @@ export function Chapter03DualCurriculum({
         <div className={`rounded-2xl p-5 border mb-6 ${elevatedSurface}`}>
           <div className="flex flex-col sm:flex-row sm:justify-between gap-1.5 text-sm font-bold mb-2.5">
             <span>
-              Actual Receipted On-Island Expenses (Flights aligned w/ Barbados + Per Diem + 4WD)
+              Actual Receipted On-Island Expenses (Travel up to $1.5k + Per Diem up to $1.5k + 4WD
+              up to $1.5k)
             </span>
             <span className={accentCoral}>
               {formatMoney(phase0Model.cappedExpensesUsd, currencyMode)} (Cap:{' '}
-              {formatMoney(3000, currencyMode, true)})
+              {formatMoney(4500, currencyMode, true)})
             </span>
           </div>
           <input
             type="range"
             aria-label="Estimated actual receipted expenses in USD"
             min={0}
-            max={3000}
+            max={4500}
             step={250}
             value={phase0ExpensesUsd}
             onChange={(e) => setPhase0ExpensesUsd(Number(e.target.value))}
@@ -150,10 +151,11 @@ export function Chapter03DualCurriculum({
           <ShieldCheck className={`w-5 h-5 shrink-0 mt-0.5 ${accentEmerald}`} />
           <div className={`text-sm leading-[1.7] ${textSecondary}`}>
             <strong>Optional Modular Comms &amp; Cultural Add-On:</strong> Dedicated Phase 0 hours
-            for <strong>Ayodele &ldquo;Ayo&rdquo; Andrew</strong> (local resident discovery &amp; cultural
-            messaging) and <strong>Heather / Force Four’s travel-trade PR team</strong>{' '}
-            (foreign-market storytelling &amp; government relations) can be added via a fixed-fee
-            addendum in Phase 0 or activated directly inside the Phase 1 storytelling pool.
+            for <strong>Heather Kirk (Immedia PR)</strong> (travel-trade &amp; three-audience
+            communications framework, DDA/ministry alignment) and{' '}
+            <strong>Ayodele &ldquo;Ayo&rdquo; Andrew</strong> (local resident discovery &amp;
+            community engagement) can be added via a fixed-fee addendum in Phase 0 or activated
+            directly inside the Phase 1 parallel 120-day communications pool.
           </div>
         </div>
       </div>

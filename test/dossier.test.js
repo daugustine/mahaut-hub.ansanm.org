@@ -14,6 +14,8 @@ let server,
   article,
   app,
   simulators,
+  videoSection,
+  deckSection,
   ch00,
   ch01,
   ch02Mod,
@@ -35,6 +37,8 @@ before(async () => {
   glossary = await server.ssrLoadModule('/src/data/glossary.ts');
   simulators = await server.ssrLoadModule('/src/utils/simulators.ts');
   ({ DossierArticle: article } = await server.ssrLoadModule('/src/components/DossierArticle.tsx'));
+  ({ OverviewVideoSection: videoSection } = await server.ssrLoadModule('/src/components/OverviewVideoSection.tsx'));
+  ({ PresentationDeckViewer: deckSection } = await server.ssrLoadModule('/src/components/PresentationDeckViewer.tsx'));
   ({ Chapter00ExecSummary: ch00 } = await server.ssrLoadModule('/src/chapters/Chapter00ExecSummary.tsx'));
   ({ Chapter01MsmeRemoteBalance: ch01 } = await server.ssrLoadModule('/src/chapters/Chapter01MsmeRemoteBalance.tsx'));
   ch02Mod = await server.ssrLoadModule('/src/chapters/Chapter02CoalitionEsoDeals.tsx');
@@ -79,17 +83,21 @@ test('all 8 Ansanm DXM dossier sections render cleanly with visual flow diagram,
 
   const intro = render('exec-summary');
   assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>Ansanm DXM<\/button>/);
+  assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>Immedia PR<\/button>/);
   assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>CEDA<\/button>/);
-  assert.match(renderText('exec-summary'), /USD 15,000/);
-  assert.match(renderText('exec-summary'), /Force Four Management/);
+  assert.doesNotMatch(intro, /data-overview-video|data-presentation-deck|<video/);
+  assert.match(renderText('exec-summary'), /USD 16,500/);
+  assert.match(renderText('exec-summary'), /Immedia PR \(Heather Kirk\)/);
 
   const part2 = render('ansanm-dxm-architecture');
   assert.match(part2, /data-dxm-flow-diagram="true"/);
   assert.match(part2, /<br\s*\/?>/);
+  assert.match(renderText('ansanm-dxm-architecture'), /Why Not Just Use ChatGPT/);
 
   const phase0 = render('phase-0-discovery');
   assert.equal((phase0.match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>/g) ?? []).length, 9);
-  assert.match(renderText('phase-0-discovery'), /USD 15,000/);
+  assert.match(renderText('phase-0-discovery'), /USD 16,500/);
+  assert.match(renderText('phase-0-discovery'), /USD 4,500/);
 
   const part5 = render('phases-budget-roadmap');
   const part5Tables = [...part5.matchAll(/<tbody>[\s\S]*?<\/tbody>/g)].map(
@@ -102,20 +110,29 @@ test('all 8 Ansanm DXM dossier sections render cleanly with visual flow diagram,
   const appendices = renderText('appendices-underwriting');
   assert.match(appendices, /USD 21,940\/mo/);
   assert.match(appendices, /51\.6%/);
-  assert.match(appendices, /Bar Harbor, Maine/);
-  assert.match(appendices, /Sintra, Portugal/);
+  assert.match(appendices, /56\.2%/);
+  assert.match(appendices, /Employment Tax Rebate/);
+  assert.doesNotMatch(appendices, /Bar Harbor|Sintra/);
 
   const appHtml = renderToStaticMarkup(createElement(app));
   assert.match(appHtml, /role="radiogroup"/);
   const radioValues = [
     ...appHtml.matchAll(/<input type="radio"[^>]*name="chapter-view-exec-summary"[^>]*value="([^"]+)"/g),
   ].map((m) => m[1]);
-  assert.deepEqual(radioValues, ['read', 'tool']);
+  assert.deepEqual(radioValues, ['video', 'deck', 'read', 'tool']);
+  assert.match(appHtml, /data-overview-video="true"/);
+
+  const videoMarkup = renderToStaticMarkup(createElement(videoSection));
+  assert.match(videoMarkup, /\/api\/overview-video/);
+
+  const deckMarkup = renderToStaticMarkup(createElement(deckSection));
+  assert.match(deckMarkup, /data-presentation-deck="true"/);
+  assert.match(deckMarkup, /Ansanm_DXM_Strategic_Roadmap\.pdf/);
 });
 
-test('interactive simulators and chapter tools match Appendix D glossary and financial baselines', () => {
+test('interactive simulators and chapter tools match Appendix D 21-term glossary and NEP/Phase 0 baselines', () => {
   const { glossaryMatches, GLOSSARY_ITEMS } = glossary;
-  assert.equal(GLOSSARY_ITEMS.length, 19);
+  assert.equal(GLOSSARY_ITEMS.length, 21);
   for (const entry of GLOSSARY_ITEMS) {
     const [match] = glossaryMatches(entry.term);
     assert.equal(match.word, entry.term);
@@ -125,24 +142,38 @@ test('interactive simulators and chapter tools match Appendix D glossary and fin
 
   const matches = [
     ...glossaryMatches(
-      'Check Ansanm DXM, DXP, Ansanm COS, Shop DM Pay, PowerTranz, PayFac, CEDA and BCCI; not CEDAR, cos or mfa.'
+      'Check Ansanm DXM, DXP, Immedia PR, Heather Kirk, NEP, Employment Tax Rebate, Shop DM Pay, PowerTranz, PayFac, CEDA and BCCI; not CEDAR, cos, nep or mfa.'
     ),
   ];
   assert.deepEqual(
     matches.map((m) => m.word),
-    ['Ansanm DXM', 'DXP', 'Ansanm COS', 'Shop DM Pay', 'PowerTranz', 'PayFac', 'CEDA', 'BCCI']
+    [
+      'Ansanm DXM',
+      'DXP',
+      'Immedia PR',
+      'Heather Kirk',
+      'NEP',
+      'Employment Tax Rebate',
+      'Shop DM Pay',
+      'PowerTranz',
+      'PayFac',
+      'CEDA',
+      'BCCI',
+    ]
   );
   assert.equal(matches[0].entry, matches[1].entry);
-  assert.equal(matches[3].entry, matches[4].entry);
+  assert.equal(matches[2].entry, matches[3].entry);
+  assert.equal(matches[4].entry, matches[5].entry);
+  assert.equal(matches[6].entry, matches[7].entry);
 
-  const p0Cash = simulators.calculatePhase0Discovery(false, 3000);
-  assert.equal(p0Cash.totalCashOutlayUsd, 15000);
+  const p0Cash = simulators.calculatePhase0Discovery(false, 4500);
+  assert.equal(p0Cash.totalCashOutlayUsd, 16500);
   assert.equal(p0Cash.kickoffTrancheUsd, 6000);
-  assert.equal(p0Cash.completionTrancheUsd, 9000);
+  assert.equal(p0Cash.completionTrancheUsd, 10500);
   assert.equal(p0Cash.phase2ArchitectureCreditUsd, 3000);
 
-  const p0Equity = simulators.calculatePhase0Discovery(true, 2500);
-  assert.equal(p0Equity.totalCashOutlayUsd, 8500);
+  const p0Equity = simulators.calculatePhase0Discovery(true, 3000);
+  assert.equal(p0Equity.totalCashOutlayUsd, 9000);
   assert.equal(p0Equity.kickoffTrancheUsd, 3000);
 
   const p1Lean = simulators.calculatePhase1Budget(false);
@@ -150,10 +181,20 @@ test('interactive simulators and chapter tools match Appendix D glossary and fin
   assert.equal(p1Lean.totalNet, 20000);
   assert.equal(p1Turnkey.totalNet, 45000);
 
-  const econ = simulators.calculateEconSim(2, 68, 10);
-  assert.equal(econ.totalRevenue, 21940);
-  assert.equal(econ.totalGrossMargin, 11313);
-  assert.equal(econ.netOperatingSurplus, 13);
+  const econBase = simulators.calculateEconSim(2, 68, 10, 'NONE');
+  assert.equal(econBase.totalRevenue, 21940);
+  assert.equal(econBase.totalGrossMargin, 11313);
+  assert.equal(econBase.netOperatingSurplus, 13);
+  assert.equal(Math.round(econBase.breakEvenUtilizationPct), 68);
+
+  const econNep50 = simulators.calculateEconSim(2, 68, 10, 'SPLIT_50_50');
+  assert.equal(econNep50.nepMonthlyUplift, 1500);
+  assert.equal(econNep50.netOperatingSurplus, 1513);
+  assert.equal(econNep50.breakEvenUtilizationPct.toFixed(1), '56.2');
+
+  const econNepMax = simulators.calculateEconSim(2, 68, 10, 'MAX_BUFFER');
+  assert.equal(econNepMax.nepMonthlyUplift, 3000);
+  assert.equal(econNepMax.breakEvenUtilizationPct.toFixed(1), '44.5');
 
   const baseProps = {
     isDark: false,
@@ -197,7 +238,7 @@ test('interactive simulators and chapter tools match Appendix D glossary and fin
         ...baseProps,
         convertDennisFee: false,
         setConvertDennisFee: () => {},
-        phase0ExpensesUsd: 3000,
+        phase0ExpensesUsd: 4500,
         setPhase0ExpensesUsd: () => {},
         phase0Model: p0Cash,
       })
@@ -213,7 +254,7 @@ test('interactive simulators and chapter tools match Appendix D glossary and fin
         setIncludeIdealModule: () => {},
       })
     ),
-    /Four-Phase Execution Roadmap/
+    /Parallel 120-Day Communications Cadence/
   );
   assert.match(
     renderToStaticMarkup(
@@ -240,14 +281,16 @@ test('interactive simulators and chapter tools match Appendix D glossary and fin
         setPodUtilization: () => {},
         localRetainerCount: 10,
         setLocalRetainerCount: () => {},
-        econSim: econ,
+        nepMode: 'SPLIT_50_50',
+        setNepMode: () => {},
+        econSim: econNep50,
       })
     ),
-    /USD 21,940\/mo/
+    /56\.2%/
   );
   assert.match(
     renderToStaticMarkup(createElement(ch07, baseProps)),
-    /Strategic Alliance Principals/
+    /The Four-Pillar Consortium/
   );
   assert.match(
     renderToStaticMarkup(
@@ -260,6 +303,6 @@ test('interactive simulators and chapter tools match Appendix D glossary and fin
         filteredGlossary: GLOSSARY_ITEMS,
       })
     ),
-    /19 Curated Executive Definitions/
+    /21 Curated Executive Definitions/
   );
 });

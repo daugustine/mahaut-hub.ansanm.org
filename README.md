@@ -1,6 +1,6 @@
 # From Mahaut, With Love: Ansanm DXM & The Mahaut Experience (`website/`)
 
-The interactive website presents the December 17, 2026 Multi-Stakeholder [Ansanm Mahaut Hub Dossier](<../docs/Ansanm Mahaut Hub Dossier.md>)—covering the **Executive Summary**, **Parts 1–5** (*Strategic Context*, *Ansanm DXM & Progressive DXP Architecture atop Sovereign Ansanm COS*, *The Strategic Alliance with Force Four Management*, *Phase 0 USD 15,000 Fixed-Fee Discovery Proposal*, and *120-Day Delivery & Ring-Fenced Phase 1 Hub Budget*), and **Appendices A–D** (*Phase 2 Unit Economics*, *5-Circle Demand Pipeline*, *2027 10% Flat-Tax & 1:3 Understudy Advantage*, and the *19-Entry Curated Executive Glossary*). Interactive calculators and explorers sit alongside each section.
+The interactive website presents the December 18, 2026 Multi-Stakeholder [Ansanm Mahaut Hub Dossier](<../docs/Ansanm Mahaut Hub Dossier.md>)—covering the **Executive Summary** (with embedded **Overview Video** `Master.mp4` and interactive **24-Slide Strategic Roadmap Deck** `Ansanm_DXM_Strategic_Roadmap.pdf`), **Parts 1–5** (*Strategic Context*, *Ansanm DXM & Progressive DXP Architecture atop Sovereign Ansanm COS*, *The Four-Pillar Consortium with Force Four Management & Immedia PR*, *Phase 0 USD 16,500 Fixed-Fee Discovery Proposal*, and *120-Day Delivery, Parallel Communications Cadence & Ring-Fenced Phase 1 Hub Budget*), and **Appendices A–D** (*Phase 2 Unit Economics & NEP Productive-Sector Sensitivity*, *5-Circle Demand Pipeline*, *2027 10% Flat-Tax & 1:3 Understudy Advantage*, and the *21-Entry Curated Executive Glossary*). Interactive calculators and explorers sit alongside each section.
 
 ### Updating the dossier
 
@@ -88,28 +88,28 @@ src/
 │       ├── AmbientBackdrop.tsx                # Fixed blurred floating purple & coral/blue radial orbs
 │       ├── TopExecutiveBar.tsx                # Sticky backdrop-blur header, USD+XCD/USD/XCD toggle, Glossary, Theme & Sign-Out
 │       ├── LoginModal.tsx                     # Ansanm-styled modal login dialog for partner sign-in & session switching
-│       ├── ChapterSidebar.tsx                 # Chapter navigation + live two-tier budget snapshot & Dossier PDF download
+│       ├── ChapterSidebar.tsx                 # Chapter navigation + Phase 0 (USD 16.5k) & Phase 1 (USD 20k/45k) snapshot
 │       ├── ChapterHeroHeader.tsx              # Section pill, Nunito display title, and subtitle card
 │       ├── ChapterStepper.tsx                 # Bottom Previous / Next pill navigation
-│       └── GlossaryDrawer.tsx                 # Slide-over modal drawer for searching/filtering 57 glossary terms
+│       └── GlossaryDrawer.tsx                 # Slide-over modal drawer for searching/filtering 21 glossary terms
 ├── data/
 │   ├── dossier.md / dossier.ts                # Manuscript and parsed sections, tables and glossary
 │   ├── chapters.ts                            # Sections 00–07, navigation labels & Lucide icons
-│   ├── mediaAssets.ts                         # Vercel Blob URLs & filenames for Dossier PDF, Video & Slide Deck
-│   ├── coalitionAndDeals.ts                   # CEDA empirical chart data, Orbtronics tracks, 5 Deal Circles & 34-org directory
+│   ├── mediaAssets.ts                         # Protected media endpoints for Overview Video, 24-Slide Deck & PDF
+│   ├── coalitionAndDeals.ts                   # CEDA empirical chart data, Mahaut 120-day assets, 4-Pillar Consortium & 5 Deal Circles
 │   ├── curricula.ts                           # Structured Track A (Youth Builders) & Track B (MSME Owners) reference data
-│   ├── phasesAndTax.ts                        # Reconciled 2027–2028 phases & 5-jurisdiction tax rules
+│   ├── phasesAndTax.ts                        # Phase 0 deliverables, 120-day comms cadence, 4-phase roadmap & tax rules
 │   └── glossary.ts                            # Glossary aliases and whole-term matching
 └── chapters/
-    ├── Chapter00ExecSummary.tsx               # Pilot at a Glance snapshot and two-layer partner backbone
-    ├── Chapter01MsmeRemoteBalance.tsx         # CEDA Recharts horizontal bar chart + Export/Local cross-subsidy slider
-    ├── Chapter02CoalitionEsoDeals.tsx         # 5 Deal Circles, 3 Standardized Packages & 34-org search/filter
-    ├── Chapter03DualCurriculum.tsx            # Both Tracks / Track A: Youth Builders / Track B: Business Owners switcher
-    ├── Chapter04PhasesDatesBudget.tsx         # Optional +USD 25k Ideal Capacity toggle and two-tier budget table
+    ├── Chapter00ExecSummary.tsx               # 120-Day Launch Snapshot, 4 DXM pillars & consortium backbone
+    ├── Chapter01MsmeRemoteBalance.tsx         # Dual demand engines, 15-community Mahaut assets, CEDA chart & cross-subsidy slider
+    ├── Chapter02CoalitionEsoDeals.tsx         # DXM vs. ChatGPT moat, 3-tier readiness explorer & 5-Circle Deal Pipeline
+    ├── Chapter03DualCurriculum.tsx            # Phase 0 Fee & Tranche Modeler (USD 16,500 ceiling) + 6 Day-15 deliverables
+    ├── Chapter04PhasesDatesBudget.tsx         # Phase 1 Hub budget comparator, 120-day parallel comms cadence & Day-120 gates
     ├── Chapter05FintechTaxMentors.tsx         # Work Permit vs. WIN Visa switch + 10% Flat-Tax Recharts simulator
-    ├── Chapter06UnitEconomics.tsx             # 3-slider export pod, utilization & SME retainer Unit Economics Lab
-    ├── Chapter07TeamGovernance.tsx            # Supplementary team profiles and portraits
-    └── Chapter08ExecutiveGlossary.tsx         # Full-page searchable & filterable 57-term glossary ledger
+    ├── Chapter06UnitEconomics.tsx             # Phase 2 Unit Economics & 3-mode NEP Productive-Sector Sensitivity Lab
+    ├── Chapter07TeamGovernance.tsx            # Four-Pillar Consortium filter (Force Four, Immedia PR, Ayo, Ansanm) & firewalls
+    └── Chapter08ExecutiveGlossary.tsx         # Full-page searchable & filterable 21-term glossary ledger
 ```
 
 ---
@@ -133,11 +133,11 @@ src/
 ## Interactive Mechanics
 
 - **Currency (`DUAL` | `USD` | `XCD`):** The top-bar control changes calculator and budget displays at the fixed `XCD 2.70 = USD 1.00` peg. Manuscript figures and glossary definitions keep their authored currency labels.
-- **Two-Tier On-Island Phase 1 Budget (`USD 20k` Lean Core / `USD 45k` Ideal Full):** Preserves the `USD 28,000` gross minus `USD 8,000` pre-committed client contracts = `USD 20,000 (XCD 54,000)` Lean Core net ask (`USD 0` founder draw, `USD 0` off-island conference hotel grant cost), with an interactive toggle for the optional `+USD 25,000 (XCD 67,500)` Ideal Module (`up to USD 10,000` partial founder support at identical `USD 125/hr` notional FMV parity with Lead Architect Jovan Alleyne—incentivizing maximum unpaid sweat under Slicing Pie Dynamic Equity—plus `USD 9,000` bilingual curriculum/playbook engineering and `USD 6,000` expanded contingency).
+- **Executive Summary Media & Views (`Overview Video` | `Slide Deck` | `Read Dossier` | `120-Day Launch Snapshot`):** Streams `Master.mp4` (`/api/overview-video` with HTTP `Range` support) and renders all 24 slides of `Ansanm_DXM_Strategic_Roadmap.pdf` (`/api/presentation-pdf`) behind the partner modal login gate (from Vercel Blob in cloud or `../docs/interactive-dossier-digital-assets/` locally).
+- **Phase 0 Discovery Modeler (`USD 16,500` Ceiling) & Ring-Fenced Phase 1 Hub Budget (`USD 20k` Lean Core / `USD 45k` Turnkey):** Models the `USD 12,000` fixed consulting fee (`USD 6,000` Greg Albrecht + `USD 6,000` Dennis Augustine, with optional Dynamic Equity conversion) + up to `USD 4,500` capped receipted expenses (`USD 1,500` travel + `USD 1,500` per diem + `USD 1,500` 4WD) alongside the ring-fenced Phase 1 Hub budget and 4-stage parallel 120-day communications cadence.
 - **Interactive Simulators & Controls:**
-  - *Chapter 01 Cross-Subsidy Slider:* Allocates 333 monthly Squad hours (~1,000 builder hours across 3 pods; `30%–85%` export at `USD 75/hr` Squad rate vs. local Dominican SMEs) and computes quarterly local MSME upgrades (`~8–10/qtr` at `65%–70%` export) and gross margin against `USD 11,300/mo` lean fixed hub overhead.
-  - *Chapter 02 Concentric Deal Filter & Collapsible 34-Org Appendix:* Filters across 5 Deal Circles and expands/searches all 34 ecosystem entities on demand.
-  - *Chapter 03 Dual Curriculum Switcher:* Toggles Side-by-Side, Builders Only, or MSME Clients Only tracks.
-  - *Chapter 05 2027 10% Flat-Tax & 1:3 Understudy Simulator:* Compares Specialist Work Permit (`~USD 295/yr`, paired with a mandatory `1:3` Dominican Youth Understudy Plan) vs. WIN 18-month visa across 5 origins (`Canada`, `UK`, `EU`, `US`, `Local Dominican`).
-  - *Chapter 04 Unit Economics Lab:* Varies export pod count, utilization and local SME retainers to test hub break-even.
-- **Glossary access:** Section 07, the top-bar drawer, and inline tooltips share all 57 definitions from the manuscript.
+  - *Part 1 Demand & Cross-Subsidy Explorer:* Models the two reinforcing demand engines (stay-over visitors + 365-day local residents), all 15 Mahaut communities, the 759-MSME CEDA baseline, and export-to-local pod allocation.
+  - *Part 2 DXM Explorer:* Contrasts live sovereign `Ansanm COS`, the 4-point moat over static AI chatbots (*"Why Not Just Use ChatGPT?"*), and the 3-tier participation readiness model.
+  - *Part 3 Four-Pillar Consortium Filter:* Filters across Force Four Management (Greg Albrecht), Immedia PR (Heather Kirk), Ayodele "Ayo" Andrew, and the Sovereign Tech & CDFA Fintech bench alongside both non-partisan and conflict firewalls.
+  - *Appendices A–C Underwriting Labs:* Interactive `Unit Economics & NEP Lab` (testing `Baseline: Zero NEP Subsidy` at `68.0%` break-even utilization vs. `Recommended 50/50 Top-Up + Margin Boost` at `56.2%` break-even utilization and `Max Margin Buffer` at `44.5%`), `5-Circle Deal Pipeline`, and `2027 10% Tax Simulator`.
+- **Glossary access:** Appendix D, the top-bar drawer, and inline tooltips share all 21 curated definitions from the manuscript.

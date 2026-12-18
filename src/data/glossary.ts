@@ -65,12 +65,28 @@ const aliases: Record<string, string[]> = {
     'Permanent Establishment',
   ],
   'EU Cooperative Tax Whitelist': ['EU tax-whitelist', 'EU tax whitelist'],
+  'Force Four Management & Immedia PR': [
+    'Force Four Management',
+    'Force Four',
+    'Immedia PR',
+    'Heather Kirk',
+    'Greg Albrecht',
+    'BTMI',
+    'Barbados Tourism Marketing Inc.',
+    'Carib Padel',
+  ],
   'Human Firewall': ['MFA', 'multi-factor authentication'],
   'Independent 3-Person Panel & Day-120 Audit': [
     'Independent 3-Person Selection Panel',
     'Independent 3-Person Panel',
     'Independent Day-120 Audit',
     'Day-120 Audit',
+  ],
+  'NEP & 2026–2028 Employment Tax Rebate': [
+    'National Employment Programme',
+    'NEP',
+    '2026–2028 Employment Tax Rebate',
+    'Employment Tax Rebate',
   ],
   PayFac: ['Payment Facilitator', 'Payment Facilitation'],
   'Shop DM Pay & PowerTranz': ['Shop DM Pay', 'Shop DM', 'PowerTranz', 'IIPS', 'BimPay'],
@@ -107,7 +123,7 @@ const termPattern = new RegExp(
 export function* glossaryMatches(text: string) {
   for (const match of text.matchAll(termPattern)) {
     const word = match[0];
-    if (/^(cos|mfa|eor)$/i.test(word) && word !== word.toUpperCase()) continue;
+    if (/^(cos|mfa|eor|nep)$/i.test(word) && word !== word.toUpperCase()) continue;
     yield { index: match.index, word, entry: byName.get(word.toLowerCase())! };
   }
 }

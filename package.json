@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host",
     "upload:pdf": "node scripts/upload-dossier-pdf.mjs",
+    "upload:assets": "node scripts/upload-dossier-pdf.mjs",
     "test": "node --test test/site-access.test.js test/dossier.test.js"
   },
   "dependencies": {

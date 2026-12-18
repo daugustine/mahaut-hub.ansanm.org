@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShieldAlert } from 'lucide-react';
+import { ShieldAlert, ShieldCheck } from 'lucide-react';
 import { withGlossaryTerms } from '../components/GlossaryText';
 import { AnsanmLogo } from '../components/logos/AnsanmLogo';
 import { CdfaLogo } from '../components/logos/CdfaLogo';
@@ -7,11 +7,11 @@ import { PartnerPill } from '../components/logos/PartnerMarks';
 import { ALLIANCE_BENCH } from '../data/coalitionAndDeals';
 
 const PILLAR_FILTERS = [
-  ['ALL', 'All 4 Alliance Pillars'],
-  ['CONSULTING_PR', 'Destination & Foreign PR'],
-  ['CULTURE_LOCAL', '365-Day Local Culture'],
-  ['TECH_FINTECH', 'DXP, COS & Fintech Rails'],
-  ['HOSPITALITY_GOV', 'Ecosystem & Security'],
+  ['ALL', 'All 4 Consortium Pillars'],
+  ['STRATEGY', 'Pillar 1: Force Four Strategy'],
+  ['TRAVEL_TRADE', 'Pillar 2: Immedia PR Travel Trade'],
+  ['CULTURE_LOCAL', 'Pillar 3: Local Culture & Trust'],
+  ['TECH_FINTECH', 'Pillar 4: Sovereign Tech & Rails'],
 ] as const;
 
 export function Chapter07TeamGovernance({
@@ -38,10 +38,10 @@ export function Chapter07TeamGovernance({
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
           <div>
             <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
-              Ansanm × Force Four Management • Cultural, Fintech &amp; Engineering Bench
+              Ansanm × Force Four Management × Immedia PR × Dominican Cultural &amp; Fintech Leaders
             </span>
             <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
-              Strategic Alliance Principals &amp; Pan-Caribbean Advisors
+              The Four-Pillar Consortium &amp; Pan-Caribbean Advisory Bench
             </h3>
           </div>
 
@@ -142,15 +142,28 @@ export function Chapter07TeamGovernance({
           </div>
         </div>
 
-        {/* Universal Sponsor & Partner Conflict Firewall */}
-        <div className="dossier-item-card dossier-item-card--coral mt-5 flex items-start gap-3">
-          <ShieldAlert className={`w-5 h-5 shrink-0 mt-0.5 ${accentCoral}`} />
-          <div className={`text-sm leading-[1.72] ${textSecondary}`}>
-            <strong>Universal Sponsor &amp; Partner Conflict Firewall:</strong> Any enterprise owned
-            by or affiliated with an investor, funding partner, corporate sponsor, or public
-            officeholder participates strictly as a full-rate commercial buyer or uncompensated
-            mentor—never occupying subsidized XCD 2,700 local MSME pilot slots (reserved 100% for
-            independent businesses selected by the Independent 3-Person Selection Panel).
+        {/* Governance & Communications Independence Firewalls */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-5">
+          <div className="dossier-item-card dossier-item-card--emerald flex items-start gap-3">
+            <ShieldCheck className={`w-5 h-5 shrink-0 mt-0.5 ${accentEmerald}`} />
+            <div className={`text-sm leading-[1.72] ${textSecondary}`}>
+              <strong>1. Communications Distinct From Political Streams:</strong> All
+              economic-development and destination communications remain strictly separate from
+              partisan or constituency political streams—protecting{' '}
+              <strong>Credibility</strong> (with tour operators, media &amp; dev-bank funders),{' '}
+              <strong>Durability</strong> (across election cycles), and <strong>Inclusion</strong>{' '}
+              (so businesses &amp; residents of every political view feel ownership).
+            </div>
+          </div>
+
+          <div className="dossier-item-card dossier-item-card--coral flex items-start gap-3">
+            <ShieldAlert className={`w-5 h-5 shrink-0 mt-0.5 ${accentCoral}`} />
+            <div className={`text-sm leading-[1.72] ${textSecondary}`}>
+              <strong>2. Universal Sponsor &amp; Partner Conflict Firewall:</strong> Any enterprise
+              owned by or affiliated with an investor, funding partner, corporate sponsor, or public
+              officeholder participates strictly as a full-rate commercial buyer or uncompensated
+              mentor—never occupying subsidized XCD 2,700 local MSME pilot slots.
+            </div>
           </div>
         </div>
       </div>

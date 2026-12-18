@@ -22,21 +22,21 @@ export interface Phase0DiscoveryModel {
 
 export function calculatePhase0Discovery(
   convertDennisFeeToEquity = false,
-  estimatedExpensesUsd = 3000
+  estimatedExpensesUsd = 4500
 ): Phase0DiscoveryModel {
-  const gregFeeUsd = 6000; // USD 100/hr * 60 hrs fixed
+  const gregFeeUsd = 6000; // USD 100/hr * 60 hrs fixed (Force Four Management)
   const dennisFeeUsd = 6000; // USD 100/hr * 60 hrs fixed (cash or Dynamic Equity / Phase 2 credit)
   const fixedConsultingTotalUsd = gregFeeUsd + dennisFeeUsd; // USD 12,000
   const cashConsultingFeesUsd = convertDennisFeeToEquity
     ? gregFeeUsd
     : fixedConsultingTotalUsd;
   const equityOrCreditConvertedUsd = convertDennisFeeToEquity ? dennisFeeUsd : 0;
-  const cappedExpensesUsd = Math.max(0, Math.min(3000, Math.round(estimatedExpensesUsd)));
+  const cappedExpensesUsd = Math.max(0, Math.min(4500, Math.round(estimatedExpensesUsd)));
   const kickoffTrancheUsd = Math.round(cashConsultingFeesUsd * 0.5);
   const completionTrancheUsd =
     cashConsultingFeesUsd - kickoffTrancheUsd + cappedExpensesUsd;
   const totalCashOutlayUsd = cashConsultingFeesUsd + cappedExpensesUsd;
-  const allInCeilingUsd = 15000;
+  const allInCeilingUsd = 16500; // USD 12,000 fixed fee + up to USD 4,500 capped receipted expenses
   const phase2ArchitectureCreditUsd = 3000; // 25% of USD 12,000 consulting fees if Phase 2 authorized within 60 days of Phase 1 audit
 
   return {
@@ -176,24 +176,39 @@ export function calculateTaxSim(selectedJurisdiction: string, mentorCompUsd: num
   };
 }
 
+export type NepMode = 'NONE' | 'SPLIT_50_50' | 'MAX_BUFFER';
+
 export function calculateEconSim(
   activeExportPods: number,
   podUtilization: number,
-  localRetainerCount: number
+  localRetainerCount: number,
+  nepMode: NepMode = 'NONE'
 ) {
-  // Appendix A: 2 pods @ 68% = 218 Squad-hrs/mo * USD 75/hr = USD 16,320/mo (53.3% margin = USD 8,704/mo)
+  // Appendix A.1: 2 pods @ 68% = 218 Squad-hrs/mo * USD 75/hr = USD 16,320/mo (53.3% margin = USD 8,704/mo)
   const squadHoursPerPodAt100 = 160;
   const rawExportSquadHrs = activeExportPods * squadHoursPerPodAt100 * (podUtilization / 100);
   const billableExportHrs = Math.round(rawExportSquadHrs);
   const exportRevenue = Math.round(rawExportSquadHrs * 75);
-  const exportDeliveryCost = Math.round(rawExportSquadHrs * 35);
-  const exportGrossMargin = exportRevenue - exportDeliveryCost;
+  const baseExportDeliveryCost = Math.round(rawExportSquadHrs * 35);
 
-  // Appendix A row 2: ~8 local upgrades/qtr (USD 2,620/mo billing, 28.6% margin = USD 749/mo)
+  // Appendix A.2: Optional NEP productive-sector apprentice co-funding (USD 1,500/mo [XCD 4,050/mo] per 3-person pod)
+  const nepOffsetPerPod =
+    nepMode === 'SPLIT_50_50' ? 750 : nepMode === 'MAX_BUFFER' ? 1500 : 0;
+  const nepMonthlyUplift = activeExportPods * nepOffsetPerPod;
+  const netExportDeliveryCost = Math.max(0, baseExportDeliveryCost - nepMonthlyUplift);
+  const exportGrossMargin = exportRevenue - netExportDeliveryCost;
+  const exportMarginPct =
+    exportRevenue > 0 ? (exportGrossMargin / exportRevenue) * 100 : 0;
+  const netPodCostPerSquadHr =
+    rawExportSquadHrs > 0
+      ? Math.max(0, 35 - nepMonthlyUplift / rawExportSquadHrs)
+      : 35;
+
+  // Appendix A.1 row 2: ~8 local upgrades/qtr (USD 2,620/mo billing, 28.6% margin = USD 749/mo)
   const localSprintBaselineRev = 2620;
   const localSprintBaselineMargin = 749;
 
-  // Appendix A row 3: active local retainers @ blended USD 300/mo (XCD 810/mo), 62.0% margin
+  // Appendix A.1 row 3: active local retainers @ blended USD 300/mo (XCD 810/mo), 62.0% margin
   const localRetainerRev = localRetainerCount * 300;
   const localRetainerMargin = Math.round(localRetainerRev * 0.62);
 
@@ -207,7 +222,32 @@ export function calculateEconSim(
   const youthCredentialPool =
     netOperatingSurplus > 0 ? Math.round(netOperatingSurplus * 0.22) : 0;
 
+  // Dynamic break-even utilization % across active export pods (68.0% baseline -> 56.2% 50/50 NEP -> 44.5% Max Buffer at 2 pods, 10 retainers)
+  const requiredBaseExportMargin =
+    leanFixedHubOverhead -
+    localSprintBaselineMargin -
+    localRetainerMargin -
+    nepMonthlyUplift;
+  const maxBaseMarginAllPods = activeExportPods * squadHoursPerPodAt100 * 40; // USD 6,400/mo per pod at 100%
+  const breakEvenUtilizationPct =
+    maxBaseMarginAllPods > 0
+      ? Math.max(0, (requiredBaseExportMargin / maxBaseMarginAllPods) * 100)
+      : 0;
+
+  const youthTakeHomeSummary =
+    nepMode === 'SPLIT_50_50'
+      ? 'XCD 2,025–2,700/mo (USD 750–1,000/mo • 0% PIT)'
+      : nepMode === 'MAX_BUFFER'
+      ? 'XCD 1,350/mo + Bonuses & Margin-Funded Certs'
+      : 'XCD 1,350–2,025/mo (USD 500–750/mo)';
+
   return {
+    nepMode,
+    nepMonthlyUplift,
+    netPodCostPerSquadHr,
+    exportMarginPct,
+    breakEvenUtilizationPct,
+    youthTakeHomeSummary,
     billableExportHrs,
     exportRevenue,
     exportGrossMargin,

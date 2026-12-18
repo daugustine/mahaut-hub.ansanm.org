@@ -1,3 +1,4 @@
+import { Readable } from 'node:stream';
 import { defineConfig, loadEnv, type Connect } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -49,6 +50,8 @@ export default defineConfig(({ mode }) => {
         sessionSecret: env.SESSION_SECRET,
         blobToken: env.BLOB_READ_WRITE_TOKEN,
         dossierBlobUrl: env.DOSSIER_PDF_BLOB_URL,
+        overviewVideoBlobUrl: env.OVERVIEW_VIDEO_BLOB_URL,
+        presentationBlobUrl: env.PRESENTATION_PDF_BLOB_URL,
       });
 
       if (!response) {
@@ -60,8 +63,20 @@ export default defineConfig(({ mode }) => {
       response.headers.forEach((val, key) => {
         res.setHeader(key, val);
       });
-      const outBuf = Buffer.from(await response.arrayBuffer());
-      res.end(outBuf);
+
+      if (!response.body || method === 'HEAD') {
+        res.end();
+        return;
+      }
+
+      const nodeStream = Readable.fromWeb(response.body as any);
+      nodeStream.on('error', () => {
+        if (!res.writableEnded) res.end();
+      });
+      res.on('close', () => {
+        nodeStream.destroy();
+      });
+      nodeStream.pipe(res);
     } catch (err) {
       next(err);
     }

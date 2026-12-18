@@ -31,13 +31,13 @@ const navigation = [
   },
   {
     id: 'strategic-alliance',
-    shortTitle: 'Part 3: The Strategic Alliance',
+    shortTitle: 'Part 3: Four-Pillar Consortium',
     icon: Handshake,
-    tool: 'Alliance Bench & Coalition',
+    tool: 'Consortium Bench & Firewalls',
   },
   {
     id: 'phase-0-discovery',
-    shortTitle: 'Part 4: Phase 0 Discovery (USD 15k)',
+    shortTitle: 'Part 4: Phase 0 Discovery (USD 16.5k)',
     icon: SearchCheck,
     tool: 'Phase 0 Fee & Tranche Modeler',
   },
@@ -49,9 +49,9 @@ const navigation = [
   },
   {
     id: 'appendices-underwriting',
-    shortTitle: 'Appendices A–C: Economics & Tax',
+    shortTitle: 'Appendices A–C: Economics, NEP & Tax',
     icon: TrendingUp,
-    tool: 'Unit Economics Lab',
+    tool: 'Unit Economics & NEP Lab',
   },
   {
     id: 'executive-glossary',
