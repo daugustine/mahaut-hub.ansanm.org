@@ -26,19 +26,20 @@ export function Chapter06UnitEconomics({
       <div className={`rounded-3xl border p-6 sm:p-9 ${cardSurface}`}>
         <div className="pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
           <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
-            Phase 2 Commercial Sustainability Lab • 53.3% Export Squads Margin
+            Appendix A • Phase 2 Hub Commercial Unit Economics &amp; Break-Even Lab
           </span>
           <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
-            Stress-Test Export Squad Utilization &amp; Local Dominican SME Retainers
+            Stress-Test Export Squad Utilization &amp; Local Dominican MSME Retainers
           </h3>
           <p className={`text-sm sm:text-[0.96rem] leading-[1.76] mt-2.5 max-w-4xl ${textSecondary}`}>
-            Export 3-person Squads bill at <strong>USD 75/hr (XCD 202.50/hr)</strong> per Squad-hour
-            (160 Squad-hrs/mo = USD 12,000/mo at 100%) against a{' '}
-            <strong>USD 35/hr (XCD 94.50/hr)</strong> blended pod delivery cost (53.3% gross margin),
-            paired with ~8 local Dominican MSME sprints/quarter (~USD 2,620/mo) and local support
-            SLAs. At <strong>2 export pods, 68% utilization &amp; 10 local SME retainers</strong>,
-            the hub hits its reconciled <strong>~USD 21,940/mo (XCD 59,238/mo)</strong> lean
-            break-even.
+            Once the three audited Day-120 KPIs unlock Phase 2, Export Squads (Fintech Payment-Ops,
+            RegTech &amp; DXM Tech) bill at <strong>USD 75/hr (XCD 202.50/hr)</strong> against{' '}
+            <strong>USD 35/hr</strong> pod cost (53.3% margin), paired with ~8 local Dominican MSME
+            upgrades/quarter (USD 2,620/mo; 28.6% margin) and local SLAs (62.0% margin). At{' '}
+            <strong>2 export pods, 68% utilization &amp; 10 local retainers</strong>, the Hub hits{' '}
+            <strong>USD 21,940/mo (XCD 59,238/mo)</strong> billing (51.6% blended margin ={' '}
+            <strong>USD 11,313/mo</strong>), covering <strong>USD 11,300/mo</strong> lean fixed
+            overhead (+USD 13 surplus).
           </p>
         </div>
 

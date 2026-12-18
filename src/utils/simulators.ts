@@ -2,9 +2,57 @@ import { XCD_PEG } from './currency';
 import { TAX_JURISDICTIONS } from '../data/phasesAndTax';
 
 // ============================================================================
-// Interactive Financial, Portfolio, Tax & Unit Economics Engines
-// Extracted from App() in ansanm_interactive_proposal_dossier.tsx
+// Interactive Financial, Phase 0 Discovery, Portfolio, Tax & Unit Economics
+// Synchronized with Ansanm DXM & The Mahaut Experience (Dec 17, 2026 Dossier)
 // ============================================================================
+
+export interface Phase0DiscoveryModel {
+  gregFeeUsd: number;
+  dennisFeeUsd: number;
+  fixedConsultingTotalUsd: number;
+  cashConsultingFeesUsd: number;
+  equityOrCreditConvertedUsd: number;
+  cappedExpensesUsd: number;
+  kickoffTrancheUsd: number;
+  completionTrancheUsd: number;
+  totalCashOutlayUsd: number;
+  allInCeilingUsd: number;
+  phase2ArchitectureCreditUsd: number;
+}
+
+export function calculatePhase0Discovery(
+  convertDennisFeeToEquity = false,
+  estimatedExpensesUsd = 3000
+): Phase0DiscoveryModel {
+  const gregFeeUsd = 6000; // USD 100/hr * 60 hrs fixed
+  const dennisFeeUsd = 6000; // USD 100/hr * 60 hrs fixed (cash or Dynamic Equity / Phase 2 credit)
+  const fixedConsultingTotalUsd = gregFeeUsd + dennisFeeUsd; // USD 12,000
+  const cashConsultingFeesUsd = convertDennisFeeToEquity
+    ? gregFeeUsd
+    : fixedConsultingTotalUsd;
+  const equityOrCreditConvertedUsd = convertDennisFeeToEquity ? dennisFeeUsd : 0;
+  const cappedExpensesUsd = Math.max(0, Math.min(3000, Math.round(estimatedExpensesUsd)));
+  const kickoffTrancheUsd = Math.round(cashConsultingFeesUsd * 0.5);
+  const completionTrancheUsd =
+    cashConsultingFeesUsd - kickoffTrancheUsd + cappedExpensesUsd;
+  const totalCashOutlayUsd = cashConsultingFeesUsd + cappedExpensesUsd;
+  const allInCeilingUsd = 15000;
+  const phase2ArchitectureCreditUsd = 3000; // 25% of USD 12,000 consulting fees if Phase 2 authorized within 60 days of Phase 1 audit
+
+  return {
+    gregFeeUsd,
+    dennisFeeUsd,
+    fixedConsultingTotalUsd,
+    cashConsultingFeesUsd,
+    equityOrCreditConvertedUsd,
+    cappedExpensesUsd,
+    kickoffTrancheUsd,
+    completionTrancheUsd,
+    totalCashOutlayUsd,
+    allInCeilingUsd,
+    phase2ArchitectureCreditUsd,
+  };
+}
 
 export interface Phase1Budget {
   coreGross: number;
@@ -25,10 +73,11 @@ export function calculatePhase1Budget(includeIdealModule = false): Phase1Budget 
   const founderSupportCap = 10000;
   const curriculumDevBudget = 9000;
   const extraContingencyBudget = 6000;
-  const idealModuleAmount = founderSupportCap + curriculumDevBudget + extraContingencyBudget; // 25,000
+  const idealModuleAmount =
+    founderSupportCap + curriculumDevBudget + extraContingencyBudget; // 25,000
   const idealModuleAddon = includeIdealModule ? idealModuleAmount : 0;
-  const notionalHourlyRateUsd = 125; // Shared FMV rate for Lead Architect Jovan Alleyne & Founder Dennis Augustine
-  const clientOffset = 8000; // 3 local SMEs @ $1k (2-Step Charter Co-Pay) + 2 export sprints @ $2.5k
+  const notionalHourlyRateUsd = 125; // Shared FMV parity for Lead Architect Jovan Alleyne & Founder Dennis Augustine
+  const clientOffset = 8000; // 3 local SMEs @ $1k (2-Step XCD 2,700 Charter Co-Pay) + 2 export Proof Sprints @ $2.5k
   const totalGross = coreGross + idealModuleAddon;
   const totalNet = totalGross - clientOffset;
   return {
@@ -47,25 +96,26 @@ export function calculatePhase1Budget(includeIdealModule = false): Phase1Budget 
 }
 
 export function calculateBalanceModel(exportHoursShare: number) {
-  // ~1,000 productive builder-hours/mo across 3 pods = 333 blended 3-person Squad-hours/mo
   const totalProductiveSquadHrs = 333;
   const totalProductiveBuilderHrs = 1000;
   const exportHrs = Math.round(totalProductiveSquadHrs * (exportHoursShare / 100));
   const localHrs = totalProductiveSquadHrs - exportHrs;
-  const localBuilderHrs = Math.round(totalProductiveBuilderHrs * ((100 - exportHoursShare) / 100));
+  const localBuilderHrs = Math.round(
+    totalProductiveBuilderHrs * ((100 - exportHoursShare) / 100)
+  );
 
   // Export 3-person Squads billed @ USD 75/hr against USD 35/hr blended pod delivery cost (53.3% margin)
   const exportRev = exportHrs * 75;
   const exportDirectCost = exportHrs * 35;
 
-  // Local Dominican MSMEs (~30%–35% capacity -> ~8–10 local USD 1,000 upgrades/quarter + XCD 500–1,350/mo SLAs)
+  // Local Dominican MSMEs (blended USD 48/Squad-hr vs. USD 25/Squad-hr direct cost)
   const localRev = localHrs * 48;
   const localDirectCost = localHrs * 25;
 
   const totalRev = exportRev + localRev;
   const totalGrossProfit = exportRev - exportDirectCost + (localRev - localDirectCost);
   const leanFixedHubOverhead = 11300;
-  const localSprintsPerQuarter = Math.max(2, Math.round((localBuilderHrs * 3) / 115)); // ~8–10 local upgrades/quarter at 30%–35% local share
+  const localSprintsPerQuarter = Math.max(2, Math.round((localBuilderHrs * 3) / 115));
 
   return {
     exportHrs,
@@ -81,7 +131,7 @@ export function calculateBalanceModel(exportHoursShare: number) {
 }
 
 export function calculateTaxSim(selectedJurisdiction: string, mentorCompUsd: number) {
-  const jur = TAX_JURISDICTIONS[selectedJurisdiction];
+  const jur = TAX_JURISDICTIONS[selectedJurisdiction as keyof typeof TAX_JURISDICTIONS] ?? TAX_JURISDICTIONS.CANADA;
   const thresholdUsd = 30000 / XCD_PEG; // USD 11,111.11
   const domPitUsd = Math.max(0, (mentorCompUsd - thresholdUsd) * 0.1);
   const domSocSecUsd = Math.min(mentorCompUsd * 0.0675, (7000 * 0.0675 * 12) / XCD_PEG); // capped ~USD 2,100/yr
@@ -131,8 +181,7 @@ export function calculateEconSim(
   podUtilization: number,
   localRetainerCount: number
 ) {
-  // Each 3-person Squad represents 160 Squad-hours/mo billed at the blended USD 75/hr Squad rate
-  // (matching USD 6,000–12,000/mo per Squad and ~USD 21,940/mo [XCD 59,238/mo] break-even at 2 pods @ 68% + local SME baseline)
+  // Appendix A: 2 pods @ 68% = 218 Squad-hrs/mo * USD 75/hr = USD 16,320/mo (53.3% margin = USD 8,704/mo)
   const squadHoursPerPodAt100 = 160;
   const rawExportSquadHrs = activeExportPods * squadHoursPerPodAt100 * (podUtilization / 100);
   const billableExportHrs = Math.round(rawExportSquadHrs);
@@ -140,27 +189,35 @@ export function calculateEconSim(
   const exportDeliveryCost = Math.round(rawExportSquadHrs * 35);
   const exportGrossMargin = exportRevenue - exportDeliveryCost;
 
-  // Local Dominican SME baseline: ~8 local XCD 2,700 (USD 1,000) sprints/quarter (~USD 2,620/mo)
-  // plus active monthly local support retainers (blended USD 300/mo [XCD 810/mo] across XCD 500–1,350/mo tiers)
+  // Appendix A row 2: ~8 local upgrades/qtr (USD 2,620/mo billing, 28.6% margin = USD 749/mo)
   const localSprintBaselineRev = 2620;
   const localSprintBaselineMargin = 749;
+
+  // Appendix A row 3: active local retainers @ blended USD 300/mo (XCD 810/mo), 62.0% margin
   const localRetainerRev = localRetainerCount * 300;
   const localRetainerMargin = Math.round(localRetainerRev * 0.62);
 
   const totalRevenue = exportRevenue + localSprintBaselineRev + localRetainerRev;
-  const totalGrossMargin = exportGrossMargin + localSprintBaselineMargin + localRetainerMargin;
-  const leanFixedHubOverhead = 11300; // Reconciled Ring 2 lean monthly hub overhead (hits ~USD 21,940/mo break-even at 2 pods, 68%, 10 SLAs)
+  const totalGrossMargin =
+    exportGrossMargin + localSprintBaselineMargin + localRetainerMargin;
+  const blendedMarginPct =
+    totalRevenue > 0 ? (totalGrossMargin / totalRevenue) * 100 : 0;
+  const leanFixedHubOverhead = 11300; // Covers USD 11,300/mo (XCD 30,510/mo) lean fixed hub overhead
   const netOperatingSurplus = totalGrossMargin - leanFixedHubOverhead;
-  const youthCredentialPool = netOperatingSurplus > 0 ? Math.round(netOperatingSurplus * 0.22) : 0;
+  const youthCredentialPool =
+    netOperatingSurplus > 0 ? Math.round(netOperatingSurplus * 0.22) : 0;
 
   return {
     billableExportHrs,
     exportRevenue,
     exportGrossMargin,
     localRetainerRev,
+    localRetainerMargin,
     localSprintBaselineRev,
+    localSprintBaselineMargin,
     totalRevenue,
     totalGrossMargin,
+    blendedMarginPct,
     leanFixedHubOverhead,
     netOperatingSurplus,
     youthCredentialPool,

@@ -4,7 +4,7 @@ export const BUILDER_CURRICULUM = [
     hours: '70 Studio Hrs',
     phase: 'Module 1: The 5Ps, Root-Cause Discovery & Policy Context',
     topics: [
-      'Co-facilitating Mahaut Corridor Listening Clinics across Canefield, Massacre, Mahaut, Belfast, Warner, Jimmit, Campbell & Tarreau.',
+      'Co-facilitating Mahaut Corridor Listening Clinics across 15 communities (including Canefield, Massacre, Mahaut, Belfast, Warner, Jimmit, Campbell & Tarreau).',
       'Applying People -> Purpose -> Problems (Lean "5 Whys") -> Processes (Policy Context: AML/KYC, data privacy, accounting rules) -> Platforms.',
       'AI-assisted requirements interrogation from recorded discovery transcripts (Fireflies) + constructive Blue Team / Red Team peer design critique.'
     ],

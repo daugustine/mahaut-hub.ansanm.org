@@ -115,11 +115,11 @@ export function LoginModal({
           id="react-login-modal-title"
           className="ansanm-heading text-2xl font-extrabold mt-3 leading-tight"
         >
-          From Mahaut, With Love — Interactive Dossier
+          Ansanm DXM &amp; The Mahaut Experience
         </h2>
         <p id="react-login-modal-desc" className={`text-xs sm:text-sm mt-2 leading-relaxed ${textSecondary}`}>
-          Sign in to read the plain-English dossier, explore the pilot budget,
-          and look up terms as you go.
+          Sign in to explore the 120-day strategic dossier, Phase 0 discovery proposal,
+          ring-fenced Hub budgets, and underwriting simulators.
         </p>
 
         {errorMessage && (

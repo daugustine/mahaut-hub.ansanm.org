@@ -1,10 +1,141 @@
 export const CEDA_GAPS_DATA = [
   { metric: 'No Digital Strategy', pct: 81.4, fix: '5Ps + CDTI Check-Up Clinic' },
-  { metric: 'No Digital Payments', pct: 80.0, fix: 'Shop DM Pay + Card Checkout' },
-  { metric: 'No Business Bank Acct', pct: 75.0, fix: 'Cashflow & Banking Hygiene' },
+  { metric: 'No Digital Payments', pct: 80.0, fix: 'Shop DM Pay + Direct B2C' },
+  { metric: 'No Separate Biz Bank', pct: 75.0, fix: 'Cashflow & Banking Hygiene' },
   { metric: 'Manual Sales/Inventory', pct: 70.0, fix: 'Wave / Odoo Cloud Setup' },
   { metric: 'No Accounting Software', pct: 65.0, fix: 'Automated Reconciliation' },
-  { metric: 'Zero E-Commerce Sales', pct: 55.3, fix: 'Direct-Booking / Anti-OTA Kit' }
+  { metric: 'Zero E-Commerce Sales', pct: 55.34, fix: 'Mahaut Experience + Direct Links' },
+];
+
+export const MAHAUT_120_DAY_ASSETS = [
+  {
+    category: 'Small Businesses, Farmers, Fishers & Independent Hosts',
+    communities:
+      '15 Coastal & Upland Communities: Canefield, Massacre, Mahaut/Belfast, Tarreau, Jimmit, Campbell, Warner, Springfield, Roger & Layou Park',
+    delivery120:
+      'Youth field walk-ins verify ≥ 50 local operators into a living, searchable Mahaut Business, Host, Farmer & Fisher Directory live via Concierge, web, and WhatsApp within 120 days.',
+    impact:
+      'Converts fragmented word-of-mouth into immediate 365-day local resident and visitor visibility across coastal and upland villages.',
+  },
+  {
+    category: 'Beaches, Trails & Heritage Anchors',
+    communities:
+      'Rodney’s Rock • Rock-A-Way Beach • Mahaut Harbour • Old Mill Cultural Centre • Massacre 1674 Kalinago Site • River & Forest Trails',
+    delivery120:
+      'Audited on the ground in Days 1–15; packaged into compelling stories and Concierge-guided local experiences live in Days 31–120 for both residents and travelers.',
+    impact:
+      'Links trail, beach, and heritage revitalization directly to weekend local outings, stay-over awareness, and recurring neighborhood spend.',
+  },
+  {
+    category: 'Sports Venues & Year-Round Festivals',
+    communities:
+      'Community Playing Fields • Massacre Indoor Sports Facility • Mahaut Village Carnival • Zaman Park • Canefield Airport',
+    delivery120:
+      'Mapped into year-round community and seasonal event calendars leveraging Force Four Management’s cultural and sport-tourism playbook.',
+    impact:
+      'Expands engagement beyond peak tourist holidays into 365-day local, diaspora, cultural, and sporting participation.',
+  },
+  {
+    category: 'Entrepreneurship & Market-Access Activation',
+    communities:
+      'Existing Airbnb/Guesthouse Hosts • Mahaut Market • Roadside Eateries • Canefield Industrial/Commercial Park',
+    delivery120:
+      '3–5 independent MSMEs upgraded via 2 hr/wk clinics (Shop DM Pay, bookkeeping/inventory, direct links — 100% owner-owned) + free Orbtronics LaunchPad + Day-120 Demo Showcase.',
+    impact:
+      'Delivers verifiable cashflow gains and practical market access for grassroots businesses inside the first 4 months.',
+  },
+  {
+    category: 'Youth + Seasoned Experts Execution Engine',
+    communities:
+      '8–10 Vetted Mahaut Young Adults (Ages 18–30) + International Strategists & Senior Architects',
+    delivery120:
+      'Youth operate the Concierge MVP, grassroots story capture, MSME enablement, and first DXP intake hooks alongside senior leads—with merit-based graduation onto core DXP engineering.',
+    impact:
+      'Creates dignified local digital careers and 12%–15% youth ownership pool upside immediately while proving a repeatable DXM engine.',
+  },
+];
+
+export const DXM_READINESS_TIERS = [
+  {
+    tier: 'Tier 1 • Concierge-Assisted (Zero New Software Required)',
+    who: 'Fishermen, Farmers, Roadside Cooks & 1-Room Independent Home Hosts',
+    how: 'Mahaut youth visit physically, verify fresh catch / room availability, and coordinate orders or bookings by phone and walk-in for both local residents and visitors.',
+    payments: 'Direct cash on site, Shop DM Pay, or local bank transfer (zero pooled escrow).',
+  },
+  {
+    tier: 'Tier 2 • Lightweight Conversational (First Live DXP Iteration)',
+    who: 'Guesthouses, Local Guides, Drivers, Cooks & Neighborhood Vendors',
+    how: 'Operators update open room dates, daily menus, weekend specials, or fresh catch in 10 seconds via WhatsApp voice notes or photos—feeding the v1 DXP discovery directory.',
+    payments: 'Direct Shop DM Pay checkout links, MoPay / local bank rails, or direct host links.',
+  },
+  {
+    tier: 'Tier 3 • Digitally Integrated Systems (Upgraded MSMEs & Hotels)',
+    who: 'Hub-Upgraded MSMEs, Established Hotels, Eco-Resorts & Event Venues',
+    how: 'MSMEs running Shop DM Pay, Wave/Odoo inventory & bookkeeping, and direct-booking links operate on an equal footing alongside hotel PMS and ticketing systems (Showpass, AdmitONE, Eventbrite).',
+    payments: 'Direct merchant checkout in Phase 1 -> compliant multi-vendor PayFac settlement in Phase 2.',
+  },
+];
+
+export const ALLIANCE_BENCH = [
+  {
+    name: 'Greg Albrecht & Travel-Trade PR Team (incl. Heather)',
+    org: 'Force Four Management ("Momentum, Clarity, Hospitality, Community")',
+    initials: 'GA',
+    pillar: 'CONSULTING_PR',
+    pillarLabel: 'Destination Strategy & Foreign PR',
+    role: 'Destination Consulting, Experience Design & Foreign-Market Storytelling Lead',
+    bio: 'Active tourism-experience consulting in Barbados (late-Jan BTMI consortium onboarding, regenerative rail-to-trail, Carib Padel), Sun Peaks (year-round resort experience strategy removing seasonality), and Anguilla (CTO Sports Tourism), paired with Heather’s luxury travel & international PR team.',
+  },
+  {
+    name: 'Ayodele "Ayo" Andrew (Resident in Dominica)',
+    org: 'Dominican Cultural & Community Activation Lead',
+    initials: 'AA',
+    pillar: 'CULTURE_LOCAL',
+    pillarLabel: '365-Day Local Resident Discovery',
+    role: 'Local Cultural Messaging & Year-Round Resident Discovery Lead',
+    bio: '25+ years of national Dominican cultural, UN/GIZ project, and World Creole Music Festival leadership; fluent Kwéyòl; active iT.NETWORK contributor inspiring Dominicans to discover their own parish and island year-round.',
+  },
+  {
+    name: 'Dennis Augustine (Mahaut Roots • Dominica & Canada)',
+    org: 'Ansanm Founder & CDFA Co-Founder',
+    initials: 'DA',
+    pillar: 'TECH_FINTECH',
+    pillarLabel: 'DXP Architecture & Fintech Rails',
+    role: 'Ansanm Founder, CDFA Co-Founder & Local Hub Lead',
+    bio: '~30 yrs enterprise software & regional digital policy; anchors institutional champions across CEDA, IDB, UWI, and CTU for blended private + NGO/development-bank capital; USD 125/hr notional Dynamic Equity parity (USD 0 draw in Phase 1 Lean Core).',
+  },
+  {
+    name: 'Jovan Alleyne & Tye Bernard',
+    org: 'Core DXP Engineering & Travel/Tourism Program Delivery',
+    initials: 'JA',
+    pillar: 'TECH_FINTECH',
+    pillarLabel: 'DXP Architecture & Fintech Rails',
+    role: 'Lead Architect (Ansanm COS / DXP) & Enterprise Delivery Lead',
+    bio: 'Jovan Alleyne (former VP/Head of Engineering, Flashfood; architect of sovereign Ansanm COS & Matrix-powered Ansanm Chat) & Tye Bernard (19-yr travel/tourism & enterprise Agile delivery veteran managing programs up to GBP 41M), paired with an On-Island Resident Senior Technical Floor Lead.',
+  },
+  {
+    name: 'Anthony "Tony" Edwards & Regional Fintech Rails',
+    org: 'Shop DM Pay • PowerTranz • CDFA Payment Network',
+    initials: 'TE',
+    pillar: 'TECH_FINTECH',
+    pillarLabel: 'DXP Architecture & Fintech Rails',
+    role: 'Domestic Payment Rail Mentor & Direct-to-PayFac Integration',
+    bio: 'Leads Shop DM Pay for everyday domestic Dominican B2C/P2P merchant acceptance, paired via CDFA (caribbeandigitalfinance.org) with PowerTranz multi-currency acquiring and regional instant-payment networks (IIPS / BimPay).',
+  },
+  {
+    name: 'Ross Cadastre, David Mathurin, Peter L. Thompson, Niel Harper & John West',
+    org: 'Pan-Caribbean Diaspora, Security & Global Platform Advisory Bench',
+    initials: 'NH',
+    photos: [
+      { src: '/images/ross-cadastre.jpg', alt: 'Ross Cadastre' },
+      { src: '/images/niel-harper.png', alt: 'Niel Harper' },
+      { src: '/images/john-west.jpg', alt: 'John West' },
+    ],
+    pillar: 'HOSPITALITY_GOV',
+    pillarLabel: 'Ecosystem, Security & Hospitality',
+    role: 'Diaspora Chambers, Cloud Security, Welcome Stamp & Global Architecture',
+    bio: 'Ross Cadastre (past CCAC President), David Mathurin (20+ yrs financial cloud security), Peter L. Thompson (creator of Barbados Welcome Stamp), Niel Harper (ICANN Board; former Global CISO INTERPOL/UNOPS), and John West (co-founder/former CTO, Sitecore)—collaborating with DHTA & Discover Dominica Authority (DDA).',
+  },
 ];
 
 export const ORBTRONICS_TRACKS = [
@@ -50,9 +181,9 @@ export const DEAL_CIRCLES = [
   {
     shortTab: '1. Mahaut & Shop DM',
     ring: 'Circle 1 • Hyper-Local (Immediate Phase 1)',
-    geography: 'Mahaut Constituency Corridor (15 Communities: Canefield, Massacre, Mahaut, Belfast, Warner, Jimmit, Campbell, Tarreau)',
+    geography: 'Mahaut Constituency Corridor (15 Communities, including Canefield, Massacre, Mahaut, Belfast, Warner, Jimmit, Campbell & Tarreau)',
     partners:
-      'Mahaut Listening Clinics • Canefield Industrial/Commercial Park MSMEs • Shop DM / Shop DM Pay (Tony Edwards) • Dominica State College (DSC) Talent',
+      'Mahaut Listening Clinics (building on Dec 6, 2026 dominica.ansanm.org circle) • Canefield Industrial/Commercial Park MSMEs • Shop DM / Shop DM Pay (Tony Edwards) • Dominica State College (DSC) Talent',
     logoKeys: ['DSC'],
     textPartners: ['Mahaut Corridor MSMEs', 'Canefield Park', 'Shop DM Pay'],
     status: '3 Independent Local SMEs Locked via 2-Step Charter Co-Pay',
@@ -69,7 +200,7 @@ export const DEAL_CIRCLES = [
     geography: 'Roseau & Island-Wide Dominican Private Sector',
     partners:
       'Dominica Association of Industry & Commerce (DAIC / Dominica Chamber) • Local Credit Unions • GEMS Holdings & GEMS Foundation • Epic Communications & Jolly’s Pharmacy Allies',
-    logoKeys: ['DAIC', 'DSC'],
+    logoKeys: ['DAIC'],
     textPartners: [
       'Dominica Credit Unions',
       'GEMS Foundation & Supply Chain',
@@ -106,41 +237,41 @@ export const DEAL_CIRCLES = [
     ]
   },
   {
-    shortTab: '4. Regional (BCCI, CDFA & FiX27)',
-    ring: 'Circle 4 • Regional Allyship, BSOs & Fintech Hub (Immediate Phase 1–2)',
-    geography: 'Barbados (~60 Fintechs) & Wider CARICOM / OECS',
+    shortTab: '4. Regional (Barbados, St. Lucia & Dev Banks)',
+    ring: 'Circle 4 • Regional Caribbean Chambers, Fintech, Dev Banks & Tourism Allies (Phase 1 -> 2)',
+    geography: 'Barbados, St. Lucia & Wider CARICOM / OECS',
     partners:
-      'Barbados Chamber of Commerce & Industry (BCCI) • CDFA (caribbeandigitalfinance.org) • FiX27 Lounge with 6ix.studio (Jan 27–29, 2027) • CEDA (BRIDGE Grants) • CARICOM Full Free Movement • OECS CARDTP / CDB • Future Caribbean',
-    logoKeys: ['BCCI', 'FIX27', 'STUDIO_6IX', 'CEDA', 'OECS', 'CARICOM'],
+      'Barbados (BCCI, BTMI Tourism-Experience Work, CDFA & Self-Funded FiX27 Lounge with 6ix.studio) • St. Lucia (Orbtronics ESO & Phase 3 Node) • CARICOM Full Free Movement • CEDA/IDB 15,000-MSME Campaign & EUR 50k BRIDGE • OECS CARDTP & CDB / National Dev Banks',
+    logoKeys: ['BCCI', 'FIX27', 'STUDIO_6IX', 'CEDA', 'ORBTRONICS', 'OECS', 'CARICOM'],
     includeCdfa: true,
-    textPartners: ['CARDTP Tenders', 'Future Caribbean', 'IFRS 17 Export IP'],
-    status: 'Initial BCCI & CDFA Talks Complete — Ready to Engage • Self-Funded FiX27 Lounge Locked',
-    dealSize: 'USD 2,500 Fintech Proof Sprints -> USD 6k–15k/mo Squads & CARDTP/BRIDGE Projects',
+    textPartners: ['Barbados BTMI / Rail-to-Trail', 'CDB & Regional Dev Banks', 'CARDTP'],
+    status: 'BCCI & CDFA Ready • Greg Albrecht Late-Jan Barbados Tourism Work Active',
+    dealSize: 'USD 2,500 Proof Sprints -> USD 6,000–12,000/mo Squads, BRIDGE Grants & Regional DXM',
     opportunities: [
-      'BCCI Corporate & Fintech Engagement: Activating ready Barbados Chamber of Commerce & Industry conversations—backed by work-permit-free Dominica–Barbados access under CARICOM Full Free Movement (Oct 2025).',
-      'FiX27 CDFA–Ansanm Headshot & Interview Lounge (Jan 27–29, 2027, Barbados — USD 0 Mahaut Pilot Grant Cost): Executed independently via CDFA / DX Alliance resources, earning a 6%–10% BD commission strictly on collected export contracts.',
-      'Multilateral & RegTech Wedges: Routing CEDA CDTI / EUR 50k BRIDGE grant recipients, Future Caribbean corporate challenge winners, OECS CARDTP payment-oversight subcontracts, and proven IFRS 17 RegTech exports (strictly outside Dominica & Grenada).'
+      'Barbados & St. Lucia DXM + Fintech Pathway: Building on BCCI chamber alignment, Greg Albrecht’s active late-January Barbados tourism-experience consulting (BTMI consortium, rail-to-trail, Carib Padel), CARICOM Full Free Movement, and Orbtronics in St. Lucia.',
+      'Self-Funded FiX27 CDFA–Ansanm Lounge (Barbados — USD 0 Mahaut Grant Cost): Executed independently with 6ix.studio outside the Mahaut Hub grant.',
+      'Blended Institutional & Development-Bank Co-Funding: Leveraging Ansanm’s CEDA, IDB, CTU, and UWI champions for EUR 50,000 BRIDGE grants, OECS CARDTP, NGOs, and national/regional development bank facilities (CDB).'
     ]
   },
   {
-    shortTab: '5. NA & EU Payment-Ops / RegTech',
-    ring: 'Circle 5 • Target North American & European Markets (Phase 2–3 Scale)',
-    geography: 'Canada, European Union (MiCA Jurisdictions), UK & Regulated Digital-Asset Firms',
+    shortTab: '5. NA/EU Squads & Boutique Destinations',
+    ring: 'Circle 5 • North American & European Fintech, RegTech & Boutique Destinations (Phases 2–3)',
+    geography: 'Sun Peaks (Canada), Bar Harbor (Maine, U.S.), Sintra (Portugal) & NA/EU Fintech Buyers',
     partners:
-      'Canadian & European Fintech Associations / Trade BSOs • EU MiCA CASPs & Payment Processors • Cloud Carib Sovereign Hosting • The DX Alliance',
+      'North American & European Payment-Ops / RegTech Buyers • Sun Peaks (Canada) • Boutique Small-Town U.S. & European Destinations (Bar Harbor, Maine; Sintra, Portugal) • Cloud Carib Sovereign Hosting',
     logoKeys: ['DX_ALLIANCE', 'CLOUD_CARIB'],
     textPartners: [
-      'NA & EU Trade / Fintech BSOs',
-      'Payment-Ops & RegTech Buyers',
-      'EU MiCA CASPs / VASPs',
-      'AI FinCrime Evaluation Vendors'
+      'Sun Peaks (Canada)',
+      'Bar Harbor, Maine (U.S.)',
+      'Sintra, Portugal (Europe)',
+      'Zero-EOR Fintech / RegTech Squads'
     ],
-    status: 'Phase 2 Scale Engine (Unlocked by Oct 2026 EU Tax Whitelist + Day-90 Audit)',
-    dealSize: 'USD 75/hr (XCD 202.50/hr) Managed 3-Person Squads (53.3% Gross Margin)',
+    status: 'Phase 2–3 Scale Engine (Oct 2026 EU Tax Whitelist + Day-120 Audit Gate)',
+    dealSize: 'USD 75/hr (XCD 202.50/hr) Retained Squads (53.3% Margin) + Ansanm DXM Licensing',
     opportunities: [
-      'Fintech Payment-Ops & RegTech Compliance Squads: Payment gateway webhooks, SQL multi-currency settlement reconciliation, AI AML/fraud alert validation, and EU MiCA / U.S. GENIUS Act Travel Rule workflows.',
-      'Zero-EOR "Employer-Shield" B2B Contracting: Saving North American and European fintechs USD 399–599/mo per head in EOR fees with zero EU tax-haven defensive withholding penalties.',
-      'Contract-to-Hire Remote Placement: Allowing vetted global payment and RegTech firms to convert graduates after 6 months for a 10%–12% fee reinvested into Mahaut Cohort 2+.'
+      'Bank-Clean Fintech Payment-Ops, SQL Reconciliation & RegTech Squads: Delivered under Ansanm’s zero-EOR Employer-Shield B2B Contract (saving foreign buyers USD 399–599/mo/head in EOR fees; zero EU tax-haven withholding via Dominica’s Oct 9, 2026 EU Whitelist).',
+      'Boutique Global Destination Replication: Extending the proven Ansanm DXM dual visitor + year-round local resident model and proprietary DXP platform to Sun Peaks (Canada), Bar Harbor, Maine (U.S.), and Sintra, Portugal.',
+      'Merit-Based Career & Ownership Upside: Standout Mahaut builders graduate onto core DXP engineering alongside senior architects while sharing in the 12%–15% Youth Builder ownership pool.'
     ]
   }
 ];
@@ -172,25 +303,25 @@ export const STANDARD_DEAL_PACKAGES = [
 export const MASTER_ORG_DIRECTORY = [
   // 1. Core Venture & Anchor Non-Profits
   {
-    name: 'Ansanm Platform (ansanm.org)',
+    name: 'Ansanm Platform (ansanm.org & dominica.ansanm.org)',
     category: 'CORE',
     categoryLabel: 'Core & Anchors',
     dealRole: 'Core Delivery & COS Hub',
-    status: 'Live Sovereign Stack',
+    status: 'Live Free-Beta Sovereign Stack',
     isAnsanm: true,
     secondaryPartnerKey: 'MATRIX',
     summary:
-      'Sovereign Community Operating System (Next.js 16, ZITADEL, Matrix/Synapse, LiveKit), CDTI Action Layer marketplace, and Mahaut Squads-as-a-Service delivery engine.'
+      'Sovereign Community Operating System (ansanm.org — Next.js 16, ZITADEL, Matrix/Synapse, LiveKit), non-partisan Dominica listening circles (dominica.ansanm.org, launched Dec 6, 2026), CDTI Action Layer marketplace, and Mahaut Squads-as-a-Service delivery engine.'
   },
   {
-    name: 'The DX Alliance',
+    name: 'The DX Alliance (dxalliance.org)',
     category: 'CORE',
     categoryLabel: 'Core & Anchors',
     dealRole: 'Institutional Contracting Anchor',
     status: 'Active CEDA & CARIBEquity Client',
     partnerKey: 'DX_ALLIANCE',
     summary:
-      'Regional digital professionals alliance founded by Dennis Augustine; executing entity on the CEDA Digital Services Provider Platform and active Orbtronics CARIBEquity ESO client.'
+      'Regional digital professionals alliance (dxalliance.org) founded by Dennis Augustine; executing entity on the CEDA Digital Services Provider Platform and active Orbtronics CARIBEquity ESO client.'
   },
   {
     name: 'Caribbean Digital Finance Alliance (CDFA)',

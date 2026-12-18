@@ -6,6 +6,7 @@ import { getSurfaceTheme } from './styles/surfaceTokens';
 import {
   calculateBalanceModel,
   calculateEconSim,
+  calculatePhase0Discovery,
   calculatePhase1Budget,
   calculateTaxSim,
 } from './utils/simulators';
@@ -19,11 +20,12 @@ import { GlossaryDrawer } from './components/layout/GlossaryDrawer';
 import { LoginModal, type AuthSession } from './components/layout/LoginModal';
 
 import { DossierArticle } from './components/DossierArticle';
-import { OverviewVideoSection } from './components/OverviewVideoSection';
-import { PresentationDeckViewer } from './components/PresentationDeckViewer';
 import { Chapter00ExecSummary } from './chapters/Chapter00ExecSummary';
 import { Chapter01MsmeRemoteBalance } from './chapters/Chapter01MsmeRemoteBalance';
-import { Chapter02CoalitionEsoDeals } from './chapters/Chapter02CoalitionEsoDeals';
+import {
+  Chapter02CoalitionEsoDeals,
+  Chapter02DxmExplorer,
+} from './chapters/Chapter02CoalitionEsoDeals';
 import { Chapter03DualCurriculum } from './chapters/Chapter03DualCurriculum';
 import { Chapter04PhasesDatesBudget } from './chapters/Chapter04PhasesDatesBudget';
 import { Chapter05FintechTaxMentors } from './chapters/Chapter05FintechTaxMentors';
@@ -31,11 +33,11 @@ import { Chapter06UnitEconomics } from './chapters/Chapter06UnitEconomics';
 import { Chapter07TeamGovernance } from './chapters/Chapter07TeamGovernance';
 import { Chapter08ExecutiveGlossary } from './chapters/Chapter08ExecutiveGlossary';
 
-export type ChapterViewMode = 'video' | 'deck' | 'read' | 'tool' | 'economics';
+export type ChapterViewMode = 'read' | 'tool' | 'pipeline' | 'tax';
 
 export default function App() {
   const [activeChapterId, setActiveChapterId] = useState('exec-summary');
-  const [chapterView, setChapterView] = useState<ChapterViewMode>('video');
+  const [chapterView, setChapterView] = useState<ChapterViewMode>('read');
   const [isDark, setIsDark] = useState(() => {
     try {
       return localStorage.getItem('ansanm-theme') === 'dark';
@@ -44,7 +46,9 @@ export default function App() {
     }
   });
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0C0E1A' : '#F4F6FB');
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', isDark ? '#0C0E1A' : '#F4F6FB');
     try {
       localStorage.setItem('ansanm-theme', isDark ? 'dark' : 'light');
     } catch {
@@ -109,23 +113,24 @@ export default function App() {
   const [glossaryCategory, setGlossaryCategory] = useState('ALL');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  // Chapter 01 Interactive Balance Slider (% of steady-state pod hours on Export vs Local MSMEs)
+  // Part 4 Phase 0 Discovery & Design Fee Modeler state
+  const [convertDennisFee, setConvertDennisFee] = useState(false);
+  const [phase0ExpensesUsd, setPhase0ExpensesUsd] = useState(3000);
+
+  // Part 1 Interactive Balance Slider (% of steady-state pod hours on Export vs Local MSMEs)
   const [exportHoursShare, setExportHoursShare] = useState(65);
 
-  // Chapter 02 Concentric Deal Circle selector ('ALL' shows all 5 circles upfront)
+  // Appendix B Concentric Deal Circle selector ('ALL' shows all 5 circles upfront)
   const [selectedCircleIdx, setSelectedCircleIdx] = useState<string | number>('ALL');
   const [orgCategoryFilter, setOrgCategoryFilter] = useState('ALL');
   const [orgSearchQuery, setOrgSearchQuery] = useState('');
 
-  // Chapter 03 Dual Curriculum Tab ('BOTH' | 'BUILDERS' | 'CLIENTS')
-  const [curriculumView, setCurriculumView] = useState('BOTH');
-
-  // Chapter 05 Tax & Relocation Simulator state
+  // Appendix C Tax & Skills-Transfer Simulator state
   const [selectedJurisdiction, setSelectedJurisdiction] = useState('CANADA');
   const [mentorCompUsd, setMentorCompUsd] = useState(115000);
   const [visaMode, setVisaMode] = useState('WORK_PERMIT');
 
-  // Chapter 06 Unit Economics Simulator state
+  // Appendix A Unit Economics Simulator state
   const [activeExportPods, setActiveExportPods] = useState(2);
   const [podUtilization, setPodUtilization] = useState(68);
   const [localRetainerCount, setLocalRetainerCount] = useState(10);
@@ -135,17 +140,24 @@ export default function App() {
 
   const goToChapter = (id: string) => {
     setActiveChapterId(id);
-    setChapterView(id === 'exec-summary' ? 'video' : 'read');
+    setChapterView('read');
     setMobileNavOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Memoized Simulators & Search Filters
+  const phase0Model = useMemo(
+    () => calculatePhase0Discovery(convertDennisFee, phase0ExpensesUsd),
+    [convertDennisFee, phase0ExpensesUsd]
+  );
   const phase1Budget = useMemo(
     () => calculatePhase1Budget(includeIdealModule),
     [includeIdealModule]
   );
-  const balanceModel = useMemo(() => calculateBalanceModel(exportHoursShare), [exportHoursShare]);
+  const balanceModel = useMemo(
+    () => calculateBalanceModel(exportHoursShare),
+    [exportHoursShare]
+  );
   const taxSim = useMemo(
     () => calculateTaxSim(selectedJurisdiction, mentorCompUsd),
     [selectedJurisdiction, mentorCompUsd]
@@ -187,6 +199,20 @@ export default function App() {
   // Surface styling variables
   const { bgMain, cardSurface, elevatedSurface, textSecondary, textMuted } =
     getSurfaceTheme(isDark);
+
+  const viewOptions: readonly (readonly [ChapterViewMode, string])[] = currentChapter.tool
+    ? activeChapterId === 'appendices-underwriting'
+      ? [
+          ['read', 'Read Dossier'],
+          ['tool', 'Unit Economics Lab'],
+          ['pipeline', '5-Circle Deal Pipeline'],
+          ['tax', '2027 10% Tax Simulator'],
+        ]
+      : [
+          ['read', 'Read Dossier'],
+          ['tool', currentChapter.tool],
+        ]
+    : [];
 
   return (
     <div
@@ -236,6 +262,7 @@ export default function App() {
               activeChapterId={activeChapterId}
               goToChapter={goToChapter}
               currencyMode={currencyMode}
+              phase0Model={phase0Model}
               phase1Budget={phase1Budget}
               includeIdealModule={includeIdealModule}
               setIncludeIdealModule={setIncludeIdealModule}
@@ -250,27 +277,13 @@ export default function App() {
                 textMuted={textMuted}
               />
 
-              {currentChapter.tool && (
+              {viewOptions.length > 0 && (
                 <div
                   role="radiogroup"
                   aria-label="Chapter view"
                   className={`inline-flex flex-wrap items-center gap-2 rounded-2xl border p-2 ${cardSurface}`}
                 >
-                  {(activeChapterId === 'exec-summary'
-                    ? ([
-                        ['video', 'Overview Video'],
-                        ['deck', 'Slide Deck'],
-                        ['read', 'Read Dossier'],
-                        ['tool', currentChapter.tool],
-                      ] as const)
-                    : ([
-                        ['read', 'Read Dossier'],
-                        ['tool', currentChapter.tool],
-                        ...(activeChapterId === 'phases-dates-budget'
-                          ? [['economics', 'Unit Economics Lab'] as const]
-                          : []),
-                      ] as const)
-                  ).map(([view, label]) => {
+                  {viewOptions.map(([view, label]) => {
                     const selected = chapterView === view;
                     return (
                       <label
@@ -310,15 +323,7 @@ export default function App() {
                 </div>
               )}
 
-              {activeChapterId === 'exec-summary' && chapterView === 'video' && (
-                <OverviewVideoSection surface={cardSurface} />
-              )}
-
-              {activeChapterId === 'exec-summary' && chapterView === 'deck' && (
-                <PresentationDeckViewer surface={cardSurface} />
-              )}
-
-              {chapterView === 'read' && activeChapterId !== 'executive-glossary' && activeChapterId !== 'dual-curriculum' && (
+              {chapterView === 'read' && activeChapterId !== 'executive-glossary' && (
                 <DossierArticle nodes={currentChapter.nodes} surface={cardSurface} />
               )}
 
@@ -326,8 +331,10 @@ export default function App() {
                 <Chapter00ExecSummary
                   isDark={isDark}
                   elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
                   textMuted={textMuted}
                   currencyMode={currencyMode}
+                  phase0Model={phase0Model}
                   phase1Budget={phase1Budget}
                   includeIdealModule={includeIdealModule}
                   setIncludeIdealModule={setIncludeIdealModule}
@@ -335,7 +342,7 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'msme-remote-balance' && chapterView === 'tool' && (
+              {activeChapterId === 'strategic-context' && chapterView === 'tool' && (
                 <Chapter01MsmeRemoteBalance
                   isDark={isDark}
                   cardSurface={cardSurface}
@@ -349,36 +356,47 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'coalition-eso-deals' && chapterView === 'tool' && (
-                <Chapter02CoalitionEsoDeals
+              {activeChapterId === 'ansanm-dxm-architecture' && chapterView === 'tool' && (
+                <Chapter02DxmExplorer
                   isDark={isDark}
                   cardSurface={cardSurface}
                   elevatedSurface={elevatedSurface}
                   textSecondary={textSecondary}
                   textMuted={textMuted}
-                  selectedCircleIdx={selectedCircleIdx}
-                  setSelectedCircleIdx={setSelectedCircleIdx}
-                  orgCategoryFilter={orgCategoryFilter}
-                  setOrgCategoryFilter={setOrgCategoryFilter}
-                  orgSearchQuery={orgSearchQuery}
-                  setOrgSearchQuery={setOrgSearchQuery}
-                  filteredOrgs={filteredOrgs}
                 />
               )}
 
-              {activeChapterId === 'dual-curriculum' && (
-                <Chapter03DualCurriculum
+              {activeChapterId === 'strategic-alliance' && chapterView === 'tool' && (
+                <Chapter07TeamGovernance
+                  isDark={isDark}
                   cardSurface={cardSurface}
-                  nodes={currentChapter.nodes}
-                  curriculumView={curriculumView}
-                  setCurriculumView={setCurriculumView}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
                 />
               )}
 
-              {activeChapterId === 'phases-dates-budget' && chapterView === 'tool' && (
+              {activeChapterId === 'phase-0-discovery' && chapterView === 'tool' && (
+                <Chapter03DualCurriculum
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  currencyMode={currencyMode}
+                  convertDennisFee={convertDennisFee}
+                  setConvertDennisFee={setConvertDennisFee}
+                  phase0ExpensesUsd={phase0ExpensesUsd}
+                  setPhase0ExpensesUsd={setPhase0ExpensesUsd}
+                  phase0Model={phase0Model}
+                />
+              )}
+
+              {activeChapterId === 'phases-budget-roadmap' && chapterView === 'tool' && (
                 <Chapter04PhasesDatesBudget
                   isDark={isDark}
                   cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
                   textSecondary={textSecondary}
                   textMuted={textMuted}
                   currencyMode={currencyMode}
@@ -388,25 +406,7 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'fintech-tax-mentors' && chapterView === 'tool' && (
-                <Chapter05FintechTaxMentors
-                  isDark={isDark}
-                  cardSurface={cardSurface}
-                  elevatedSurface={elevatedSurface}
-                  textSecondary={textSecondary}
-                  textMuted={textMuted}
-                  currencyMode={currencyMode}
-                  visaMode={visaMode}
-                  setVisaMode={setVisaMode}
-                  selectedJurisdiction={selectedJurisdiction}
-                  setSelectedJurisdiction={setSelectedJurisdiction}
-                  mentorCompUsd={mentorCompUsd}
-                  setMentorCompUsd={setMentorCompUsd}
-                  taxSim={taxSim}
-                />
-              )}
-
-              {activeChapterId === 'phases-dates-budget' && chapterView === 'economics' && (
+              {activeChapterId === 'appendices-underwriting' && chapterView === 'tool' && (
                 <Chapter06UnitEconomics
                   isDark={isDark}
                   cardSurface={cardSurface}
@@ -424,11 +424,38 @@ export default function App() {
                 />
               )}
 
-              {activeChapterId === 'team-governance' && chapterView === 'tool' && (
-                <Chapter07TeamGovernance
+              {activeChapterId === 'appendices-underwriting' && chapterView === 'pipeline' && (
+                <Chapter02CoalitionEsoDeals
                   isDark={isDark}
                   cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
                   textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  selectedCircleIdx={selectedCircleIdx}
+                  setSelectedCircleIdx={setSelectedCircleIdx}
+                  orgCategoryFilter={orgCategoryFilter}
+                  setOrgCategoryFilter={setOrgCategoryFilter}
+                  orgSearchQuery={orgSearchQuery}
+                  setOrgSearchQuery={setOrgSearchQuery}
+                  filteredOrgs={filteredOrgs}
+                />
+              )}
+
+              {activeChapterId === 'appendices-underwriting' && chapterView === 'tax' && (
+                <Chapter05FintechTaxMentors
+                  isDark={isDark}
+                  cardSurface={cardSurface}
+                  elevatedSurface={elevatedSurface}
+                  textSecondary={textSecondary}
+                  textMuted={textMuted}
+                  currencyMode={currencyMode}
+                  visaMode={visaMode}
+                  setVisaMode={setVisaMode}
+                  selectedJurisdiction={selectedJurisdiction}
+                  setSelectedJurisdiction={setSelectedJurisdiction}
+                  mentorCompUsd={mentorCompUsd}
+                  setMentorCompUsd={setMentorCompUsd}
+                  taxSim={taxSim}
                 />
               )}
 

@@ -1,14 +1,217 @@
 import { useState } from 'react';
 import { withGlossaryTerms } from '../components/GlossaryText';
-import { CheckCircle2, ChevronDown, Search } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Lock, Search, Sparkles } from 'lucide-react';
 import { AnsanmLogo } from '../components/logos/AnsanmLogo';
 import { CdfaLogo } from '../components/logos/CdfaLogo';
 import { PartnerPill } from '../components/logos/PartnerMarks';
 import {
   DEAL_CIRCLES,
+  DXM_READINESS_TIERS,
   STANDARD_DEAL_PACKAGES,
   MASTER_ORG_DIRECTORY,
 } from '../data/coalitionAndDeals';
+
+export function Chapter02DxmExplorer({
+  isDark,
+  cardSurface,
+  elevatedSurface,
+  textSecondary,
+  textMuted,
+}) {
+  const [selectedTier, setSelectedTier] = useState<string | number>('ALL');
+  const accentCoral = isDark ? 'text-[#FF8E72]' : 'text-[#C2410C]';
+  const accentEmerald = isDark ? 'text-[#34D399]' : 'text-[#047857]';
+  const accentIndigo = isDark ? 'text-[#A59BFF]' : 'text-[#4338CA]';
+  const accentMagenta = isDark ? 'text-[#E879C0]' : 'text-[#9D174D]';
+
+  const visibleTiers =
+    selectedTier === 'ALL' ? DXM_READINESS_TIERS : [DXM_READINESS_TIERS[Number(selectedTier)]];
+
+  return withGlossaryTerms(
+    <div className="space-y-7">
+      {/* Sovereign Stack & Progressive DXP Evolution */}
+      <div className={`rounded-3xl border p-6 sm:p-9 ${cardSurface}`}>
+        <div className="pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
+          <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentIndigo}`}>
+            Not Starting From Zero • Sovereign Caribbean Cloud Foundation
+          </span>
+          <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
+            How Progressive DXP Software Extends Live Sovereign Ansanm COS
+          </h3>
+          <p className={`text-sm sm:text-[0.95rem] leading-[1.72] mt-2 max-w-3xl ${textSecondary}`}>
+            While the <strong>DXP</strong> layer itself is architected pragmatically as we go
+            (informed by our team’s work with <strong>Tourism Sun Peaks</strong>), it sits directly
+            atop the already-built <strong>Ansanm Community Operating System (COS)</strong>—preparing
+            for its <strong>CEDA / IDB-funded CDTI</strong> launch by the{' '}
+            <strong>end of Q1 2027</strong>.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="dossier-kpi-card dossier-kpi-card--emerald p-5">
+            <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentEmerald}`}>
+              Already Live Today • Base Layer
+            </div>
+            <h4 className="ansanm-heading font-extrabold text-base sm:text-lg mt-1">
+              Sovereign Ansanm COS
+            </h4>
+            <p className={`text-sm mt-2 leading-[1.7] ${textSecondary}`}>
+              Authentication, identity, community management, and Matrix-powered{' '}
+              <strong>Ansanm Chat</strong> hosted on sovereign Caribbean infrastructure (shielded
+              from foreign cloud provider lock-in).
+            </p>
+          </div>
+
+          <div className="dossier-kpi-card dossier-kpi-card--coral p-5">
+            <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentCoral}`}>
+              Days 31–120 • Phase 1 Shipped
+            </div>
+            <h4 className="ansanm-heading font-extrabold text-base sm:text-lg mt-1">
+              Concierge MVP + First Live DXP v1
+            </h4>
+            <p className={`text-sm mt-2 leading-[1.7] ${textSecondary}`}>
+              Searchable web/WhatsApp directory (≥ 50 verified Mahaut operators), 10-second WhatsApp
+              voice/photo supplier intake hooks, structured demand logging &amp; direct P2P/B2C
+              payments (zero pooled escrow).
+            </p>
+          </div>
+
+          <div className="dossier-kpi-card dossier-kpi-card--indigo p-5">
+            <div className={`text-[11px] font-extrabold uppercase tracking-wider ${accentIndigo}`}>
+              Months 5–10 &amp; Year 2+ • Scale
+            </div>
+            <h4 className="ansanm-heading font-extrabold text-base sm:text-lg mt-1">
+              Full Progressive DXP &amp; Replication
+            </h4>
+            <p className={`text-sm mt-2 leading-[1.7] ${textSecondary}`}>
+              AI itinerary &amp; local weekend-discovery builder, PMS/ticketing connectors
+              (Showpass, AdmitONE, Eventbrite), compliant PayFac settlement, and replication across
+              Barbados, St. Lucia, Sun Peaks, Bar Harbor &amp; Sintra.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive 3-Tier Level-Playing-Field Readiness Explorer */}
+      <div className={`rounded-3xl border p-6 sm:p-9 ${cardSurface}`}>
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
+          <div>
+            <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
+              Grassroots First • Equal Footing Across Every Readiness Level
+            </span>
+            <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
+              Three-Tier Coordinated Participation Model
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter participation readiness tiers">
+            <button
+              type="button"
+              aria-pressed={selectedTier === 'ALL'}
+              onClick={() => setSelectedTier('ALL')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                selectedTier === 'ALL'
+                  ? 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-xs'
+                  : isDark
+                  ? 'bg-[#101324] border-[#2A2E4D] text-[#CBD5E1]'
+                  : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#334155]'
+              }`}
+            >
+              All 3 Tiers
+            </button>
+            {DXM_READINESS_TIERS.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-pressed={selectedTier === idx}
+                onClick={() => setSelectedTier(idx)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                  selectedTier === idx
+                    ? 'bg-[#5B4BCC] text-white border-[#5B4BCC] shadow-xs'
+                    : isDark
+                    ? 'bg-[#101324] border-[#2A2E4D] text-[#CBD5E1]'
+                    : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#334155]'
+                }`}
+              >
+                Tier {idx + 1}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {visibleTiers.map((t, idx) => {
+            const tones = ['coral', 'emerald', 'indigo'] as const;
+            return (
+              <div
+                key={t.tier}
+                className={`dossier-item-card dossier-item-card--${tones[idx % tones.length]}`}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 className="ansanm-heading font-extrabold text-base sm:text-lg">{t.tier}</h4>
+                  <span className={`text-xs font-bold ${accentMagenta}`}>{t.who}</span>
+                </div>
+                <p className={`text-sm mt-2 leading-[1.72] ${textSecondary}`}>
+                  <strong>How Participation Works:</strong> {t.how}
+                </p>
+                <p className={`text-xs sm:text-sm mt-1.5 leading-[1.68] ${textMuted}`}>
+                  <strong>Settlement Rail:</strong> {t.payments}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Clean IP & Ownership Firewall */}
+      <div className={`rounded-3xl border p-6 sm:p-9 ${cardSurface}`}>
+        <div className="pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
+          <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentEmerald}`}>
+            Clean IP &amp; Fiduciary Separation
+          </span>
+          <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
+            MSME Royalty-Free Sovereignty vs. Ansanm DXM Commercial Equity IP
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className={`rounded-2xl p-6 border ${elevatedSurface}`}>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <Sparkles className={`w-4 h-4 ${accentEmerald}`} />
+              <span className={`text-xs font-extrabold uppercase tracking-wider ${accentEmerald}`}>
+                100% Owned by Local MSMEs (Royalty-Free)
+              </span>
+            </div>
+            <p className={`text-sm leading-[1.74] ${textSecondary}`}>
+              Every <strong>Shop DM Pay</strong> integration, Wave/Odoo inventory or bookkeeping
+              workflow, direct-booking page, and staff SOP built for an individual business through
+              their co-investment belongs <strong>100% outright to that business owner,
+              royalty-free</strong>—delivering lasting value whether or not they participate in
+              Ansanm DXM.
+            </p>
+          </div>
+
+          <div className={`rounded-2xl p-6 border ${elevatedSurface}`}>
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <Lock className={`w-4 h-4 ${accentIndigo}`} />
+              <span className={`text-xs font-extrabold uppercase tracking-wider ${accentIndigo}`}>
+                Proprietary Commercial IP Inside Standalone Ansanm
+              </span>
+            </div>
+            <p className={`text-sm leading-[1.74] ${textSecondary}`}>
+              Consulting frameworks, experience orchestration workflows, and the progressive{' '}
+              <strong>DXP</strong> product built atop <strong>Ansanm COS</strong> build durable
+              proprietary IP inside <strong>Ansanm</strong> on transparent{' '}
+              <strong>Dynamic Equity (Slicing Pie)</strong> + a <strong>12%–15% Youth Builder
+              ownership pool</strong>—with an airtight firewall ensuring zero civic/NGO/dev-bank
+              youth grants ever subsidize private commercial R&amp;D.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Chapter02CoalitionEsoDeals({
   isDark,
@@ -37,17 +240,17 @@ export function Chapter02CoalitionEsoDeals({
         <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-4 pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
           <div>
             <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
-              Demand-Side Deal Engine • Starting Hyper-Local &amp; Expanding Outward
+              Appendix B • Inside-Out Demand Pipeline &amp; Institutional Backing
             </span>
             <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
-              Five Concentric Circles of Deal Flow (Mahaut &rarr; DAIC &rarr; CCAC &rarr; BCCI &amp; CDFA/FiX27 &rarr; NA/EU)
+              Five Concentric Circles (Mahaut &rarr; DAIC &rarr; CCAC &rarr; Barbados/St. Lucia &rarr; NA/EU &amp; Boutique Towns)
             </h3>
             <p className={`text-sm sm:text-[0.95rem] leading-[1.72] mt-2 max-w-3xl ${textSecondary}`}>
-              Initial Ansanm Hub conversations are <strong>already completed with CCAC
-              (Council of Caribbean Associations – Canada, <code>caribbeancouncilcanada.org</code>)
-              and BCCI (Barbados Chamber of Commerce &amp; Industry)</strong>—both ready to
-              engage their members—alongside <strong>CDFA / FiX27</strong>,{' '}
-              <strong>DRA</strong>, and outreach to the <strong>Dominica Chamber (DAIC)</strong>.
+              Initial conversations are <strong>already complete with CCAC
+              (<code>caribbeancouncilcanada.org</code>) and BCCI (Barbados Chamber)</strong>,
+              paired with Greg Albrecht’s active late-January Barbados tourism-experience work,{' '}
+              <strong>CDFA / FiX27</strong>, <strong>DRA</strong>, <strong>DAIC</strong>, and
+              foundational <strong>CEDA, IDB, UWI &amp; CTU</strong> champions.
             </p>
           </div>
           <span
@@ -55,7 +258,7 @@ export function Chapter02CoalitionEsoDeals({
               isDark ? 'bg-[#10B981]/20 text-[#34D399]' : 'bg-[#D1FAE5] text-[#047857]'
             }`}
           >
-            <CheckCircle2 className="w-4 h-4" />5 Pre-Committed Clients Locked Pre-Day 1
+            <CheckCircle2 className="w-4 h-4" />5 Pre-Signed Clients Locked Before Day 31
           </span>
         </div>
 
@@ -110,25 +313,27 @@ export function Chapter02CoalitionEsoDeals({
               </div>
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
                 <PartnerPill partnerKey="BCCI" height={22} />
-                <PartnerPill partnerKey="FIX27" height={22} />
+                <PartnerPill partnerKey="ORBTRONICS" height={20} />
               </div>
-              <div className="ansanm-heading text-sm font-extrabold">BCCI, CDFA, FiX27 &amp; OECS</div>
+              <div className="ansanm-heading text-sm font-extrabold">Barbados, St. Lucia &amp; Dev Banks</div>
               <div className={`text-xs leading-relaxed mt-1 ${textMuted}`}>
-                BCCI ready to engage + self-funded FiX27 Lounge, BRIDGE &amp; CARDTP
+                BCCI &amp; BTMI tourism work, Orbtronics, CEDA BRIDGE, CDB &amp; self-funded FiX27
               </div>
             </div>
 
             <div className="dossier-item-card dossier-item-card--indigo md:col-span-2 xl:col-span-2">
               <div className={`text-[11px] font-extrabold uppercase tracking-wider mb-2 ${accentIndigo}`}>
-                Circle 5 • NA &amp; EU Export
+                Circle 5 • NA/EU Squads &amp; Boutique Destinations
               </div>
               <div className="flex flex-wrap items-center gap-2 mb-2.5">
                 <PartnerPill partnerKey="DX_ALLIANCE" height={22} />
                 <PartnerPill partnerKey="CLOUD_CARIB" height={22} />
               </div>
-              <div className="ansanm-heading text-sm font-extrabold">NA/EU Payment-Ops &amp; RegTech Squads</div>
+              <div className="ansanm-heading text-sm font-extrabold">
+                Zero-EOR Fintech Squads + Sun Peaks, Bar Harbor &amp; Sintra
+              </div>
               <div className={`text-xs leading-relaxed mt-1 ${textMuted}`}>
-                Nearshore payment operations, EU MiCA CASPs &amp; AI compliance buyers under zero-EOR contracts
+                USD 75/hr Payment-Ops &amp; RegTech Squads + boutique small-town Ansanm DXM replication
               </div>
             </div>
           </div>

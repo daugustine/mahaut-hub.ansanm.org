@@ -1,21 +1,78 @@
-import { Compass, Scale, Handshake, GraduationCap, Calendar, TrendingUp, ShieldCheck, BookOpen } from 'lucide-react';
-import { DOSSIER_TITLE, GLOSSARY_ITEMS, sections } from './dossier';
+import {
+  Compass,
+  MapPin,
+  Layers,
+  Handshake,
+  SearchCheck,
+  Calendar,
+  TrendingUp,
+  BookOpen,
+} from 'lucide-react';
+import { DOSSIER_SUBTITLE, DOSSIER_TITLE, GLOSSARY_ITEMS, sections } from './dossier';
 
 const navigation = [
-  { id: 'exec-summary', shortTitle: 'Pitch & Executive Summary', icon: Compass, tool: 'Pilot at a Glance' },
-  { id: 'msme-remote-balance', shortTitle: 'The Business Case', icon: Scale, tool: 'Explore the business model' },
-  { id: 'coalition-eso-deals', shortTitle: 'Partners & Customers', icon: Handshake, tool: 'Explore the partner directory' },
-  { id: 'dual-curriculum', shortTitle: 'Training Builders & Owners', icon: GraduationCap },
-  { id: 'phases-dates-budget', shortTitle: 'Timeline, Budget & Day-90 Gates', icon: Calendar, tool: 'Compare pilot budgets' },
-  { id: 'fintech-tax-mentors', shortTitle: 'Fintech, Tax & Mentors', icon: TrendingUp, tool: 'Try the relocation calculator' },
-  { id: 'team-governance', shortTitle: 'Leadership & Governance', icon: ShieldCheck, tool: 'Meet the team' },
-  { id: 'executive-glossary', shortTitle: `Glossary (${GLOSSARY_ITEMS.length})`, icon: BookOpen },
+  {
+    id: 'exec-summary',
+    shortTitle: 'Executive Summary',
+    icon: Compass,
+    tool: '120-Day Launch Snapshot',
+  },
+  {
+    id: 'strategic-context',
+    shortTitle: 'Part 1: Strategic Context & Mahaut',
+    icon: MapPin,
+    tool: 'Demand & Mahaut Asset Explorer',
+  },
+  {
+    id: 'ansanm-dxm-architecture',
+    shortTitle: 'Part 2: Ansanm DXM & DXP Product',
+    icon: Layers,
+    tool: 'DXM & 3-Tier Readiness Explorer',
+  },
+  {
+    id: 'strategic-alliance',
+    shortTitle: 'Part 3: The Strategic Alliance',
+    icon: Handshake,
+    tool: 'Alliance Bench & Coalition',
+  },
+  {
+    id: 'phase-0-discovery',
+    shortTitle: 'Part 4: Phase 0 Discovery (USD 15k)',
+    icon: SearchCheck,
+    tool: 'Phase 0 Fee & Tranche Modeler',
+  },
+  {
+    id: 'phases-budget-roadmap',
+    shortTitle: 'Part 5: 120-Day Delivery & Hub Budget',
+    icon: Calendar,
+    tool: 'Compare Phase 1 Hub Budgets',
+  },
+  {
+    id: 'appendices-underwriting',
+    shortTitle: 'Appendices A–C: Economics & Tax',
+    icon: TrendingUp,
+    tool: 'Unit Economics Lab',
+  },
+  {
+    id: 'executive-glossary',
+    shortTitle: `Appendix D: Glossary (${GLOSSARY_ITEMS.length})`,
+    icon: BookOpen,
+  },
 ];
 
-if (sections.length !== navigation.length) throw new Error('Dossier sections and chapter navigation do not match');
+if (sections.length !== navigation.length) {
+  throw new Error(
+    `Dossier sections (${sections.length}) and chapter navigation (${navigation.length}) do not match`
+  );
+}
+
+export { DOSSIER_SUBTITLE, DOSSIER_TITLE };
+
 export const CHAPTERS = navigation.map((chapter, i) => ({
   ...chapter,
   num: String(i).padStart(2, '0'),
+  partLabel: sections[i].partLabel,
   title: i === 0 ? DOSSIER_TITLE : sections[i].title,
+  subtitle: i === 0 ? DOSSIER_SUBTITLE : undefined,
   nodes: sections[i].nodes,
 }));

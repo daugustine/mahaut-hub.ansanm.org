@@ -102,11 +102,11 @@ export function GlossaryDrawer({
         <div className="space-y-3.5 flex-1 overflow-y-auto pr-1">
           {filteredGlossary.map((item, i) => {
             const ledgerNum = GLOSSARY_ITEMS.indexOf(item) + 1;
-            const tone = /Core/i.test(item.category)
+            const tone = /DXM|Platform/i.test(item.category)
               ? 'indigo'
-              : /Fintech|Web3/i.test(item.category)
+              : /Payments|Squads/i.test(item.category)
               ? 'magenta'
-              : /MSME|Policy/i.test(item.category)
+              : /Governance/i.test(item.category)
               ? 'emerald'
               : 'coral';
             return (

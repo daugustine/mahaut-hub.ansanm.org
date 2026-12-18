@@ -298,20 +298,20 @@ html {
   border-top-color: #34D399;
 }
 
-/* Budget Table Financial Summary Rows (styled without mutating <tr> attributes) */
+/* Budget & Financial Summary Table Rows */
 .dossier-table--budget table {
   min-width: 50rem;
 }
 
 .dossier-table--budget th:first-child,
 .dossier-table--budget td:first-child {
-  width: 22%;
-  min-width: 11.5rem;
+  width: 24%;
+  min-width: 12rem;
 }
 
 .dossier-table--budget th:nth-child(2),
 .dossier-table--budget td:nth-child(2) {
-  width: 48%;
+  width: 46%;
   min-width: 21rem;
 }
 
@@ -320,14 +320,6 @@ html {
   text-align: right;
   width: 15%;
   min-width: 9rem;
-}
-
-.dossier-table--budget tbody tr:nth-last-child(3) {
-  background: #F1F5F9;
-  font-weight: 600;
-}
-[data-theme="dark"] .dossier-table--budget tbody tr:nth-last-child(3) {
-  background: #1B1F3A;
 }
 
 .dossier-table--budget tbody tr:nth-last-child(2) {
@@ -343,20 +335,24 @@ html {
   color: #6EE7B7;
 }
 
-.dossier-table--budget tbody tr:nth-last-child(1) {
+.dossier-table--budget tbody tr:nth-last-child(1),
+.dossier-table--summary tbody tr:last-child {
   background: #FFF7ED;
   border-top: 2px solid #EA580C;
 }
-.dossier-table--budget tbody tr:nth-last-child(1) td {
+.dossier-table--budget tbody tr:nth-last-child(1) td,
+.dossier-table--summary tbody tr:last-child td {
   font-size: 0.98rem;
   font-weight: 700;
   color: #9A3412;
 }
-[data-theme="dark"] .dossier-table--budget tbody tr:nth-last-child(1) {
+[data-theme="dark"] .dossier-table--budget tbody tr:nth-last-child(1),
+[data-theme="dark"] .dossier-table--summary tbody tr:last-child {
   background: rgba(255, 142, 114, 0.14);
   border-top: 2px solid #FF8E72;
 }
-[data-theme="dark"] .dossier-table--budget tbody tr:nth-last-child(1) td {
+[data-theme="dark"] .dossier-table--budget tbody tr:nth-last-child(1) td,
+[data-theme="dark"] .dossier-table--summary tbody tr:last-child td {
   color: #FFBDAD;
 }
 
@@ -595,5 +591,26 @@ summary:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  aside,
+  .blob-a,
+  .blob-b,
+  .ansanm-dot-grid,
+  .no-print,
+  [role="radiogroup"] {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  .dossier-sheet,
+  .dossier-meta-card {
+    box-shadow: none !important;
+    break-inside: avoid-page;
   }
 }

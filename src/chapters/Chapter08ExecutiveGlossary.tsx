@@ -3,11 +3,11 @@ import { Search } from 'lucide-react';
 import { GLOSSARY_CATEGORIES, GLOSSARY_ITEMS } from '../data/glossary';
 
 function getCategoryCardTone(category: string): 'indigo' | 'coral' | 'magenta' | 'emerald' {
-  if (/Core/i.test(category)) return 'indigo';
-  if (/Partner/i.test(category)) return 'coral';
-  if (/Fintech|Web3/i.test(category)) return 'magenta';
-  if (/MSME|Policy/i.test(category)) return 'emerald';
-  return 'coral';
+  if (/DXM|Platform/i.test(category)) return 'indigo';
+  if (/Coalition|Chamber/i.test(category)) return 'coral';
+  if (/Payments|Squads/i.test(category)) return 'magenta';
+  if (/Governance/i.test(category)) return 'emerald';
+  return 'indigo';
 }
 
 export function Chapter08ExecutiveGlossary({
@@ -29,10 +29,10 @@ export function Chapter08ExecutiveGlossary({
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200/80 dark:border-[#2A2E4D]">
           <div>
             <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentIndigo}`}>
-              Reference Ledger • {GLOSSARY_ITEMS.length} Synchronized Definitions
+              Appendix D • {GLOSSARY_ITEMS.length} Curated Executive Definitions
             </span>
             <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
-              Search &amp; Filter Every Term, Partner, Regulation &amp; Financial Metric
+              Search &amp; Filter Key Terms, Partners &amp; Governance Safeguards
             </h3>
           </div>
 
@@ -43,7 +43,7 @@ export function Chapter08ExecutiveGlossary({
               aria-label="Search executive glossary"
               value={glossaryQuery}
               onChange={(e) => setGlossaryQuery(e.target.value)}
-              placeholder={`Search ${GLOSSARY_ITEMS.length} terms (e.g., CCAC, MiCA, RocketShip)...`}
+              placeholder={`Search ${GLOSSARY_ITEMS.length} terms (e.g., Ansanm DXM, COS, PayFac, Shop DM)...`}
               className={`w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm border ${
                 isDark
                   ? 'bg-[#101324] border-[#2A2E4D] text-white'

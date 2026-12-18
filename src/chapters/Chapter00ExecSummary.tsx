@@ -1,14 +1,48 @@
 import { ArrowRight } from 'lucide-react';
 import { withGlossaryTerms } from '../components/GlossaryText';
+import { AnsanmLogo } from '../components/logos/AnsanmLogo';
 import { CdfaLogo } from '../components/logos/CdfaLogo';
 import { PartnerPill } from '../components/logos/PartnerMarks';
 import { formatMoney } from '../utils/currency';
 
+const DXM_FOUR_PILLARS = [
+  {
+    step: '01 • Strategy Core',
+    title: 'Destination & Experience Consulting',
+    detail:
+      'Force Four Management (Greg Albrecht) + local cultural specialists audit grassroots-to-hotel assets and design experiences for visitors and weekend local explorers.',
+    tone: 'coral',
+  },
+  {
+    step: '02 • Dual Storytelling',
+    title: 'Foreign, Diaspora & 365-Day Local Comms',
+    detail:
+      'Heather’s travel-trade PR team drives overseas stay-over demand while Ayodele "Ayo" Andrew inspires Dominicans to discover their own parish and island year-round.',
+    tone: 'magenta',
+  },
+  {
+    step: '03 • Human Facilitation',
+    title: 'Lean Concierge Operations ("Eyes & Ears")',
+    detail:
+      '8–10 vetted Mahaut young adults verify ≥ 50 local hosts, farmers, fishers, cooks, and guides across 15 communities and fulfill inquiries hands-on from Day 31.',
+    tone: 'emerald',
+  },
+  {
+    step: '04 • Sovereign Tech Enabler',
+    title: 'Progressive Proprietary DXP (Atop Ansanm COS)',
+    detail:
+      'Built pragmatically atop live sovereign Ansanm COS (auth, identity, community & Matrix Ansanm Chat; end-of-Q1-2027 CDTI launch)—shipping v1 inside 120 days.',
+    tone: 'indigo',
+  },
+] as const;
+
 export function Chapter00ExecSummary({
   isDark,
   elevatedSurface,
+  textSecondary,
   textMuted,
   currencyMode,
+  phase0Model,
   phase1Budget,
   includeIdealModule,
   setIncludeIdealModule,
@@ -31,10 +65,10 @@ export function Chapter00ExecSummary({
         <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
           <div>
             <div className={`text-[11px] font-extrabold uppercase tracking-[0.09em] ${accentIndigo}`}>
-              Executive Snapshot • Phase 1 Key Metrics
+              Executive Snapshot • 120-Day Launch Window &amp; Blended Capital Stack
             </div>
             <h2 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
-              90-Day Mahaut Pilot at a Glance
+              Ansanm DXM &amp; The Mahaut Experience at a Glance
             </h2>
           </div>
           <button
@@ -49,107 +83,168 @@ export function Chapter00ExecSummary({
                 : 'bg-[#F8FAFC] text-[#334155] border-[#CBD5E1] hover:border-[#5B4BCC]'
             }`}
           >
-            {includeIdealModule ? 'Optional +USD 25k Module: ON' : 'Optional +USD 25k Module: OFF'}
+            {includeIdealModule
+              ? 'Phase 1 Turnkey (+USD 25k): ON'
+              : 'Phase 1 Turnkey (+USD 25k): OFF'}
           </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="dossier-kpi-card dossier-kpi-card--coral p-5 sm:p-6">
-            <div className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
-              {includeIdealModule ? 'Ideal Full Net Ask' : 'Lean Core Net Ask'}
+            <div className="flex items-center justify-between gap-2">
+              <div className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
+                Days 1–15 • Phase 0 Discovery Ceiling
+              </div>
+              <button
+                type="button"
+                onClick={() => goToChapter('phase-0-discovery')}
+                className={`text-xs font-bold hover:underline inline-flex items-center gap-1 ${accentCoral}`}
+              >
+                Model Fee <ArrowRight className="w-3 h-3" />
+              </button>
+            </div>
+            <div className="ansanm-heading text-2xl sm:text-[1.65rem] font-extrabold mt-1.5">
+              {formatMoney(phase0Model.totalCashOutlayUsd, currencyMode)}
+            </div>
+            <p className={`text-sm leading-relaxed mt-2 ${textMuted}`}>
+              {formatMoney(12000, currencyMode, true)} fixed consulting fee (Greg Albrecht + Dennis
+              Augustine) + up to {formatMoney(3000, currencyMode, true)} capped receipted expenses •
+              Private/commercial wall &amp; No-Obligation Go/Pivot/Stop Gate.
+            </p>
+          </div>
+
+          <div className="dossier-kpi-card dossier-kpi-card--emerald p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-2">
+              <div className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentEmerald}`}>
+                Days 16–120 • {includeIdealModule ? 'Phase 1 Turnkey Hub Ask' : 'Phase 1 Lean Core Hub Ask'}
+              </div>
+              <button
+                type="button"
+                onClick={() => goToChapter('phases-budget-roadmap')}
+                className={`text-xs font-bold hover:underline inline-flex items-center gap-1 ${accentEmerald}`}
+              >
+                See Budget <ArrowRight className="w-3 h-3" />
+              </button>
             </div>
             <div className="ansanm-heading text-2xl sm:text-[1.65rem] font-extrabold mt-1.5">
               {formatMoney(phase1Budget.totalNet, currencyMode)}
             </div>
             <p className={`text-sm leading-relaxed mt-2 ${textMuted}`}>
-              {includeIdealModule
-                ? `${formatMoney(phase1Budget.totalGross, currencyMode, true)} gross ceiling (incl. optional +USD 25k capacity module) minus ${formatMoney(phase1Budget.clientOffset, currencyMode, true)} in pre-signed client revenue.`
-                : `${formatMoney(phase1Budget.coreGross, currencyMode, true)} core ceiling minus ${formatMoney(phase1Budget.clientOffset, currencyMode, true)} locked client revenue (optional +${formatMoney(25000, currencyMode, true)} module available).`}
-            </p>
-          </div>
-
-          <div className="dossier-kpi-card dossier-kpi-card--emerald p-5 sm:p-6">
-            <div className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentEmerald}`}>
-              Early Mahaut Wins (90 Days)
-            </div>
-            <div className="ansanm-heading text-2xl sm:text-[1.65rem] font-extrabold mt-1.5">
-              8–10 Youth • 5 Clients
-            </div>
-            <p className={`text-sm leading-relaxed mt-2 ${textMuted}`}>
-              3 independent Mahaut SMEs on 2-step co-pays + 2 Payment-Ops &amp; RegTech export sprints.
+              {formatMoney(phase1Budget.totalGross, currencyMode, true)} gross ceiling minus{' '}
+              {formatMoney(phase1Budget.clientOffset, currencyMode, true)} pre-signed clients • Ships
+              Concierge MVP (≥ 50 operators), 3–5 MSME upgrades, 2 export sprints &amp; live DXP v1
+              (+ modular Comms Pool).
             </p>
           </div>
 
           <div className="dossier-kpi-card dossier-kpi-card--magenta p-5 sm:p-6">
             <div className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentMagenta}`}>
-              2027 Dominica Tax &amp; Skills Edge
+              Two Reinforcing Demand Engines (365 Days/Yr)
             </div>
             <div className="ansanm-heading text-2xl sm:text-[1.65rem] font-extrabold mt-1.5">
-              10% Flat PIT • 1:3 Understudy
+              Visitors + Local Residents
             </div>
             <p className={`text-sm leading-relaxed mt-2 ${textMuted}`}>
-              Effective Jan 1, 2027 (&gt;XCD 30k) + Oct 2026 EU Whitelist + mandatory local skill transfer.
+              Serves incoming stay-over visitors &amp; diaspora (~98.7k–112.2k arrivals; USD 107M
+              receipts) AND Dominicans discovering their own parish and island all year long.
             </p>
           </div>
 
           <div className="dossier-kpi-card dossier-kpi-card--indigo p-5 sm:p-6">
             <div className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentIndigo}`}>
-              Export Cross-Subsidy Engine
+              Clean Ownership &amp; Export Cross-Subsidy
             </div>
             <div className="ansanm-heading text-2xl sm:text-[1.65rem] font-extrabold mt-1.5">
-              53.3% Squads Margin
+              53.3% Squads Margin • 3 Gates
             </div>
             <p className={`text-sm leading-relaxed mt-2 ${textMuted}`}>
-              USD 75/hr international Payment-Ops &amp; RegTech pods keep local Dominican SME kits affordable.
+              100% royalty-free MSME ownership of direct upgrades; proprietary Ansanm DXM / DXP IP
+              on Dynamic Equity (12%–15% youth pool) gated by Day-120 Independent Audit.
             </p>
           </div>
         </div>
 
-        {/* Clean Two-Row Partner Summary (Core/Launch Coalition vs. Chamber/Talent Allies) */}
-        <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-[#2A2E4D] space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className={`text-xs font-extrabold uppercase tracking-[0.08em] ${textMuted}`}>
-              Verified Ecosystem Backbone • Two Clear Layers
+        {/* Four Integrated Pillars of Ansanm DXM */}
+        <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-[#2A2E4D]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className={`text-xs font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
+              One Integrated Organization &amp; Product-and-Service Offering (Ansanm DXM)
             </span>
             <button
               type="button"
-              onClick={() => goToChapter('coalition-eso-deals')}
+              onClick={() => goToChapter('ansanm-dxm-architecture')}
+              className={`text-sm font-bold hover:underline inline-flex items-center gap-1.5 ${accentIndigo}`}
+            >
+              Explore DXM &amp; DXP Architecture <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {DXM_FOUR_PILLARS.map((p) => (
+              <div key={p.step} className={`dossier-item-card dossier-item-card--${p.tone}`}>
+                <div className={`text-[11px] font-extrabold uppercase tracking-wider ${textMuted}`}>
+                  {p.step}
+                </div>
+                <h3 className="ansanm-heading text-base sm:text-[1.05rem] font-extrabold mt-1">
+                  {p.title}
+                </h3>
+                <p className={`text-sm mt-1.5 leading-[1.7] ${textSecondary}`}>{p.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Two-Layer Alliance & Institutional Backbone */}
+        <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-[#2A2E4D] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className={`text-xs font-extrabold uppercase tracking-[0.08em] ${textMuted}`}>
+              Standalone Ansanm Entity • Institutional Continuity &amp; Strategic Alliance
+            </span>
+            <button
+              type="button"
+              onClick={() => goToChapter('strategic-alliance')}
               className={`text-sm font-bold hover:underline inline-flex items-center gap-1.5 ${accentCoral}`}
             >
-              See Full Partner Roles <ArrowRight className="w-3.5 h-3.5" />
+              Meet the Full Alliance <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
           <div className={`rounded-2xl p-5 border ${elevatedSurface}`}>
             <div className={`text-xs font-extrabold uppercase tracking-wider mb-3 ${accentIndigo}`}>
-              Layer 1 • Core Anchors, Committed Regional Launch Campaign &amp; Free CARIBEquity ESO
+              Layer 1 • Core Ansanm COS, Force Four Alliance, CDFA Rails &amp; Foundational Institutions
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <PartnerPill partnerKey="DX_ALLIANCE" height={26} />
+              <div className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white dark:bg-[#181C2A] border border-[#E2E8F0] dark:border-[#373755] shadow-xs">
+                <AnsanmLogo isDark={isDark} size={24} />
+              </div>
+              <span className="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-[#5B4BCC]/12 text-[#4338CA] dark:text-[#C4B5FD] border border-[#5B4BCC]/30">
+                Force Four Management
+              </span>
               <div className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] shadow-xs">
                 <CdfaLogo variant="secondary" isDark={false} size={24} />
               </div>
               <PartnerPill partnerKey="CEDA" height={26} />
               <PartnerPill partnerKey="IDB" height={26} />
               <PartnerPill partnerKey="CTU" height={26} />
-              <PartnerPill partnerKey="CLOUD_CARIB" height={26} />
               <PartnerPill partnerKey="UWI" height={26} />
+              <PartnerPill partnerKey="CLOUD_CARIB" height={26} />
               <PartnerPill partnerKey="ORBTRONICS" height={24} />
             </div>
           </div>
 
           <div className={`rounded-2xl p-5 border ${elevatedSurface}`}>
             <div className={`text-xs font-extrabold uppercase tracking-wider mb-3 ${accentEmerald}`}>
-              Layer 2 • Chamber Demand (Inside-Out), Local Graduate Pipeline &amp; Regional Mobility
+              Layer 2 • Inside-Out Chambers, Graduate Talent, Regional Mobility &amp; Dynamic Equity
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <PartnerPill partnerKey="DSC" height={26} />
               <PartnerPill partnerKey="DAIC" height={26} />
               <PartnerPill partnerKey="BCCI" height={26} />
               <PartnerPill partnerKey="CCAC" height={26} />
-              <PartnerPill partnerKey="FIX27" height={26} />
-              <PartnerPill partnerKey="OECS" height={24} />
               <PartnerPill partnerKey="CARICOM" height={26} />
+              <PartnerPill partnerKey="OECS" height={24} />
+              <PartnerPill partnerKey="SLICING_PIE" height={24} />
+              <PartnerPill partnerKey="MATRIX" height={22} />
             </div>
           </div>
         </div>

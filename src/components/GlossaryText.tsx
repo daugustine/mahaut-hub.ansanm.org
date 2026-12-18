@@ -31,7 +31,8 @@ function GlossaryTerm({ word, entry }: { word: string; entry: GlossaryEntry }) {
   );
 }
 
-export function GlossaryText({ text }: { text: string }) {
+function renderSegmentWithGlossary(text: string, keyPrefix: string): ReactNode {
+  if (!text) return null;
   const parts: ReactNode[] = [];
   let end = 0;
   for (const { index, word, entry } of glossaryMatches(text)) {
@@ -49,7 +50,7 @@ export function GlossaryText({ text }: { text: string }) {
         parts.push(before);
       }
       parts.push(
-        <span key={index} className="whitespace-nowrap">
+        <span key={`${keyPrefix}-${index}`} className="whitespace-nowrap">
           {prefix}
           <GlossaryTerm word={word} entry={entry} />
           {suffix}
@@ -57,11 +58,28 @@ export function GlossaryText({ text }: { text: string }) {
       );
       end = index + word.length + suffix.length;
     } else {
-      parts.push(before, <GlossaryTerm key={index} word={word} entry={entry} />);
+      parts.push(before, <GlossaryTerm key={`${keyPrefix}-${index}`} word={word} entry={entry} />);
       end = index + word.length;
     }
   }
   return <Fragment>{parts}{text.slice(end)}</Fragment>;
+}
+
+export function GlossaryText({ text }: { text: string }) {
+  if (!/<br\s*\/?>/i.test(text)) {
+    return <Fragment>{renderSegmentWithGlossary(text, 'g')}</Fragment>;
+  }
+  const segments = text.split(/<br\s*\/?>/gi);
+  return (
+    <Fragment>
+      {segments.map((seg, idx) => (
+        <Fragment key={idx}>
+          {idx > 0 && <br />}
+          {renderSegmentWithGlossary(seg, `g-${idx}`)}
+        </Fragment>
+      ))}
+    </Fragment>
+  );
 }
 
 // Annotate prose, not headings, control labels, link targets, media embeds, or chart/component internals.

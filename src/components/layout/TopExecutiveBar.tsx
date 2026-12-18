@@ -1,8 +1,7 @@
 import React from 'react';
-import { BookOpen, FileDown, LogOut, Menu, Moon, Sun, UserCheck } from 'lucide-react';
+import { BookOpen, LogOut, Menu, Moon, Printer, Sun, UserCheck } from 'lucide-react';
 import { AnsanmLogo } from '../logos/AnsanmLogo';
 import { GLOSSARY_ITEMS } from '../../data/glossary';
-import { DOSSIER_PDF_DOWNLOAD_URL, DOSSIER_PDF_FILENAME } from '../../data/mediaAssets';
 import type { AuthSession } from './LoginModal';
 
 export function TopExecutiveBar({
@@ -65,23 +64,23 @@ export function TopExecutiveBar({
                 : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#334155]'
             }`}
           >
-            From Mahaut, With Love • Reconciled 2027–2028 Edition
+            Ansanm DXM &amp; The Mahaut Experience • 120-Day Launch Dossier
           </span>
         </div>
 
-        {/* Right Controls: Persistent PDF Download, Currency, Glossary, Light/Dark & Partner Session */}
+        {/* Right Controls: Print/Save PDF, Currency, Glossary, Light/Dark & Partner Session */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <a
-            href={DOSSIER_PDF_DOWNLOAD_URL}
-            download={DOSSIER_PDF_FILENAME}
-            aria-label={`Download Dossier PDF (${DOSSIER_PDF_FILENAME})`}
-            title={`Download ${DOSSIER_PDF_FILENAME}`}
-            className="inline-flex items-center gap-1.5 p-2 min-[440px]:px-3 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all shrink-0"
+          <button
+            type="button"
+            onClick={() => window.print()}
+            aria-label="Print or save current dossier section as PDF"
+            title="Print or Save as PDF"
+            className="inline-flex items-center gap-1.5 p-2 min-[440px]:px-3 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-extrabold text-white bg-[#5B4BCC] hover:bg-[#4B3CB8] border border-[#5B4BCC] shadow-sm transition-all shrink-0 cursor-pointer"
           >
-            <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Download Dossier</span>
-            <span className="hidden min-[440px]:inline sm:hidden">Dossier</span>
-          </a>
+            <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Print / PDF</span>
+            <span className="hidden min-[440px]:inline sm:hidden">PDF</span>
+          </button>
 
           <div
             role="group"

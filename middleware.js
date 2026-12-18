@@ -284,7 +284,7 @@ export function renderLoginModalPage(errorMessage = '', prefillUsername = '') {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FAFAFA" id="login-theme-meta" />
+    <meta name="theme-color" content="#F4F6FB" id="login-theme-meta" />
     <title>Sign In | From Mahaut, With Love — Interactive Partner Dossier</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -299,7 +299,7 @@ export function renderLoginModalPage(errorMessage = '', prefillUsername = '') {
           if (saved === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
             var meta = document.getElementById('login-theme-meta');
-            if (meta) meta.setAttribute('content', '#0F0F1A');
+            if (meta) meta.setAttribute('content', '#0C0E1A');
           }
         } catch (e) {}
       })();
@@ -671,11 +671,11 @@ export function renderLoginModalPage(errorMessage = '', prefillUsername = '') {
 
         <span class="pill-badge">Partner &amp; Co-Investment Access</span>
         <h1 id="login-modal-title" class="heading-font">
-          From Mahaut, With Love — Interactive Dossier
+          Ansanm DXM &amp; The Mahaut Experience
         </h1>
         <p id="login-modal-desc" class="subtitle">
-          Sign in to read the plain-English dossier, explore the pilot budget,
-          and look up terms as you go.
+          Sign in to explore the 120-day strategic dossier, Phase 0 discovery proposal,
+          ring-fenced Hub budgets, and underwriting simulators.
         </p>
 
         <div
@@ -745,7 +745,7 @@ export function renderLoginModalPage(errorMessage = '', prefillUsername = '') {
         function syncThemeLabel() {
           var isDark = htmlEl.getAttribute('data-theme') === 'dark';
           if (themeBtn) themeBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
-          if (metaEl) metaEl.setAttribute('content', isDark ? '#0F0F1A' : '#FAFAFA');
+          if (metaEl) metaEl.setAttribute('content', isDark ? '#0C0E1A' : '#F4F6FB');
         }
         syncThemeLabel();
 

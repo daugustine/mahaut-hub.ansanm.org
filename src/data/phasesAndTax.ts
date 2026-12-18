@@ -1,53 +1,112 @@
-export const RECONCILED_PHASES = [
+export const PHASE_0_DELIVERABLES = [
   {
-    phase: 'Phase 0 • Readiness, Coalition Launch & Self-Funded FiX27 Lounge',
-    dates: 'January 5 – March 14, 2027 (10 Weeks)',
-    headline: 'Lock 5 Paying Clients, Seat Independent Panel & Capture Fintech Leads at FiX27',
-    budgetNote: 'USD 0 Mahaut Pilot Grant Cash (FiX27 Lounge Self-Funded via CDFA / DX Alliance)',
-    milestones: [
-      'Jan 5–26, 2027: Finalize accessible Canefield / Lower Belfast / Mahaut studio; initiate UWI MOU renewal (confirming zero Phase 1 deliverables depend on UWI or multilateral sign-offs); launch CEDA, IDB, CTU, Cloud Carib & UWI "Give-to-Get" campaign; open DAIC, BCCI & CCAC member deal intake; and—if the optional +USD 25k Ideal Module is co-funded—accelerate turnkey bilingual curriculum & sandbox packaging.',
-      'Jan 27–29, 2027 (FiX27, Barbados): Host fee-waived CDFA–Ansanm Headshot & Interview Lounge (Dennis Augustine & Galina Chernyshova, 6ix.studio) funded independently via CDFA / DX Alliance resources—earning a 6%–10% BD commission strictly on collected export contracts.',
-      'Feb 1 – Mar 14, 2027: Sign 5 pre-committed Cohort 1 contracts (USD 8,000 [XCD 21,600] offset: 3 independent Mahaut SMEs on 2-Step XCD 2,700 Charter Co-Pays + 2 USD 2,500 export sprints), contract the On-Island Resident Technical Floor Lead, and seat the non-partisan Independent 3-Person Selection Panel.'
-    ],
-    gate: '5 Signed Client Contracts + Named Resident Floor Lead + Seated Independent Panel Before Day 1'
+    num: '01',
+    title: 'Dual-Audience Destination Narrative & Rapid-Learning Storytelling Plan',
+    detail:
+      'Concrete strategy for overcoming the awareness barrier on both sides—adapting Mahaut’s and Dominica’s experiences for foreign stay-over travelers & returning diaspora (Force Four / Heather’s travel-trade PR team) AND igniting year-round local resident discovery (Ayo Andrew) alongside the Concierge.',
   },
   {
-    phase: 'Phase 1 (Ring 1) • The 90-Day Mahaut Pilot',
-    dates: 'March 15 – June 15, 2027 + June 16–30 Audit',
-    headline: 'Empower 8–10 Mahaut Youth & Ship 5 ROI-Verified Client Deployments',
-    budgetNote: 'Lean Core: USD 20k Net (USD 28k Gross) • Optional +USD 25k Ideal -> USD 45k Net',
-    milestones: [
-      'Weeks 1–2 (Mar 15–28): Run 2 Mahaut Corridor Listening Clinics; panel selects 8–10 Mahaut youth (BYOD + 4–6 Loaner Laptops + upland commute/meal buffer); complete SME CDTI Check-Ups & Week-2 ROI sign-offs.',
-      'Weeks 3–5 (Mar 29 – Apr 18): Deliver Playbook 1 & Playbook 2 Builder Lab supervised in person >=20–25 hrs/wk by the Resident Floor Lead alongside weekly 2-hr MSME Owner Clinics and free Orbtronics LaunchPad onboarding.',
-      'Weeks 6–12 (Apr 19 – Jun 15): Build, test, and launch 3 independent Dominican MSME upgrades + 2 export sprints; host Mahaut Demo Day; activate funded 60-day local SME warranty (USD 1,500 ring-fenced reserve).',
-      'June 16–30, 2027: Publish ring-fenced Independent Day-90 Financial & Impact Audit.'
-    ],
-    gate: 'Independently Audited Day-90 Report Passing >=75% Pure Market-Earned Income, >=80% Client ROI & Clean Books'
+    num: '02',
+    title: 'Mahaut & Dominica Grassroots-to-Hotel Asset Inventory',
+    detail:
+      'Ground-truthed mapping of independent accommodators, hotels, farmers, fishers, cooks, guides, cultural landmarks (Old Mill Cultural Centre, Rodney’s Rock, Massacre 1674 Kalinago Site), and trails—cataloged on a level playing field by current participation readiness.',
   },
   {
-    phase: 'Phase 2 (Ring 2) • Dominica National & Diaspora Scale',
-    dates: 'July 1 – December 31, 2027 (Months 5–10)',
-    headline: 'Island-Wide Expansion, Margin-Funded Credentials & 1:3 Understudy Mentor Relocation',
-    budgetNote: 'Unlocked Strictly Upon Audited Day-90 KPIs • ~USD 21,940/mo (XCD 59,238/mo) Break-Even',
-    milestones: [
-      'Expand to Cohort 2 (12–16 youth across Dominica) and submit non-partisan public-private coalition proposal to the Government of Dominica backed by audited Mahaut proof.',
-      'Scale deal flow across DAIC, CCAC (~10 Canadian associations), BCCI, CDFA, and EU MiCA / North American payment-ops & RegTech buyers; advance top teams into Orbtronics RocketShip.',
-      'Activate margin- and voucher-funded Credential Pool (CASS, ACAMS CCAS/CAMS, PMP, PCI-DSS ISA/QSA) and sponsor first 2–4 NA/EU Team Leads under Dominica’s Jan 1, 2027 10% flat PIT paired with a mandatory 1:3 Dominican Youth Understudy Plan (~USD 21,940/mo [XCD 59,238/mo] lean hub break-even at 68% utilization).'
-    ],
-    gate: '3 Consecutive Months >= USD 21,940/mo (XCD 59,238/mo) Break-Even Billing + Active 1:3 Local Understudy Track'
+    num: '03',
+    title: 'Ansanm DXM Revenue Model & Competitive Scan',
+    detail:
+      'Best-practice review of destination platforms paired with a year-round sustainability blueprint balancing MSME retainers, concierge value, local resident & visitor engagement, DDA/DMO co-marketing, blended NGO/development-bank funding, and future DXM licensing.',
   },
   {
-    phase: 'Phase 3 (Ring 3) • Regional Allyship, Sovereign Comms & Green Compute',
-    dates: '2028+ Long-Term Moat',
-    headline: 'Managing Director Succession, Sovereign Matrix Rollouts & Incremental Green Compute',
-    budgetNote: 'Earned Commercial Cashflow + Institutional / Climate-Aligned Co-Investment',
-    milestones: [
-      'Graduate flagship Dominican IP spin-outs and Ansanm into Orbtronics MoonShot for institutional investment readiness and international distribution.',
-      'Launch conditional Kwéyòl Corridor node (St. Lucia), scale 12–24 month Sovereign Matrix B2G/enterprise communications, and complete WDG / CDAPF treaty certification.',
-      'Execute planned 24-month operational succession to a dedicated local/regional Managing Director and scale incrementally from regional green data centers toward geothermal Neurosymbolic AI micro-compute.'
+    num: '04',
+    title: 'Direct-to-PayFac Payment & Compliance Roadmap',
+    detail:
+      'Practical settlement roadmap vetted with Shop DM Pay (Tony Edwards) and CDFA—locking direct peer-to-peer / B2C payments (zero pooled escrow) for Phase 1 and mapping the compliant path to PayFac (PowerTranz, IIPS, Stripe) as Dominica’s rails mature.',
+  },
+  {
+    num: '05',
+    title: 'The Mahaut Experience Concierge MVP & First-Iteration DXP Spec (Atop Ansanm COS)',
+    detail:
+      'Moves technical choices from TBD to an approved blueprint defining the first live DXP software iterations shipped inside Days 31–120 atop our live sovereign Ansanm COS foundation alongside manual Concierge operations, plus Phase 2 automation and MSME-vs.-Ansanm IP walls.',
+  },
+  {
+    num: '06',
+    title: 'Actionable 120-Day Execution & 8–10 Month Scale Roadmap + Launch PR Story',
+    detail:
+      'Validated Phase 1 & Phase 2 budgets (including the dedicated rapid-learning communications pool) and a launch-ready PR narrative delivering immediate visible momentum.',
+  },
+];
+
+export const FOUR_PHASE_ROADMAP = [
+  {
+    phase: 'Phase 0 • Discovery & Design Consultancy',
+    window: 'Days 1–15 (5-Day Local Prep + 1.5 Wks On-Island)',
+    headline: 'Deliver All 6 Blueprints & Lock No-Obligation Go / Pivot / Stop Gate',
+    funding:
+      'Private/Commercial Capital: USD 12,000 Fixed Fee + Up to USD 3,000 Capped Expenses (USD 15,000 All-In Ceiling)',
+    deliverables: [
+      'Greg Albrecht & Dennis Augustine execute 1.5-week (10 calendar day / 7.5 workday) on-the-ground Discovery & Design Sprint in Mahaut preceded by 5-day local scheduling prep.',
+      'Deliver Dual-Audience Destination Narrative, Grassroots-to-Hotel Asset Inventory, Ansanm DXM Revenue Model, Direct-to-PayFac Roadmap, Concierge + DXP v1 Spec (atop Ansanm COS), and Launch PR Story.',
+      'Clean No-Obligation Go / Pivot / Stop Gate at Day 15—with up to 25% of Phase 0 consulting fees (USD 3,000) credited toward Phase 2 architecture if authorized within 60 days of Phase 1 audit.',
     ],
-    gate: 'Dedicated Managing Director Seated + Multi-Island Profitable Export & Sovereign SaaS Recurring Base'
-  }
+  },
+  {
+    phase: 'Phase 1 • The Mahaut Experience Concierge MVP, Rapid Storytelling & DXP v1',
+    window: 'Days 16–120 (Days 16–30 Mobilization + Days 31–120 90-Day Live Sprint)',
+    headline: '≥50 Verified Operators, Dual Visitor/Local Storytelling, 3–5 MSME Upgrades & Live DXP v1',
+    funding:
+      'USD 20,000 Net Lean Core (or USD 45,000 Net Turnkey) + USD 8,000 Pre-Signed Clients + Modular Comms Pool',
+    deliverables: [
+      'Days 16–30 Mobilization: Secure Mahaut studio, contract On-Island Resident Floor Lead, seat Independent 3-Person Selection Panel, lock 5 pre-signed clients (USD 8,000), and launch initial storytelling.',
+      'Days 31–120 Live Delivery: Run foreign, diaspora & year-round local discovery storytelling (Force Four/Heather + Ayo Andrew) alongside The Mahaut Experience Living Directory & Concierge MVP (≥50 verified operators across 15 communities).',
+      'Upgrade 3–5 independent MSMEs (100% owner-owned Shop DM Pay, bookkeeping/inventory & direct links), ship 2 export Proof Sprints, release first live DXP iterations atop Ansanm COS, and complete Day-120 Showcase & Independent Audit.',
+    ],
+  },
+  {
+    phase: 'Phase 2 • Full Progressive DXP Tech & Dominica Scale',
+    window: 'Months 5–10 (Unlocked Strictly Post-Day-120 Audit)',
+    headline: 'Automated Customer & Supplier DXP, Compliant PayFac & ~USD 21,940/mo Hub Break-Even',
+    funding:
+      'USD 75/hr Ansanm Export Squads + Commercial Destination Partners + Ansanm Equity + NGO/Dev-Bank Ecosystem Co-Funding',
+    deliverables: [
+      'Senior-led expansion of full customer-facing DXP (itinerary & weekend-discovery builder, bookings, staycation/diaspora vouchers, modifications) and supplier-facing DXP (automated inventory, PMS/ticketing connectors: Showpass, AdmitONE, Eventbrite).',
+      'Invite a select few standout Cohort 1 Mahaut builders onto core platform engineering on merit; introduce compliant PayFac settlement (Shop DM Pay evolution, PowerTranz, Stripe, IIPS) as local rails mature.',
+      'Expand to Cohort 2 (12–16 youth), fund ACAMS/CASS/PMP/PCI-DSS credentials from Squad surplus, sponsor NA/EU Leads under Dominica’s 10% flat PIT + mandatory 1:3 Youth Understudy Plan, and hit ~USD 21,940/mo Hub break-even.',
+    ],
+  },
+  {
+    phase: 'Phase 3 • Regional & Boutique Global Replication',
+    window: 'Year 2+ Horizon',
+    headline: 'Barbados, St. Lucia, Sun Peaks & Boutique Small-Town U.S./European Destinations',
+    funding:
+      'Validated Commercial Contracts + Retained Dominican Squads + Blended Private & Development Bank Scale Capital',
+    deliverables: [
+      'Replicate the proven Ansanm DXM model (consulting + experience design + dual visitor & 365-day local resident storytelling + Concierge + DXP software) into Barbados (BTMI / BCCI / Carib Padel / rail-to-trail) and St. Lucia (paired with Orbtronics).',
+      'Extend Ansanm DXM to boutique small-town destinations in North America & Europe—including Sun Peaks (Canada), Bar Harbor, Maine (U.S.), and Sintra, Portugal (Europe).',
+      'Advance into Orbtronics MoonShot, WDG/CDAPF certification, 12%–15% Youth Builder ownership pool realization, and 24-month Dominican Managing Director succession.',
+    ],
+  },
+];
+
+export const DAY_120_GATE_KPIS = [
+  {
+    metric: '≥ 75%',
+    title: 'Pure Market-Earned Youth Income Conversion',
+    detail:
+      'Within 30 days of the Day-120 Showcase, at least 6 of 8 (or 8 of 10) graduates earn ≥ XCD 1,350/month (USD 500/month) strictly from paying customer contracts (excluding Phase 1 training stipends).',
+  },
+  {
+    metric: '≥ 80%',
+    title: 'Verified Client ROI Sign-Off',
+    detail:
+      'At least 4 of 5 pilot clients (including ≥ 2 independent Mahaut SMEs and ≥ 1 export client) verify concrete cashflow or time-saved ROI 30 days post-go-live and sign an ongoing retainer or public case study.',
+  },
+  {
+    metric: '100%',
+    title: 'Clean Financial, Margin & Conflict-of-Interest Audit',
+    detail:
+      'Third-party confirmation (USD 1,800 ring-fenced audit) that every dollar stayed inside Mahaut lines, export pod margins hit ≥ 50%, selection was 100% non-partisan, MSMEs own 100% of direct upgrades royalty-free, and zero grant funds crossed into commercial R&D.',
+  },
 ];
 
 export const TAX_JURISDICTIONS = {

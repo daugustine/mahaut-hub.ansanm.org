@@ -38,10 +38,10 @@ export function Chapter05FintechTaxMentors({
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/80 dark:border-[#2A2E4D]">
           <div>
             <span className={`text-[11px] font-extrabold uppercase tracking-[0.08em] ${accentCoral}`}>
-              Phase 2 Skills-Transfer &amp; 2027 10% Flat-Tax Talent Magnet
+              Appendix C • Phase 2 Skills-Transfer &amp; Dominica’s 2027 10% Flat-Tax Talent Advantage
             </span>
             <h3 className="ansanm-heading text-xl sm:text-2xl font-extrabold mt-1">
-              2027 10% Flat-Tax &amp; Understudy Mentor Relocation Simulator
+              2027 10% Flat-Tax, Local Retention &amp; 1:3 Understudy Simulator
             </h3>
           </div>
 

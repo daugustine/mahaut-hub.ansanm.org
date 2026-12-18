@@ -256,11 +256,19 @@ const tableOptions: MarkdownToJSX.Options = {
   renderRule(next, node, _children, state) {
     if (node.type === RuleType.table) {
       const headerText = plainText(node.header?.flat?.() ?? []);
-      const isBudget = /Budget Category|Lean Core Ceiling/i.test(headerText);
+      const isPhase1Budget = /Phase 1 Hub Budget Category|Lean Core Ceiling/i.test(headerText);
+      const isSummaryTable =
+        /1\.5-Week Engagement|Monthly Gross Billing/i.test(headerText);
       return (
         <div
           key={state.key}
-          className={`dossier-table ${isBudget ? 'dossier-table--budget' : ''}`}
+          className={`dossier-table ${
+            isPhase1Budget
+              ? 'dossier-table--budget'
+              : isSummaryTable
+              ? 'dossier-table--summary'
+              : ''
+          }`}
         >
           {next()}
         </div>
@@ -278,11 +286,17 @@ function parseHeadingEyebrow(rawTitle: string): { eyebrow?: string; cleanTitle: 
       cleanTitle: subsectionMatch[2],
     };
   }
-  const majorMatch = /^(\d+)\.\s+(.+)$/.exec(rawTitle);
-  if (majorMatch) {
+  const appendixMatch = /^(Appendix\s+[A-Z]):\s+(.+)$/i.exec(rawTitle);
+  if (appendixMatch) {
     return {
-      eyebrow: `Section 0${majorMatch[1]} • Executive Overview`,
-      cleanTitle: `${majorMatch[1]}. ${majorMatch[2]}`,
+      eyebrow: `${appendixMatch[1]} • Underwriting Drill-Down`,
+      cleanTitle: `${appendixMatch[1]}: ${appendixMatch[2]}`,
+    };
+  }
+  if (/^Executive Summary$/i.test(rawTitle)) {
+    return {
+      eyebrow: 'Strategic Overview • 120-Day Launch Blueprint',
+      cleanTitle: rawTitle,
     };
   }
   return { cleanTitle: rawTitle };
@@ -291,25 +305,95 @@ function parseHeadingEyebrow(rawTitle: string): { eyebrow?: string; cleanTitle: 
 const EXEC_KPI_HIGHLIGHTS = [
   {
     tone: 'coral',
-    value: 'USD 20,000',
-    label: 'Lean Core Net Catalytic Ask (XCD 54,000)',
+    value: 'USD 15,000',
+    label: 'Phase 0 Discovery Ceiling (USD 12k Fixed Fee + USD 3k Capped Expenses)',
   },
   {
     tone: 'indigo',
-    value: '8–10 Youth',
-    label: 'Mahaut Builders (Ages 18–30) in 90-Day Pilot',
+    value: '120 Days',
+    label: 'Launch Window: Concierge MVP, Dual Storytelling, ≥50 Operators & DXP v1',
+  },
+  {
+    tone: 'emerald',
+    value: 'USD 20,000',
+    label: 'Phase 1 Hub Lean Core Net Ask (XCD 54,000 • Optional USD 45k Turnkey)',
   },
   {
     tone: 'magenta',
     value: '53.3%',
-    label: 'Export Squad Gross Profit Margin (@ USD 75/hr)',
-  },
-  {
-    tone: 'emerald',
-    value: '3 KPIs',
-    label: 'Independently Audited Day-90 Unlock Gates',
+    label: 'Export Squad Gross Margin (@ USD 75/hr) + 3 Audited Day-120 Gates',
   },
 ] as const;
+
+function DxmArchitectureFlowCard() {
+  return (
+    <div
+      className="dossier-twilight-card relative overflow-hidden"
+      data-dxm-flow-diagram="true"
+    >
+      <div className="ansanm-top-rule absolute inset-x-0 top-0 h-1" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span className="text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#FF8E72]">
+          Integrated Operating &amp; Product Architecture
+        </span>
+        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-slate-200 border border-white/15">
+          Visitors + Diaspora + 365-Day Local Residents
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+        <div className="xl:col-span-8 rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:p-5 flex flex-col justify-between">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-xl bg-[#0F1326]/90 border border-white/12 p-3.5">
+              <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#FF8E72]">
+                Step 01
+              </div>
+              <div className="ansanm-heading text-sm font-extrabold text-white mt-1 leading-snug">
+                Destination Strategy &amp; Consulting
+              </div>
+            </div>
+            <div className="rounded-xl bg-[#0F1326]/90 border border-white/12 p-3.5">
+              <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#E879C0]">
+                Step 02
+              </div>
+              <div className="ansanm-heading text-sm font-extrabold text-white mt-1 leading-snug">
+                Foreign &amp; Year-Round Local Storytelling
+              </div>
+            </div>
+            <div className="rounded-xl bg-[#0F1326]/90 border border-white/12 p-3.5">
+              <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#34D399]">
+                Step 03
+              </div>
+              <div className="ansanm-heading text-sm font-extrabold text-white mt-1 leading-snug">
+                Lean Concierge Operations
+              </div>
+            </div>
+          </div>
+          <div className="mt-3.5 pt-3 border-t border-white/12 text-center text-xs font-extrabold tracking-wide text-[#CBD5E1]">
+            Ansanm DXM — Human Strategy, Narrative &amp; Service Engine (Visitors + Locals)
+          </div>
+        </div>
+
+        <div className="xl:col-span-4 rounded-2xl border border-[#8B7FFF]/50 bg-[#5B4BCC]/28 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#C4B5FD]">
+              Step 04 • Scalable Tech Enabler
+            </div>
+            <div className="ansanm-heading text-base sm:text-lg font-extrabold text-white mt-1.5 leading-snug">
+              Progressive Proprietary DXP Platform
+            </div>
+            <p className="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              First live iterations shipped by Day 120; full progressive automation in Phase 2.
+            </p>
+          </div>
+          <div className="mt-3.5 pt-3 border-t border-white/15 text-xs font-extrabold tracking-wide text-[#A7F3D0]">
+            Built Atop Sovereign Ansanm COS (Enabler)
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export const DossierArticle = memo(function DossierArticle({
   nodes,
@@ -336,16 +420,22 @@ export const DossierArticle = memo(function DossierArticle({
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i];
 
-    // 1. Cover Metadata Block (Prepared For / Prepared By / Edition / Currency Note)
+    // 1. Cover Metadata Block (Operating Vehicle / Prepared For / Date / Launchpad / etc.)
     if (i === 0) {
       const metaPairs = extractMetadataPairs(node);
       if (metaPairs) {
+        const oddCount = metaPairs.length % 2 === 1;
         standaloneTopBlocks.push(
           <section key="dossier-meta" className="dossier-meta-card">
             <div className="ansanm-top-rule absolute inset-x-0 top-0 h-1" aria-hidden="true" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {metaPairs.map((pair, pIdx) => (
-                <div key={pIdx} className="dossier-meta-item">
+                <div
+                  key={pIdx}
+                  className={`dossier-meta-item ${
+                    oddCount && pIdx === 0 ? 'md:col-span-2' : ''
+                  }`}
+                >
                   <div className="text-[10.5px] font-extrabold uppercase tracking-[0.09em] text-[#C2410C] dark:text-[#FF8E72] mb-1">
                     {pair.label}
                   </div>
@@ -361,71 +451,26 @@ export const DossierArticle = memo(function DossierArticle({
       }
     }
 
-    // 2. Headings & Special Pitch Callouts
+    // 2. Display Architecture Flow Diagram Marker
+    if (
+      node.type === RuleType.paragraph &&
+      'children' in node &&
+      plainText(node.children).trim() === '[[DXM_FLOW_DIAGRAM]]'
+    ) {
+      currentSheet.push(<DxmArchitectureFlowCard key={`dxm-flow-${i}`} />);
+      continue;
+    }
+
+    // 3. Headings & Section Sheet Breaks
     if (node.type === RuleType.heading) {
       const rawTitle = plainText(node.children).trim();
 
-      if (node.level === 3 && rawTitle === 'One-Line Pitch' && nodes[i + 1]?.type === RuleType.paragraph) {
-        const nextPara = nodes[i + 1] as DossierNode & { children: DossierNode[] };
-        currentSheet.push(
-          <div key={`one-line-${i}`} className="dossier-twilight-card">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h3 className="text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#FF8E72]">
-                One-Line Pitch
-              </h3>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-slate-200 border border-white/15">
-                Core Thesis
-              </span>
-            </div>
-            <p className="ansanm-heading text-lg sm:text-[1.22rem] font-bold leading-[1.6] text-white max-w-none">
-              {renderInline(nextPara.children)}
-            </p>
-          </div>
-        );
-        i++;
-        continue;
-      }
-
-      if (
-        node.level === 3 &&
-        rawTitle === 'The 60-Second Business Pitch' &&
-        nodes[i + 1]?.type === RuleType.paragraph
-      ) {
-        const nextPara = nodes[i + 1] as DossierNode & { children: DossierNode[] };
-        const split = splitSixtySecondPitch(nextPara.children);
-        currentSheet.push(
-          <div key={`sixty-sec-${i}`} className="dossier-pitch-card">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-              <h3 className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#4338CA] dark:text-[#A59BFF]">
-                The 60-Second Business Pitch
-              </h3>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#5B4BCC]/12 text-[#4338CA] dark:text-[#C4B5FD]">
-                How It Works
-              </span>
-            </div>
-            {split ? (
-              <div className="space-y-4 text-[0.985rem] leading-[1.8]">
-                <p className="max-w-none">{renderInline(split[0])}</p>
-                <p className="max-w-none">{renderInline(split[1])}</p>
-              </div>
-            ) : (
-              <p className="text-[0.985rem] leading-[1.8] max-w-none">
-                {renderInline(nextPara.children)}
-              </p>
-            )}
-          </div>
-        );
-        i++;
-        continue;
-      }
-
-      // Start a fresh visual sheet on h2, or on numbered top-level h3 subsections (1.1, 2.2, 4.2, etc.)
       const isMajorBreak = node.level === 2 || /^\d+\.\d+\s/.test(rawTitle);
       if (isMajorBreak) {
         flushSheet();
       }
 
-      if (node.level === 2 && /^0\.\s/.test(rawTitle)) {
+      if (node.level === 2 && /^Executive Summary$/i.test(rawTitle)) {
         inExecSummarySection = true;
       }
 
@@ -437,9 +482,11 @@ export const DossierArticle = memo(function DossierArticle({
             key={`h2-${i}`}
             className="pb-4 border-b border-slate-200/90 dark:border-[#2A2E4D]"
           >
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#5B4BCC] dark:text-[#A59BFF] mb-1.5">
-              {eyebrow ?? 'Executive Snapshot • The Elevator Pitch'}
-            </div>
+            {eyebrow && (
+              <div className="text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#5B4BCC] dark:text-[#A59BFF] mb-1.5">
+                {eyebrow}
+              </div>
+            )}
             <h2>{cleanTitle}</h2>
           </header>
         );
@@ -465,42 +512,40 @@ export const DossierArticle = memo(function DossierArticle({
       continue;
     }
 
-    // 3. Closing Mahaut Covenant Banner (Amos 3:3)
+    // 4. Highlight Callout Paragraphs (Clean Ownership & Local Alignment Notes)
     if (
       node.type === RuleType.paragraph &&
       'children' in node &&
-      plainText(node.children).includes('Amos 3:3')
+      plainText(node.children).startsWith('Clean Ownership & Zero Speculative Hype:')
     ) {
-      flushSheet();
-      sheets.push([
-        <div key={`covenant-${i}`} className="dossier-twilight-card relative overflow-hidden">
-          <div className="ansanm-top-rule absolute inset-x-0 top-0 h-1" aria-hidden="true" />
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.09em] text-[#FF8E72]">
-              The Mahaut Covenant
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/10 text-slate-200 border border-white/15">
-              Shared Commitment
-            </span>
-          </div>
-          <p className="ansanm-heading text-lg sm:text-xl font-bold leading-[1.65] text-white max-w-none">
-            {renderInline(node.children)}
+      const { leadNodes, restNodes } = splitLeadIn(node.children);
+      currentSheet.push(
+        <div key={`ownership-${i}`} className="dossier-pitch-card">
+          {leadNodes && (
+            <div className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#4338CA] dark:text-[#A59BFF] mb-2">
+              {renderInline(leadNodes)}
+            </div>
+          )}
+          <p className="text-[0.975rem] leading-[1.78] max-w-none">
+            {renderInline(leadNodes ? restNodes : node.children)}
           </p>
-        </div>,
-      ]);
+        </div>
+      );
       continue;
     }
 
-    // 4. Structured Ordered & Unordered Lists -> Print-PDF Left-Accented Cards
+    // 5. Structured Ordered & Unordered Lists -> Print-PDF Left-Accented Cards
     if (
       (node.type === RuleType.orderedList || node.type === RuleType.unorderedList) &&
       'items' in node
     ) {
-      currentSheet.push(renderStructuredList(node as DossierNode & { items: DossierNode[][] }, `list-${i}`));
+      currentSheet.push(
+        renderStructuredList(node as DossierNode & { items: DossierNode[][] }, `list-${i}`)
+      );
       continue;
     }
 
-    // 5. Paragraphs & Print-PDF KPI Highlight Strip right after Section 0 Intro
+    // 6. Paragraphs & KPI Highlight Strip right after Executive Summary Lead Paragraph
     if (node.type === RuleType.paragraph && 'children' in node) {
       const isSectionLead = currentSheet.length <= 1;
       currentSheet.push(

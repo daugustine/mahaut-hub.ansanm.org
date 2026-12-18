@@ -1,5 +1,6 @@
 import React from 'react';
 import { GlossaryText } from '../GlossaryText';
+import { GLOSSARY_ITEMS } from '../../data/glossary';
 
 export function ChapterHeroHeader({
   isDark = true,
@@ -16,21 +17,26 @@ export function ChapterHeroHeader({
         <div className="ansanm-top-rule absolute inset-x-0 top-0 h-1.5" aria-hidden="true" />
         <div className="flex flex-wrap items-center gap-2 mb-5">
           <span className="px-3 py-1 rounded-full text-[10.5px] font-extrabold uppercase tracking-[0.09em] bg-[#FF8E72]/18 text-[#FFB4A1] border border-[#FF8E72]/35">
-            Plain-English Business Edition
+            Multi-Stakeholder Strategic Dossier
           </span>
           <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.08em] bg-white/8 text-slate-200 border border-white/15">
-            The Ansanm Movement
+            Ansanm × Force Four Management
           </span>
           <span className="px-3 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-[0.08em] bg-white/8 text-slate-200 border border-white/15">
-            Mahaut Corridor • Dominica
+            120-Day Launch Window • Mahaut, Dominica
           </span>
         </div>
 
         <h1 className="ansanm-heading text-2xl sm:text-4xl lg:text-[2.35rem] font-extrabold tracking-tight leading-[1.2] text-white max-w-4xl">
           <GlossaryText text={currentChapter.title} />
         </h1>
-        <p className="mt-4 text-sm sm:text-[1.02rem] leading-relaxed max-w-3xl text-slate-300">
-          Reconciled 2027–2028 Edition • Hover over, focus, or tap any underlined term to read its
+        {currentChapter.subtitle && (
+          <p className="ansanm-heading mt-3 text-base sm:text-lg font-bold leading-snug max-w-3xl text-[#FFB4A1]">
+            <GlossaryText text={currentChapter.subtitle} />
+          </p>
+        )}
+        <p className="mt-3.5 text-sm sm:text-[0.98rem] leading-relaxed max-w-3xl text-slate-300">
+          December 17, 2026 Edition • Hover over, focus, or tap any underlined term to read its
           plain-English glossary definition.
         </p>
       </section>
@@ -48,10 +54,10 @@ export function ChapterHeroHeader({
               : 'bg-[#EEF2FF] text-[#4338CA] border-[#C7D2FE]'
           }`}
         >
-          Section {currentChapter.num} • {currentChapter.shortTitle}
+          {currentChapter.partLabel || `Section ${currentChapter.num}`} • {currentChapter.shortTitle}
         </span>
         <span className={`text-xs font-medium ${textMuted}`}>
-          Reconciled 2027–2028 Edition
+          Ansanm DXM • 120-Day Launch Edition
         </span>
       </div>
 
@@ -60,7 +66,7 @@ export function ChapterHeroHeader({
       </h1>
       <p className={`mt-3 text-sm sm:text-[0.98rem] leading-relaxed max-w-3xl ${textSecondary}`}>
         {currentChapter.id === 'executive-glossary'
-          ? 'Search by term, acronym, or definition, or filter by category across all 57 synchronized entries.'
+          ? `Search by term, partner, or definition, or filter by category across all ${GLOSSARY_ITEMS.length} curated glossary entries.`
           : 'Hover over, focus, or tap any subtly underlined term to view its plain-English definition.'}
       </p>
     </section>
