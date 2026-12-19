@@ -120,6 +120,12 @@ test('all 8 Ansanm DXM dossier sections render cleanly with visual flow diagram,
 
   const appHtml = renderToStaticMarkup(createElement(app));
   assert.match(appHtml, /role="radiogroup"/);
+  assert.match(
+    appHtml,
+    /href="https:\/\/go43vszkjaz3ltnz\.public\.blob\.vercel-storage\.com\/Ansanm%20Mahaut%20-%20MVP%20-%20Dossier\.pdf\?download=1"/
+  );
+  assert.match(appHtml, /Download Dossier/);
+  assert.doesNotMatch(appHtml, /Print \/ PDF/);
   const radioValues = [
     ...appHtml.matchAll(/<input type="radio"[^>]*name="chapter-view-exec-summary"[^>]*value="([^"]+)"/g),
   ].map((m) => m[1]);

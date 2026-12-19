@@ -7,11 +7,10 @@ import { next } from '@vercel/functions';
 export const config = { runtime: 'nodejs' };
 
 export const SESSION_COOKIE_NAME = 'mahaut_dossier_session';
-export const DOSSIER_PDF_FILENAME =
-  'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf';
-export const DOSSIER_PDF_ASCII_FILENAME =
-  'From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf';
-export const DOSSIER_PDF_BLOB_PATHNAME =
+export const DOSSIER_PDF_FILENAME = 'Ansanm Mahaut - MVP - Dossier.pdf';
+export const DOSSIER_PDF_ASCII_FILENAME = 'Ansanm Mahaut - MVP - Dossier.pdf';
+export const DOSSIER_PDF_BLOB_PATHNAME = 'Ansanm Mahaut - MVP - Dossier.pdf';
+const LEGACY_DOSSIER_PDF_BLOB_PATHNAME =
   'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf';
 
 export const OVERVIEW_VIDEO_FILENAME = 'Ansanm Mahaut - MVP - Video.mp4';
@@ -22,10 +21,18 @@ export const PRESENTATION_PDF_BLOB_PATHNAME = 'Ansanm Mahaut - MVP - Presentatio
 
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 const DEFAULT_USERS_FILE = new URL('./users.json', import.meta.url);
-const DEFAULT_LOCAL_PDF_FILE = new URL(
-  `../docs/${encodeURIComponent(DOSSIER_PDF_FILENAME)}`,
-  import.meta.url
-);
+const LOCAL_DOSSIER_CANDIDATES = [
+  new URL(
+    `../docs/interactive-dossier-digital-assets/${encodeURIComponent(DOSSIER_PDF_FILENAME)}`,
+    import.meta.url
+  ),
+  new URL(
+    `../docs/${encodeURIComponent(
+      'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf'
+    )}`,
+    import.meta.url
+  ),
+];
 const LOCAL_VIDEO_CANDIDATES = [
   new URL(
     `../docs/interactive-dossier-digital-assets/${encodeURIComponent(OVERVIEW_VIDEO_FILENAME)}`,
@@ -908,17 +915,24 @@ export function pickBestPdfBlob(blobs) {
   );
   if (pdfs.length === 0) return null;
 
-  const exact = pdfs.find((b) => b.pathname === DOSSIER_PDF_BLOB_PATHNAME);
+  const exact = pdfs.find(
+    (b) =>
+      b.pathname === DOSSIER_PDF_BLOB_PATHNAME ||
+      b.pathname === LEGACY_DOSSIER_PDF_BLOB_PATHNAME
+  );
   if (exact) return exact;
 
-  const byNewest = [...pdfs].sort((a, b) => {
+  const nonDeckPdfs = pdfs.filter((b) => !/presentation|slide|deck/i.test(b.pathname));
+  const pool = nonDeckPdfs.length > 0 ? nonDeckPdfs : pdfs;
+
+  const byNewest = [...pool].sort((a, b) => {
     const tA = a.uploadedAt ? new Date(a.uploadedAt).getTime() : 0;
     const tB = b.uploadedAt ? new Date(b.uploadedAt).getTime() : 0;
     return tB - tA;
   });
 
   const named = byNewest.find((b) =>
-    /mahaut|white[\s_-]*paper|dossier/i.test(b.pathname)
+    /dossier|white[\s_-]*paper|mahaut/i.test(b.pathname)
   );
   return named || byNewest[0];
 }
@@ -983,7 +997,9 @@ export async function serveDossierPdf(request, options = {}) {
   }
 
   const localPdfPath =
-    options.localPdfPath === undefined ? DEFAULT_LOCAL_PDF_FILE : options.localPdfPath;
+    options.localPdfPath === undefined
+      ? LOCAL_DOSSIER_CANDIDATES.find((candidate) => fs.existsSync(candidate)) ?? null
+      : options.localPdfPath;
   if (localPdfPath && fs.existsSync(localPdfPath)) {
     const stat = fs.statSync(localPdfPath);
     if (request.method === 'HEAD') {

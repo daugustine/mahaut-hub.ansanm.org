@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, FileDown } from 'lucide-react';
 import { CHAPTERS } from '../../data/chapters';
+import { DOSSIER_PDF_DOWNLOAD_URL, DOSSIER_PDF_FILENAME } from '../../data/mediaAssets';
 import { formatMoney } from '../../utils/currency';
 
 export function ChapterSidebar({
@@ -147,6 +148,26 @@ export function ChapterSidebar({
               Ring-fenced from Phase 0 + modular Comms Pool
             </div>
           </div>
+
+          <a
+            href={DOSSIER_PDF_DOWNLOAD_URL}
+            download={DOSSIER_PDF_FILENAME}
+            className={`mt-1 w-full flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-2xl border text-left transition-all ${
+              isDark
+                ? 'bg-[#5B4BCC]/20 border-[#8B7FFF]/45 text-white hover:bg-[#5B4BCC]/30'
+                : 'bg-[#F5F3FF] border-[#C7D2FE] text-[#0F172A] hover:border-[#5B4BCC]'
+            }`}
+          >
+            <div className="min-w-0">
+              <div className="text-xs font-extrabold">Download Dossier PDF</div>
+              <div className={`text-[11px] mt-0.5 truncate ${textMuted}`}>
+                {DOSSIER_PDF_FILENAME}
+              </div>
+            </div>
+            <span className="w-8 h-8 rounded-xl bg-[#5B4BCC] text-white flex items-center justify-center shrink-0">
+              <FileDown className="w-4 h-4" aria-hidden="true" />
+            </span>
+          </a>
         </div>
       </div>
     </aside>

@@ -31,12 +31,13 @@ const DEFAULT_ASSETS = [
     route: '/api/overview-video',
   },
   {
-    label: 'Master White Paper PDF',
+    label: 'Ansanm DXM Dossier PDF',
     localPath: path.join(
       DOCS_DIR,
-      'From Mahaut, With Love — Master White Paper (Reconciled 2027–2028 Edition).pdf'
+      'interactive-dossier-digital-assets',
+      'Ansanm Mahaut - MVP - Dossier.pdf'
     ),
-    blobPathname: 'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf',
+    blobPathname: 'Ansanm Mahaut - MVP - Dossier.pdf',
     contentType: 'application/pdf',
     route: '/api/dossier-pdf',
   },
