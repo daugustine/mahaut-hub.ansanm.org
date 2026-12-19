@@ -12,7 +12,7 @@ const aliases: Record<string, string[]> = {
   ],
   'Ansanm DXM & DXP': [
     'Ansanm DXM',
-    'Digital Experience Management',
+    'Destination Experience Management',
     'DXM',
     'Destination Experience Platform',
     'DXP',

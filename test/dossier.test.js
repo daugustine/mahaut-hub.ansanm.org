@@ -78,11 +78,15 @@ test('all 8 Ansanm DXM dossier sections render cleanly with visual flow diagram,
 
   for (const ch of chapters) {
     const html = render(ch.id);
-    assert.doesNotMatch(html, /\\text\{|\\underbrace|\\%|\$\\ge|\\\[|\\\]|\[\[DXM_FLOW_DIAGRAM\]\]|&lt;br&gt;/);
+    assert.doesNotMatch(
+      html,
+      /\\text\{|\\underbrace|\\%|\$\\ge|\\\[|\\\]|\[\[DXM_FLOW_DIAGRAM\]\]|&lt;br&gt;|Digital Experience Management/i
+    );
   }
 
   const intro = render('exec-summary');
   assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>Ansanm DXM<\/button>/);
+  assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>Destination Experience Management<\/button>/);
   assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>Immedia PR<\/button>/);
   assert.match(intro, /<button[^>]*class="glossary-term"[^>]*>CEDA<\/button>/);
   assert.doesNotMatch(intro, /data-overview-video|data-presentation-deck|<video/);
@@ -127,7 +131,7 @@ test('all 8 Ansanm DXM dossier sections render cleanly with visual flow diagram,
 
   const deckMarkup = renderToStaticMarkup(createElement(deckSection));
   assert.match(deckMarkup, /data-presentation-deck="true"/);
-  assert.match(deckMarkup, /Ansanm_DXM_Strategic_Roadmap\.pdf/);
+  assert.match(deckMarkup, /Ansanm Mahaut - MVP - Presentation\.pdf/);
 });
 
 test('interactive simulators and chapter tools match Appendix D 21-term glossary and NEP/Phase 0 baselines', () => {

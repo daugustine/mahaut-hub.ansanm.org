@@ -14,11 +14,11 @@ export const DOSSIER_PDF_ASCII_FILENAME =
 export const DOSSIER_PDF_BLOB_PATHNAME =
   'dossier/From-Mahaut-With-Love-Master-White-Paper-2027-2028.pdf';
 
-export const OVERVIEW_VIDEO_FILENAME = 'Ansanm_DXM_Overview_Video.mp4';
-export const OVERVIEW_VIDEO_BLOB_PATHNAME = 'media/Ansanm_DXM_Overview_Video.mp4';
+export const OVERVIEW_VIDEO_FILENAME = 'Ansanm Mahaut - MVP - Video.mp4';
+export const OVERVIEW_VIDEO_BLOB_PATHNAME = 'Ansanm Mahaut - MVP - Video.mp4';
 
-export const PRESENTATION_PDF_FILENAME = 'Ansanm_DXM_Strategic_Roadmap.pdf';
-export const PRESENTATION_PDF_BLOB_PATHNAME = 'media/Ansanm_DXM_Strategic_Roadmap.pdf';
+export const PRESENTATION_PDF_FILENAME = 'Ansanm Mahaut - MVP - Presentation.pdf';
+export const PRESENTATION_PDF_BLOB_PATHNAME = 'Ansanm Mahaut - MVP - Presentation.pdf';
 
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 const DEFAULT_USERS_FILE = new URL('./users.json', import.meta.url);
@@ -26,14 +26,23 @@ const DEFAULT_LOCAL_PDF_FILE = new URL(
   `../docs/${encodeURIComponent(DOSSIER_PDF_FILENAME)}`,
   import.meta.url
 );
-const DEFAULT_LOCAL_VIDEO_FILE = new URL(
-  '../docs/interactive-dossier-digital-assets/Master.mp4',
-  import.meta.url
-);
-const DEFAULT_LOCAL_PRESENTATION_FILE = new URL(
-  '../docs/interactive-dossier-digital-assets/Ansanm_DXM_Strategic_Roadmap.pdf',
-  import.meta.url
-);
+const LOCAL_VIDEO_CANDIDATES = [
+  new URL(
+    `../docs/interactive-dossier-digital-assets/${encodeURIComponent(OVERVIEW_VIDEO_FILENAME)}`,
+    import.meta.url
+  ),
+  new URL('../docs/interactive-dossier-digital-assets/Master.mp4', import.meta.url),
+];
+const LOCAL_PRESENTATION_CANDIDATES = [
+  new URL(
+    `../docs/interactive-dossier-digital-assets/${encodeURIComponent(PRESENTATION_PDF_FILENAME)}`,
+    import.meta.url
+  ),
+  new URL(
+    '../docs/interactive-dossier-digital-assets/Ansanm_DXM_Strategic_Roadmap.pdf',
+    import.meta.url
+  ),
+];
 const PUBLIC_LOGIN_BRAND_PATHS = new Set([
   '/images/ansanm-logo-full.svg',
   '/images/ansanm-logo-full-white-text.svg',
@@ -1142,8 +1151,8 @@ export async function serveProtectedMediaAsset(request, cfg) {
     : PRESENTATION_PDF_BLOB_PATHNAME;
   const ext = isVideo ? '.mp4' : '.pdf';
   const preferredPattern = isVideo
-    ? /dxm|master|overview[\s_-]*video/i
-    : /strategic[\s_-]*roadmap|dxm.*presentation|ansanm[\s_-]*dxm/i;
+    ? /video|dxm|master|overview/i
+    : /presentation|strategic[\s_-]*roadmap|ansanm[\s_-]*dxm/i;
 
   const blobToken = (cfg.blobToken ?? process.env.BLOB_READ_WRITE_TOKEN ?? '').trim();
   const explicitUrl = (cfg.explicitBlobUrl ?? '').trim();
@@ -1220,9 +1229,9 @@ export async function serveProtectedMediaAsset(request, cfg) {
 
   const localPath =
     cfg.localFilePath === undefined
-      ? isVideo
-        ? DEFAULT_LOCAL_VIDEO_FILE
-        : DEFAULT_LOCAL_PRESENTATION_FILE
+      ? (isVideo ? LOCAL_VIDEO_CANDIDATES : LOCAL_PRESENTATION_CANDIDATES).find((candidate) =>
+          fs.existsSync(candidate)
+        ) ?? null
       : cfg.localFilePath;
   if (localPath && fs.existsSync(localPath)) {
     return streamLocalMediaFile(request, localPath, contentType, asciiFilename, asAttachment);

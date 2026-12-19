@@ -9,20 +9,24 @@ const DOCS_DIR = path.resolve(WEBSITE_DIR, '..', 'docs');
 
 const DEFAULT_ASSETS = [
   {
-    label: 'Ansanm DXM Strategic Roadmap Deck (24 Slides)',
+    label: 'Ansanm DXM Strategic Roadmap Presentation Deck (24 Slides)',
     localPath: path.join(
       DOCS_DIR,
       'interactive-dossier-digital-assets',
-      'Ansanm_DXM_Strategic_Roadmap.pdf'
+      'Ansanm Mahaut - MVP - Presentation.pdf'
     ),
-    blobPathname: 'media/Ansanm_DXM_Strategic_Roadmap.pdf',
+    blobPathname: 'Ansanm Mahaut - MVP - Presentation.pdf',
     contentType: 'application/pdf',
     route: '/api/presentation-pdf',
   },
   {
     label: 'Ansanm DXM Overview Video (MP4)',
-    localPath: path.join(DOCS_DIR, 'interactive-dossier-digital-assets', 'Master.mp4'),
-    blobPathname: 'media/Ansanm_DXM_Overview_Video.mp4',
+    localPath: path.join(
+      DOCS_DIR,
+      'interactive-dossier-digital-assets',
+      'Ansanm Mahaut - MVP - Video.mp4'
+    ),
+    blobPathname: 'Ansanm Mahaut - MVP - Video.mp4',
     contentType: 'video/mp4',
     route: '/api/overview-video',
   },
